@@ -9,7 +9,12 @@ Nothing has been released yet.
 
 ### Added
 
-- Read-only memory scanner: integer, floating point, text and byte-pattern
+- Memory editor: hex view, typed editing with a native confirmation window,
+  watchlist, bookmarks, write history, undo and a
+  [write log](/user-guide/memory-editor/#the-write-log).
+- `memory.*` methods and the `write_declined`, `write_expired`, `write_refused`,
+  `value_changed` and `engine_restarted` error codes in protocol version 1.
+- Memory scanner: integer, floating point, text and byte-pattern
   searches, unknown initial values, and narrowing over later passes, with
   progress, cancel and a live result list.
 - Large scans keep results in private temporary files, deleted when closed, with
@@ -21,3 +26,10 @@ Nothing has been released yet.
 - WebView2 desktop host.
 - Process Explorer interface with search, sorting, Simple and Advanced modes,
   light and dark themes, inline explanations and a short tour.
+
+### Changed
+
+- MemoryLab can now change another process's memory, after you confirm each
+  change. Exploring and scanning still only read.
+- The host and engine refuse to run as administrator.
+- An engine that does not answer within 30 seconds is restarted.

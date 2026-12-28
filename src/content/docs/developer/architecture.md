@@ -6,7 +6,7 @@ description: The parts of MemoryLab and how they communicate.
 ```text
 +------------------------------+        named pipe        +-----------------------+
 | memorylab.exe (host)         |  <-------------------->  | memorylab-engine.exe  |
-|   WebView2: React interface  |      JSON, protocol v1   |   native inspection   |
+|   WebView2: React interface  |      JSON, protocol v1   |   inspection, writes  |
 +------------------------------+                          +-----------------------+
 ```
 
@@ -28,6 +28,10 @@ who have it.
 3. The engine validates it, does the work and writes one response.
 4. The host posts the response back to the interface, which matches it by `id`.
 
+A write takes one more step. The interface sends `memory.write`; the host does
+not forward it. It asks you in a native window and, only if you agree, sends the
+engine its own `memory.commitWrite` request.
+
 ## Security boundaries
 
 - The interface is loaded only from the local `ui` folder. Other navigation, new
@@ -38,3 +42,35 @@ who have it.
   host checks that it reached the engine it started.
 - The engine is placed in a job object, so it ends when the host exits.
 - The protocol limits message sizes and JSON nesting depth.
+
+### Writing
+
+- The page cannot approve a write. The confirmation window belongs to the host,
+  defaults to **Cancel**, and shows the process name and path that Windows
+  reports. A `memory.commitWrite` from the page is rejected, and reloading the
+  page discards a pending approval.
+- The engine accepts only the host as client, and checks the target again before
+  writing. It does not write to itself, the host or the host's descendants.
+- The write handle has `PROCESS_VM_WRITE` and query rights only, without
+  `PROCESS_VM_OPERATION`, so it cannot change page protection. It is closed after
+  the write. Reading and scanning handles cannot write.
+- Every attempted write is [logged](/user-guide/memory-editor/#the-write-log),
+  or refused if it cannot be.
+
+### Hardening
+
+- The host and engine refuse to run elevated.
+- DLLs that the programs link to are loaded from System32 only, and the WebView2
+  loader by full path. The C++ runtime is linked statically.
+- Both toolchains build with Control Flow Guard. Only the MSVC build is marked
+  compatible with hardware shadow stacks (CET).
+- The host clears `WEBVIEW2_*` environment variables, which could otherwise open
+  a debugging port into the page.
+- The host replaces an engine that does not answer within 30 seconds, and drops
+  replies meant for a page that has since been reloaded.
+- Control and text-direction characters in names from other programs are shown
+  visibly.
+
+These guard the boundary between the page, the host, the engine and the target.
+They cannot defend against other software already running under your account with
+the right to control MemoryLab.

@@ -8,8 +8,8 @@ development, debugging, research and authorised testing.
 
 ## What works today
 
-Version 0.1.0 is a pre-release. It provides a **read-only Process Explorer** and
-a **read-only memory scanner**:
+Version 0.1.0 is a pre-release. It provides a Process Explorer, a memory scanner
+and a memory editor:
 
 - a list of running processes with search;
 - each process's location, architecture, memory in use and thread count;
@@ -17,15 +17,22 @@ a **read-only memory scanner**:
 - Simple and Advanced modes, and light and dark themes;
 - inline explanations and a short tour;
 - [searching a process's memory](/user-guide/memory-scanner/) for numbers, text
-  and byte patterns, and narrowing the matches.
+  and byte patterns, and narrowing the matches;
+- [viewing and changing memory](/user-guide/memory-editor/), with a watchlist,
+  bookmarks and undo.
 
-It only reads. It changes nothing in other processes.
+Exploring and scanning change nothing. MemoryLab writes to another program only
+when you confirm a change in the editor.
+
+:::caution
+Changing memory can crash a program or corrupt its saved files, and in online
+games it may be treated as cheating. Back up first.
+:::
 
 ## What is planned
 
 These are **not implemented**:
 
-- memory and hex editor, including changing a value found by a scan
 - debugger
 - runtime diagnostics
 - workspaces

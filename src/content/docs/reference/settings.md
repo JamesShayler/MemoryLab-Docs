@@ -26,6 +26,13 @@ in:
 Deleting this folder while MemoryLab is closed resets them. The theme is saved on
 the first run, so later changes to the Windows theme are not followed.
 
+## Editor
+
+The editor has **Bytes per row** (8, 16 or 32; default 16), **Kind of value** and
+**Text encoding**. None are remembered after MemoryLab is closed, and neither are
+the watchlist, bookmarks or the history on screen. The
+[write log](/user-guide/memory-editor/#the-write-log) is kept on disk.
+
 ## Scan options
 
 None of these are remembered after MemoryLab is closed. See the

@@ -11,9 +11,9 @@ This tutorial assumes you have [built MemoryLab](/getting-started/installation/)
    .\build\llvm\bin\memorylab.exe
    ```
 
-   You do not need to run it as administrator.
+   Do not run it as administrator: MemoryLab refuses to start that way.
 
-2. The first time, a short three-step tour appears above the window's content.
+2. The first time, a short four-step tour appears above the window's content.
    Follow it with **Next**, or select **Skip tour**. **Show tour** brings it
    back later.
 
@@ -40,4 +40,5 @@ processes, including elevated and system processes; this is expected.
 If the app does not start, see [Troubleshooting](/advanced/troubleshooting/).
 
 Next: [Understanding the interface](/getting-started/interface/), then
-[Your first memory scan](/getting-started/first-memory-scan/).
+[Your first memory scan](/getting-started/first-memory-scan/) and
+[Your first memory edit](/getting-started/first-memory-edit/).

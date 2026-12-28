@@ -85,7 +85,7 @@ lose precision in JavaScript are sent as strings.
 ## Scan methods
 
 A scan is read-only. The engine holds **one scan session**; a successful
-`scan.start` replaces it, and a failed one leaves it in place. Passes run in the
+`scan.start` replaces it, and a failed one leaves it in place. Scan IDs start at a random number, so an ID from before an engine restart is not found. Passes run in the
 background: nothing is pushed, so the client polls `scan.status`. 64-bit counts,
 addresses, offsets and scanned values travel as strings.
 
@@ -228,6 +228,96 @@ Committed, readable, non-guard regions; with `writableOnly`, only writable ones.
 The engine opens the target with query and read access and requests no debug
 privilege.
 
+## Memory methods
+
+These serve the [memory editor](/user-guide/memory-editor/). All 64-bit values
+are strings. `startTime` is **required** by every method here that names a
+process. Bytes are contiguous upper-case hexadecimal pairs, such as
+`"DEADBEEF"`.
+
+### `memory.read`
+
+`{ pid, startTime, address, length }`, with `address` a `0x` string and `length`
+a number from 1 to 4096.
+
+```json
+{
+  "address": "0x1F0",
+  "bytes": "88130000",
+  "regions": [
+    { "base": "0x0", "size": "4096", "state": "committed", "protect": "RW-", "type": "private", "writable": true }
+  ]
+}
+```
+
+`bytes` always holds exactly `length` pairs, with `??` for a byte that cannot be
+read. Guard pages are never read. `regions` lists the committed and reserved
+regions the range touches; one that starts before the range is reported from the
+start of the page holding `address`.
+
+### `memory.readMany`
+
+`{ pid, startTime, items }`, where `items` holds 1 to 100 of
+`{ address, length }` with `length` from 1 to 16. The result is
+`{ items: [{ address, bytes }] }` in the same order.
+
+### `memory.write`
+
+Sent by the interface to the host:
+
+| Parameter | Rule |
+| --- | --- |
+| `pid`, `startTime`, `address` | As above |
+| `expected` | The bytes the caller believes are there |
+| `bytes` | The new bytes; same length as `expected`, 1 to 256 bytes |
+| `valueType` | A scan value type. It only affects how the confirmation window shows the values. |
+
+The host checks the request, refuses at once what the engine would refuse, and
+otherwise shows its confirmation window. Only one write can await confirmation;
+another gets `busy`. Reloading the page discards the approval. If you confirm,
+the host builds `memory.commitWrite` from the values it showed. The reply is the
+`commitWrite` result.
+
+### `memory.commitWrite`
+
+Sent **only by the host**. From the interface it is `unknown_method`. It carries
+the parameters of `memory.write` plus `deadline`, a Unix time in milliseconds 5
+seconds after approval. The engine checks, in order:
+
+1. the deadline (`write_expired`);
+2. the process identity, and that the target is not the engine, the host or a
+   descendant of the host (`write_refused`);
+3. that the whole range is in one committed region of `private` or `image`
+   memory with plain read-write or write-copy protection (`write_refused`);
+4. that the memory still holds `expected` (`value_changed`).
+
+```json
+{ "written": 4, "bytes": "0F270000", "verified": true }
+```
+
+`bytes` is read back afterwards. Once a write has been attempted the reply is a
+result, even if `written` is 0. Comparing and writing are not atomic.
+
+### `memory.writeHistory`
+
+`{}` returns `{ items }`, newest first, at most 200, for this engine session:
+
+| Field | Meaning |
+| --- | --- |
+| `time` | Unix time in milliseconds |
+| `pid`, `startTime`, `name`, `address` | Target |
+| `previous`, `bytes` | Bytes before, and bytes to write |
+| `outcome` | `written`, `unverified`, `partial` or `failed` |
+
+Writes that were declined or refused are not listed. There is no undo method:
+undo is a new `memory.write`.
+
+### Rules for clients
+
+A write has no short timeout, because a person is answering. Without a reply the
+outcome is unknown, not failed; never retry automatically. Request IDs in the
+interface start at a random value.
+
 ## Limits
 
 | Limit | Value |
@@ -243,4 +333,10 @@ privilege.
 | Scan temporary files | 64 GiB by default, at most three quarters used by one pass |
 | Free disk space kept | 8 GiB |
 | Requests queued in the host | 32 |
-| Interface timeout | 10 seconds |
+| Interface timeout | 10 seconds, none for `memory.write` |
+| Bytes per `memory.read` | 4096 |
+| Items per `memory.readMany` | 100, each up to 16 bytes |
+| Bytes per write | 256 |
+| Approval of a write | 5 seconds |
+| Write history | 200 entries |
+| Host wait for the engine | 30 seconds, then it is restarted |

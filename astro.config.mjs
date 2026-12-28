@@ -40,6 +40,7 @@ export default defineConfig({
 						{ slug: 'getting-started/first-launch' },
 						{ slug: 'getting-started/interface' },
 						{ slug: 'getting-started/first-memory-scan' },
+							{ slug: 'getting-started/first-memory-edit' },
 					],
 				},
 				{
@@ -47,7 +48,7 @@ export default defineConfig({
 					items: [
 						{ slug: 'user-guide/process-explorer' },
 						{ slug: 'user-guide/memory-scanner' },
-						soon('user-guide/memory-editor'),
+						{ slug: 'user-guide/memory-editor' },
 						soon('user-guide/debugger'),
 						soon('user-guide/runtime-tools'),
 						soon('user-guide/workspaces'),

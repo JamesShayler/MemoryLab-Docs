@@ -1,6 +1,6 @@
 ---
 title: Error codes
-description: Error codes returned by the engine, host and interface, including scanner errors.
+description: Error codes returned by the engine, host and interface, including scanner and editor errors.
 ---
 
 ## Engine errors
@@ -37,16 +37,34 @@ or on disk, is not an error: the pass completes and is marked as incomplete, and
 `truncatedBy` says which ran out. If stored results cannot be read back while
 `scan.results` is being answered, that request fails with `internal_error`.
 
+## Editor errors
+
+Each of these means **nothing was written**. So do `invalid_request`,
+`unsupported_version`, `unknown_method`, `invalid_params`, `process_not_found`,
+`process_changed`, `access_denied` and `busy` in reply to a write. After a write,
+any other error, or no reply, means the outcome is **unknown**.
+
+| Code | Sent by | Meaning | What to do |
+| --- | --- | --- | --- |
+| `write_declined` | host | You did not confirm the change. | Nothing, or try again. |
+| `write_expired` | engine | The approval was more than 5 seconds old when the engine came to write. | Try again. |
+| `write_refused` | engine, host | MemoryLab does not write to this memory or process, or could not record the write. The message says which. | See [what is refused](/user-guide/memory-editor/#what-is-refused-and-why). |
+| `value_changed` | engine | The memory no longer held the expected bytes. | Read it again and review the change. |
+
 ## Host errors
 
-Sent by the desktop host on the engine's behalf.
+Sent by the desktop host.
 
 | Code | Meaning |
 | --- | --- |
 | `engine_unavailable` | The engine has stopped. Restart MemoryLab. |
-| `busy` | 32 requests are already queued. Retry later. |
+| `engine_restarted` | The engine gave no answer for 30 seconds and was replaced. Any scan is lost. |
+| `busy` | 32 requests are already queued, or another write is waiting for confirmation. Retry later. |
 
-The host also answers a request over 64 KiB with `invalid_request`.
+The host also answers a request over 64 KiB with `invalid_request`. It checks
+`memory.write` itself, so it can also send `invalid_params`,
+`process_not_found`, `process_changed`, `access_denied`, `write_refused` and
+`internal_error`.
 
 ## Interface errors
 
@@ -54,7 +72,7 @@ Produced by the user interface itself.
 
 | Code | Meaning |
 | --- | --- |
-| `timeout` | No response within 10 seconds. |
+| `timeout` | No response within 10 seconds. A write has no such time limit. |
 | `invalid_response` | The response did not have the expected form. |
 
 The scanner also checks what you type before sending it, and shows a plain
@@ -67,3 +85,4 @@ message such as "Enter a value to look for."
 | `0` | A client was served and disconnected. |
 | `1` | The pipe could not be created, or no permitted client was served. |
 | `2` | Invalid command line. |
+| `3` | Refused to run as administrator. |

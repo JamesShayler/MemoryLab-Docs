@@ -40,6 +40,20 @@ These work when the results table itself has the focus.
 | <kbd>Page Up</kbd> / <kbd>Page Down</kbd> | Scroll by a page |
 | <kbd>Home</kbd> / <kbd>End</kbd> | First or last result |
 
+## In the hex view
+
+These work when the table of bytes has the focus.
+
+| Keys | Action |
+| --- | --- |
+| <kbd>Left arrow</kbd> / <kbd>Right arrow</kbd> | Previous or next byte |
+| <kbd>Up arrow</kbd> / <kbd>Down arrow</kbd> | Byte in the previous or next row |
+| <kbd>Shift</kbd> with an arrow | Shorten or lengthen the selection from its first byte, up to 256 bytes |
+| <kbd>Page Up</kbd> / <kbd>Page Down</kbd> | Move by 16 rows |
+
+<kbd>Enter</kbd> in **New value** reviews the change; it does not write. In the
+confirmation window the default button is **Cancel**.
+
 ## Tour and help
 
 <kbd>Esc</kbd> closes the tour while the focus is in it, and closes an open

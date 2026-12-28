@@ -4,7 +4,7 @@ description: Unknown values, ranges, byte patterns, text encodings and strategie
 ---
 
 This page assumes you know the [memory scanner](/user-guide/memory-scanner/) and
-use **Advanced** mode. Everything here only reads memory.
+use **Advanced** mode. Everything here is scanning, which only reads memory.
 
 ## Unknown initial value
 

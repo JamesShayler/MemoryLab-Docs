@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: Fix problems building or starting MemoryLab and inspecting processes.
+description: Fix problems building or starting MemoryLab, inspecting processes, scanning and editing.
 ---
 
 ## Building
@@ -21,6 +21,7 @@ needs internet access.
 
 | Message | What to do |
 | --- | --- |
+| MemoryLab does not run as administratorâ€¦ | Start it normally. See [what is refused](/user-guide/memory-editor/#what-is-refused-and-why). |
 | The user interface files are missing. | Run `scripts\build.ps1`, which copies them into place. |
 | The MemoryLab engine could not be started. | Check that `memorylab-engine.exe` is beside `memorylab.exe` and was not blocked by security software. |
 | The Microsoft Edge WebView2 Runtime is required. | Install the WebView2 Runtime and check that `WebView2Loader.dll` is beside the app. |
@@ -35,6 +36,10 @@ for protected and elevated processes. Choose a process you started yourself.
 
 **"The engine did not respond."** A request got no answer within 10 seconds.
 MemoryLab tries again on later refreshes. If it continues, close and reopen it.
+
+**"The engine stopped responding and was restarted."** It gave no answer for 30
+seconds and MemoryLab replaced it. Any scan and the write history on screen are
+gone. The [write log](/user-guide/memory-editor/#the-write-log) is kept.
 
 **"The MemoryLab engine has stopped."** Restart MemoryLab.
 
@@ -98,6 +103,34 @@ out of memory, close other programs or search for something more specific.
 **"This engine does not support scanning."** The app and the engine are from
 different builds. Build both again.
 
-You cannot change a value you have found: MemoryLab only reads.
+## Editing
+
+**"This memory cannot be changed"** or **"refused and nothing was written".** The
+address is read-only, holds code, is mapped or shared, or belongs to a process
+MemoryLab does not write to. See
+[what is refused](/user-guide/memory-editor/#what-is-refused-and-why).
+
+**"The value changed before it could be written".** The program updated it. Select
+**Read again**. A value that changes constantly may never match; pause the program
+from inside it, if it can.
+
+**"The confirmation took too long to reach the engine".** Nothing was written. Try
+again.
+
+**"Another change is already waiting for confirmation".** Answer the open
+confirmation window first.
+
+**"The write could not be recorded in the log".** Check that the drive is not full
+and that the `logs` folder under `%LOCALAPPDATA%\SHARLAB\MemoryLab` can be
+written to.
+
+**"The outcome is unknown".** Read the value in the editor and check the
+[write log](/user-guide/memory-editor/#the-write-log) before trying again.
+
+**The value goes back.** The program writes it again from somewhere else, such as
+another copy or a calculation. MemoryLab cannot freeze values.
+
+**The program crashed or behaves strangely.** Restart it. If it saved the damage,
+restore your backup.
 
 Error codes are listed in [Error codes](/reference/error-codes/).

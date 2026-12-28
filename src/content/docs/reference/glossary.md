@@ -6,10 +6,12 @@ description: Terms used in MemoryLab and these documents.
 | Term | Meaning |
 | --- | --- |
 | Address | The number of a byte in a process's virtual address space. |
+| Atomic | Done in one step that nothing else can interrupt. |
 | Base address | The address where a region or module starts. |
 | Committed memory | Virtual memory backed by RAM or the page file. |
 | Elevated process | A process running with administrator rights. |
 | Engine | `memorylab-engine.exe`, the native process that inspects other processes. |
+| Bookmark | An address the editor remembers until MemoryLab closes. |
 | Host | `memorylab.exe`, the desktop window that shows the interface and relays messages to the engine. |
 | Module | An executable or DLL loaded into a process. |
 | Named pipe | A Windows mechanism that lets two processes exchange data. |
@@ -21,4 +23,6 @@ description: Terms used in MemoryLab and these documents.
 | Reserved memory | Addresses set aside but not yet usable. |
 | Scan | A search of a process's memory, made of one or more passes. |
 | Thread | A path of execution within a process. |
+| Watchlist | Addresses whose values the editor keeps reading until MemoryLab closes. |
+| Write | A change to a process's memory. |
 | Working set | The part of a process's memory currently in physical RAM. |

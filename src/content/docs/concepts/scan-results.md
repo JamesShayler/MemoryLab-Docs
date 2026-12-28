@@ -5,7 +5,7 @@ description: How scanning and narrowing work, what a match means, and how number
 
 A **memory scan** looks through a process's memory for bytes that match a value
 of a chosen [data type](/concepts/data-types/). MemoryLab's
-[scanner](/user-guide/memory-scanner/) only reads.
+[scanner](/user-guide/memory-scanner/) only reads; changing a value is done in the [editor](/user-guide/memory-editor/).
 
 ## Passes
 

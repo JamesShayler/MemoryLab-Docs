@@ -4,9 +4,8 @@ description: Search a process's memory for values, text and byte patterns, and e
 ---
 
 The scanner searches the memory of one process and then narrows the matches as
-the program changes. It is **read-only**: it cannot change, freeze or write any
-value. Editing memory is [planned](/user-guide/memory-editor/) and does not
-exist.
+the program changes. Scanning only reads. To change a value you have found, open
+it in the [memory editor](/user-guide/memory-editor/). Values cannot be frozen.
 
 Scan only software you own or are authorised to test. If you are new to
 scanning, start with
@@ -108,7 +107,7 @@ select **New scan** to choose others.
 
 ## Results
 
-![Scan results after the first pass: 7 matches. The Narrow down choices sit above a table of addresses, each showing 5000 under both Value now and At last scan, with a Copy button.](../../../assets/screenshots/scan-results.png)
+![Scan results after the first pass: 7 matches. The Narrow down choices sit above a table of addresses, each showing 5000 under both Value now and At last scan, with Copy, Edit and Watch actions.](../../../assets/screenshots/scan-results.png)
 
 | Column | Meaning |
 | --- | --- |
@@ -117,7 +116,7 @@ select **New scan** to choose others.
 | **At last scan** | The value recorded by the last finished pass, or a dash if the first pass did not finish |
 | **Protection** | Advanced mode. See [Memory regions](/concepts/memory-regions/). |
 | **Region type** | Advanced mode: `private`, `mapped` or `image` |
-| **Copy** | Copies the address |
+| **Actions** | **Copy** copies the address. **Edit** opens it in the [memory editor](/user-guide/memory-editor/). **Watch** adds it to the editor's [watchlist](/user-guide/memory-editor/#watchlist). |
 
 Results are listed in address order. The line above the table gives your
 position and the time the values were read. The table loads only the rows near

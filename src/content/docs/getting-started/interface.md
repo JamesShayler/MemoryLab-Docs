@@ -7,12 +7,12 @@ description: The parts of the MemoryLab window.
 
 | Control | What it does |
 | --- | --- |
-| **Explorer** / **Scanner** | Switches between the Process Explorer and the [memory scanner](/user-guide/memory-scanner/). |
+| **Explorer** / **Scanner** / **Editor** | Switches between the Process Explorer, the [memory scanner](/user-guide/memory-scanner/) and the [memory editor](/user-guide/memory-editor/). |
 | **Auto-refresh** | Updates the process list and the selected process every three seconds. On at each start. |
 | **Refresh** | Updates them now. |
 | **Simple** / **Advanced** | Chooses how much detail is shown. The pressed button is the current mode. |
 | **Light theme** / **Dark theme** | Names the theme you will switch to. |
-| **Show tour** | Opens the three-step introduction. |
+| **Show tour** | Opens the four-step introduction. |
 
 ## Process list
 
@@ -27,6 +27,7 @@ The right side describes the selected process. Until you select one, it asks you
 to choose a process. The **?** buttons beside labels explain them.
 
 - **Scan this process's memory** opens the scanner for the selected process.
+- **Open in memory editor** shows its memory in the editor.
 - **Simple** shows a summary.
 - **Advanced** adds tables of memory regions and loaded modules. Select a column
   heading to sort, and open **What do these columns mean?** for explanations.
@@ -38,6 +39,13 @@ The Scanner view replaces the list and details with the scan form, progress and
 looking for in plain words; **Advanced** shows the value type, comparison and
 other options.
 
+## Editor view
+
+The [memory editor](/user-guide/memory-editor/) replaces the list and details
+with a warning, the hex view, the form for a new value, the watchlist, bookmarks
+and write history. If a change is waiting for confirmation, or has a result you
+have not seen, the other views show a banner with **Show editor**.
+
 ## Messages
 
 A highlighted banner reports a problem, for example that a process has exited or
@@ -47,6 +55,6 @@ again** or a switch to a new instance of the program.
 A banner reading "Demo data: no engine is connected" means the interface is
 running in an ordinary web browser, as happens during frontend development. The
 processes shown then are invented, and so are the addresses and values of any
-scan.
+scan and the memory in the editor. Changes there affect nothing real.
 
 See also [Keyboard shortcuts](/reference/keyboard-shortcuts/).

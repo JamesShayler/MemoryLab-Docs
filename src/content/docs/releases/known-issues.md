@@ -7,7 +7,6 @@ These limitations apply to the 0.1.0 pre-release.
 
 ## Scanner
 
-- Values can be found and watched but not changed. Memory editing is planned.
 - Only one scan can exist at a time, and it cannot be saved or exported.
 - There is no undo of a narrowing step, and no wildcard in byte patterns.
 - Large scans write many gigabytes to the drive, which counts towards an SSD's
@@ -23,12 +22,30 @@ These limitations apply to the 0.1.0 pre-release.
 - The program keeps running during a pass, so the values are not a snapshot of
   one instant.
 
+## Editor
+
+- A write is **not atomic**: MemoryLab compares the bytes and then writes, and the
+  program can change them in between.
+- Changes can crash the target or corrupt its saves. Undo restores bytes only.
+- Values cannot be frozen.
+- Code, read-only, mapped and shared memory cannot be changed, and at most 256
+  bytes at once.
+- The watchlist and bookmarks are lost when MemoryLab closes.
+- Undo works only for changes made from the current window to a program still
+  running.
+- The write log is not encrypted and grows without limit.
+- The confirmation window shows text as UTF-8, so UTF-16 text can look odd there.
+
 ## General
 
-- Protected and elevated processes cannot be inspected or scanned.
+- Protected and elevated processes cannot be inspected, scanned or edited.
+- MemoryLab does not start with administrator rights, which includes the built-in
+  Administrator account and systems with User Account Control turned off.
+- Hardware shadow stack (CET) compatibility is set only in MSVC builds, not in
+  llvm-mingw builds.
 - The region list stops at 20,000 entries.
 - Details that exceed the 8 MiB response limit cannot be shown.
-- If the engine stops, you must restart MemoryLab.
+- If the engine exits, you must restart MemoryLab. One that stops answering is restarted after 30 seconds, and its scan is lost.
 - Auto-refresh is on again at every start, and the process list width and sort
   order are not remembered.
 - The theme does not follow later changes to the Windows theme.

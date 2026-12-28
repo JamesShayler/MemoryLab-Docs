@@ -3,9 +3,12 @@ title: Process Explorer
 description: Browse processes, search them and inspect memory regions and modules.
 ---
 
-The Process Explorer is where you choose and examine a process. It is read-only.
-To search the selected process's memory, select **Scan this process's memory** to
-open the [memory scanner](/user-guide/memory-scanner/).
+The Process Explorer is where you choose and examine a process. Looking here
+changes nothing. To search the selected process's memory, select **Scan this
+process's memory** to open the [memory scanner](/user-guide/memory-scanner/). To
+view it byte by byte, select **Open in memory editor** to open the
+[memory editor](/user-guide/memory-editor/), which can also change it after you
+confirm.
 
 ## Process list
 
@@ -24,7 +27,7 @@ and the previous list stays, labelled with the time it was taken.
 
 Select a process to see:
 
-![Process Explorer in Simple mode, dark theme. The list is filtered to a demo program, practice.exe, and the details show its process ID, location C:\Dev\demo\practice.exe, x64 architecture, memory in use, threads, committed memory and loaded modules, with a Scan this process's memory button.](../../../assets/screenshots/explorer-simple.png)
+![Process Explorer in Simple mode, dark theme. The list is filtered to a demo program, practice.exe, and the details show its process ID, location C:\Dev\demo\practice.exe, x64 architecture, memory in use, threads, committed memory and loaded modules, with Scan this process's memory and Open in memory editor buttons.](../../../assets/screenshots/explorer-simple.png)
 
 | Field | Meaning |
 | --- | --- |
@@ -46,9 +49,10 @@ themselves, such as access denied, are not retried automatically.
 
 ## Advanced mode
 
-Both tables can be sorted by selecting a column heading.
+Both tables can be sorted by selecting a column heading. **View** beside a
+committed region opens it in the [memory editor](/user-guide/memory-editor/).
 
-![Process Explorer in Advanced mode with practice.exe selected. Below the summary, the Memory regions tab lists each region's base address, size, protection, state and type.](../../../assets/screenshots/explorer-advanced.png)
+![Process Explorer in Advanced mode with practice.exe selected. Below the summary, the Memory regions tab lists each region's base address, size, protection, state and type, with a View link on committed regions.](../../../assets/screenshots/explorer-advanced.png)
 
 ### Memory regions
 

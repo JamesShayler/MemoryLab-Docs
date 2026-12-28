@@ -1,14 +1,216 @@
 ---
-title: Memory and hex editor (planned)
-description: The memory and hex editor is planned and not yet available.
+title: Memory editor
+description: Read memory as bytes and values, change it with confirmation, undo changes, and what MemoryLab refuses to write.
 ---
 
-:::caution[Planned - not implemented]
-There is no memory or hex editor in MemoryLab. The
-[memory scanner](/user-guide/memory-scanner/) can show the values it finds, but
-nothing in the current version can change the contents of a process's memory.
+The editor shows the memory of one process and can change it. It writes only
+what you have approved in a separate confirmation window, one change at a time.
+
+:::danger[Editing can break things]
+A wrong change can **crash a program** and can **corrupt its saved files**. Save
+your work and **back up save files** first. Do not edit online games or other
+software whose rules forbid it: it may be treated as cheating and can get an
+account banned. Edit only software you own or are authorised to test.
 :::
 
-The intent is to view memory as bytes and typed values, and to edit it in
-software you are authorised to test. Details will be documented when the feature
-exists.
+New to this? Start with
+[Your first memory edit](/getting-started/first-memory-edit/).
+
+## Opening the editor
+
+| From | What it opens |
+| --- | --- |
+| **Edit** on a [scan result](/user-guide/memory-scanner/#results) | The scanned process, at that address, with the scan's value type and encoding |
+| **Open in memory editor** in the [Process Explorer](/user-guide/process-explorer/) | The selected process, at a block of ordinary writable data, or failing that the program file |
+| **View** in the Advanced **Memory regions** table | The start of that region |
+| **Editor** in the top bar | The process already in the editor, or the selected one |
+
+The heading reads **Memory of** followed by the program's name and process ID.
+If you select a different process in the Process Explorer, the editor keeps the
+one it has and offers **Show … instead**.
+
+## The hex view
+
+Each row shows its starting address, the bytes in hexadecimal and the same bytes
+as ASCII characters, with a dot for anything that is not printable ASCII. It
+shows 16 rows.
+
+![Memory editor showing practice.exe. A table of 16 rows of bytes and their characters, with the first four bytes selected and the words PRACTICE PLAYER ONE readable further down. Below it, the selected address is described as private, RW-, can be changed, and the whole number reads 6250.](../../../assets/screenshots/editor-hex.png)
+
+- The bytes are read again about every 1.5 seconds. Bytes that differ from the
+  previous reading are highlighted.
+- `??` marks a byte that cannot be read, for example in unused addresses or a
+  guard page.
+- **Address** and **Go** jump to a hexadecimal address, with or without `0x`.
+- **Previous page** and **Next page** move by 16 rows.
+- **Bytes per row** is 8, 16 (the default) or 32.
+
+Click a byte to select it. Shift-click, or <kbd>Shift</kbd> with the arrow keys,
+selects up to 256 bytes. See
+[keyboard shortcuts](/reference/keyboard-shortcuts/#in-the-hex-view).
+
+Beside the table, MemoryLab shows the selected address, its region's type and
+protection, whether it **can be changed**, and what the bytes mean as values:
+
+- **Simple** mode: **Whole number** (`i32`), **Decimal number** (`f32`), **Text**
+  (UTF-8) and **Wide text** (UTF-16).
+- **Advanced** mode: every integer and floating point type, plus both kinds of
+  text.
+
+The two text readings use the selected bytes. The numbers start at the first
+selected byte.
+
+## Changing a value
+
+1. Select the first byte to change.
+2. Choose the **Kind of value**. Simple mode offers whole number, decimal number
+   and text; Advanced mode offers all [value types](/concepts/data-types/),
+   including **Byte pattern**. For text, choose **UTF-8** or **UTF-16**.
+3. Enter the **New value**, written as for the
+   [scanner](/user-guide/memory-scanner/#entering-values).
+4. Select **Review change at** followed by the address. MemoryLab reads the
+   current bytes and shows old against new. Nothing is written.
+5. Select **Continue to confirmation**, or **Cancel**.
+6. In the window **MemoryLab - Confirm memory write**, select **Write to
+   memory**. **Cancel** is the default button.
+
+![The edit controls under the hex view: the selected bytes read as whole number 6250, with Bookmark and Watch buttons, Kind of value set to Whole number, 9999 typed as the new value, and a button to review the change at the selected address.](../../../assets/screenshots/editor-form.png)
+
+![The Check the change panel above the hex view, listing the program practice.exe, the address, type i32, old value 6250 and new value 9999 with their bytes. It says nothing has been written and offers Continue to confirmation and Cancel.](../../../assets/screenshots/editor-review.png)
+
+![Windows dialog titled MemoryLab - Confirm memory write. It asks to write 4 bytes, shows the address, current value 6250, new value 9999, their bytes, the process practice.exe and its path C:\Dev\demo\practice.exe, warns that the process may misbehave, and offers Write to memory and Cancel, with Cancel as the default.](../../../assets/screenshots/editor-confirm.png)
+
+The confirmation window belongs to the desktop app, not to the page you were
+typing in. It shows the number of bytes, the process ID, the address, the
+current and new values and their bytes, and the program's name and full path as
+Windows reports them. It warns you if the address is inside a loaded program or
+library (**image** memory). Only one change can wait for confirmation at a time.
+
+A change is 1 to 256 bytes and covers exactly as many bytes as the new value
+takes:
+
+- A number replaces as many bytes as its type has, even if you selected fewer.
+  The panel says so when more bytes are affected than you selected.
+- Text **shorter than your selection** is followed by zero bytes to the end of
+  the selection.
+- Text longer than the selection overwrites the bytes after it. MemoryLab does
+  not add a terminating zero.
+
+The confirmation window reads text as UTF-8, so a UTF-16 change can look odd
+there. Check the bytes.
+
+### What the result means
+
+| Message | Meaning |
+| --- | --- |
+| **Written, and confirmed by reading it back.** | The new bytes were there just after writing. |
+| **The bytes were sent, but reading them back did not show the new value.** | The program may have changed it again at once. |
+| **Only … of … bytes were written.** | The program may hold a damaged value. Check it, or undo. |
+| **You did not confirm the change** | You cancelled. Nothing was written. |
+| **The change was refused and nothing was written** | See [what is refused](#what-is-refused-and-why). |
+| **The value changed before it could be written** | Nothing was written. Select **Read again** to review against the new value. |
+| **The outcome is unknown** | No usable reply arrived: the change may or may not have been made. MemoryLab does not send it again. Check the value first. |
+
+MemoryLab compares the current bytes with the ones you reviewed just before
+writing. This is **not atomic**: the program keeps running and can change the
+value in between.
+
+It does not freeze values. If the program updates the number, your change is
+replaced.
+
+## Watchlist
+
+The watchlist shows values that update while the editor is open. Add to it with
+**Watch** on a scan result, or **Watch** beside the hex view, which uses the
+current **Kind of value**. It holds up to 100 entries. Each can have a label, and
+has **Show** and **Remove**. A value longer than 16 bytes shows its beginning.
+**unavailable** means it cannot be read, for example because the program has
+exited.
+
+## Bookmarks
+
+**Bookmark** beside the hex view remembers the selected address so that you can
+return to it with **Show**.
+
+:::note
+The watchlist and bookmarks last **only until you close MemoryLab**. They are not
+saved to disk. Addresses usually change when the program restarts anyway.
+:::
+
+## History and undo
+
+**Write history** lists the changes made in this session, newest first, up to
+200: the time, program, address, old and new bytes, and the outcome
+(`written`, `unverified`, `partial` or `failed`). Cancelled and refused changes
+are not listed.
+
+![The lower part of the memory editor after a write: the selected value now reads 9999, the Watchlist and Bookmarks are empty, and Write history has one row with the time, practice.exe, the address, the old and new bytes, the outcome written and an Undo link.](../../../assets/screenshots/editor-history.png)
+
+**Undo** prepares a new write that puts the old bytes back. You review and
+confirm it like any other change, and it is refused if the memory is no longer
+writable. If the value has changed since your write, the panel says so before
+you continue. Undo restores bytes only: it cannot undo a crash, a saved file or
+anything the program did with the changed value.
+
+Undo is available only for changes made from this window to a program that is
+still running. The history starts again when MemoryLab closes, or if the engine
+is restarted.
+
+## What is refused and why
+
+| Refused | Why |
+| --- | --- |
+| Read-only memory and code, including anything executable | Changing instructions is a different and far riskier job. MemoryLab never changes a page's protection. |
+| Mapped memory (a file, or memory shared with other programs) | The change could alter a file on disk or affect other programs. |
+| Guard pages, reserved or free addresses | There is no ordinary data there. |
+| A range that crosses the end of its memory region | The whole change must lie in one region. |
+| More than 256 bytes at once | Keeps each change small enough to check. |
+| MemoryLab's own processes | It does not edit itself. |
+| Protected or elevated processes | Windows does not let a normally started program open them. |
+| A process that exited, or whose ID now belongs to another | The address would mean nothing. |
+| A value that is no longer what you reviewed | You would be overwriting something you have not seen. |
+| A write that cannot be recorded in the log | Every write must leave a record. |
+
+Ordinary data is what remains: committed **private** or **image** memory that is
+plain read-write (`RW-`) or copy-on-write (`RC-`). See
+[Memory regions](/concepts/memory-regions/). Image memory is allowed, with a
+warning.
+
+MemoryLab itself **refuses to run as administrator**, so that it cannot reach
+processes your account normally cannot. This also applies if Windows runs all
+your programs with administrator rights, as with the built-in Administrator
+account or with User Account Control turned off.
+
+## The write log
+
+Every write that passes the checks and is about to be made is recorded in:
+
+```text
+%LOCALAPPDATA%\SHARLAB\MemoryLab\logs\writes.jsonl
+```
+
+Each line is one JSON object. There is one line before the write (`"event":
+"begin"`) and one with the outcome (`"event": "end"`).
+
+| Field | Contents |
+| --- | --- |
+| `time` | Unix time in milliseconds |
+| `event` | `begin` or `end` |
+| `engine`, `write` | The engine's process ID and a counter, which pair the two lines |
+| `pid`, `startTime`, `name`, `path` | The target process |
+| `address` | Where the write was made |
+| `previous`, `bytes` | The bytes before, and the bytes to write |
+| `written`, `readBack`, `outcome` | Only on the `end` line |
+
+A `begin` line without an `end` line means the outcome was not recorded.
+
+:::caution
+The log holds bytes copied from the programs you edit, which can be personal
+data, and their file paths. It is not encrypted and MemoryLab never deletes or
+trims it. You can delete it while MemoryLab is closed.
+:::
+
+## When the program exits
+
+The editor says the program has exited, and its addresses no longer mean
+anything. Select it again in the Process Explorer once it is running.

@@ -7,7 +7,7 @@ In this tutorial you find one number in the memory of a program you wrote
 yourself. It takes three ideas: scan for the value you can see, change the
 value, and narrow down.
 
-Scanning only **reads**. MemoryLab cannot change anything in another program.
+Scanning only **reads**: nothing in this tutorial changes the other program.
 
 This tutorial assumes you have [built MemoryLab](/getting-started/installation/)
 and can [start it](/getting-started/first-launch/).
@@ -69,7 +69,7 @@ only one match. In most programs there are many, because other parts of their
 memory hold the same number by chance; the next steps are how you tell them
 apart.
 
-![Scan results after the first pass: 7 matches. The Narrow down choices sit above a table of addresses, each showing 5000 under both Value now and At last scan, with a Copy button.](../../../assets/screenshots/scan-results.png)
+![Scan results after the first pass: 7 matches. The Narrow down choices sit above a table of addresses, each showing 5000 under both Value now and At last scan, with Copy, Edit and Watch actions.](../../../assets/screenshots/scan-results.png)
 
 ## 4. Change the value and narrow down
 
@@ -108,8 +108,8 @@ Select **Copy** to copy its address.
 
 Select **New scan** when you want to start over.
 
-Next: the [memory scanner guide](/user-guide/memory-scanner/) describes every
-control, and [Understanding scan results](/concepts/scan-results/) explains how
+Next: [change the score you found](/getting-started/first-memory-edit/). The
+[memory scanner guide](/user-guide/memory-scanner/) describes every control, and [Understanding scan results](/concepts/scan-results/) explains how
 matching works.
 
 ## If you find nothing
