@@ -49,4 +49,39 @@ switch to a new instance.
 **You see "Demo data".** The interface is running in a browser. Start
 `memorylab.exe` instead.
 
+## Scanning
+
+**Nothing matched.** Check that the value is the one on screen now. Then try
+other forms of it: **A number with decimals** (or `f32`, `f64`), wide text (or
+UTF-16), or, in Advanced mode, turn off **Aligned addresses only** or
+**Writable memory only**. Some programs store a value multiplied, offset or
+encoded; try an unknown initial value.
+
+**The result disappeared after narrowing.** The value may not have been updated
+yet when the pass read it, or the program may have moved it. Start a new scan and
+narrow after the program shows the new value.
+
+**"The result list is incomplete".** The
+[result limit](/advanced/performance/#result-limit) was reached. Start a new scan
+with a more specific value or type.
+
+**Some memory "could not be read and was skipped".** This is normal for memory
+that changes while a scan runs.
+
+**"Windows did not allow MemoryLab to read this process."** Protected and
+elevated processes are off limits by design.
+
+**"The program being scanned has exited."** Its addresses no longer mean
+anything. Start it again and start a new scan.
+
+**"The engine no longer has this scan."** Start a new scan.
+
+**"The scan could not finish."** The message after it says why. If the engine ran
+out of memory, close other programs or search for something more specific.
+
+**"This engine does not support scanning."** The app and the engine are from
+different builds. Build both again.
+
+You cannot change a value you have found: MemoryLab only reads.
+
 Error codes are listed in [Error codes](/reference/error-codes/).

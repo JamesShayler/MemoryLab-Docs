@@ -9,6 +9,11 @@ Nothing has been released yet.
 
 ### Added
 
+- Read-only memory scanner: integer, floating point, text and byte-pattern
+  searches, unknown initial values, and narrowing over later passes, with
+  progress, cancel and a live result list.
+- `scan.*` methods and the `scan_not_found`, `scan_busy` and `scan_failed` error
+  codes in protocol version 1.
 - Engine serving read-only process listing and process details over a named
   pipe, using protocol version 1.
 - WebView2 desktop host.

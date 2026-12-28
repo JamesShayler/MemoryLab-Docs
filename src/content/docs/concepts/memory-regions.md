@@ -7,6 +7,10 @@ A **region** is a run of neighbouring pages that share the same properties.
 In [Advanced mode](/user-guide/process-explorer/) MemoryLab lists the committed
 and reserved regions of a process.
 
+The [memory scanner](/user-guide/memory-scanner/#what-can-be-scanned) searches
+only committed memory that can be read, skipping guard pages, and by default only
+memory that can be written to.
+
 ## State
 
 | Value | Meaning |

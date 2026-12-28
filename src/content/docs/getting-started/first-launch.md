@@ -39,4 +39,5 @@ processes, including elevated and system processes; this is expected.
 
 If the app does not start, see [Troubleshooting](/advanced/troubleshooting/).
 
-Next: [Understanding the interface](/getting-started/interface/).
+Next: [Understanding the interface](/getting-started/interface/), then
+[Your first memory scan](/getting-started/first-memory-scan/).

@@ -39,14 +39,14 @@ export default defineConfig({
 						{ slug: 'getting-started/installation' },
 						{ slug: 'getting-started/first-launch' },
 						{ slug: 'getting-started/interface' },
-						soon('getting-started/first-memory-scan'),
+						{ slug: 'getting-started/first-memory-scan' },
 					],
 				},
 				{
 					label: 'User guide',
 					items: [
 						{ slug: 'user-guide/process-explorer' },
-						soon('user-guide/memory-scanner'),
+						{ slug: 'user-guide/memory-scanner' },
 						soon('user-guide/memory-editor'),
 						soon('user-guide/debugger'),
 						soon('user-guide/runtime-tools'),
@@ -66,7 +66,7 @@ export default defineConfig({
 				{
 					label: 'Advanced',
 					items: [
-						soon('advanced/advanced-scanning'),
+						{ slug: 'advanced/advanced-scanning' },
 						soon('advanced/debugging-workflows'),
 						{ slug: 'advanced/performance' },
 						soon('advanced/custom-layouts'),

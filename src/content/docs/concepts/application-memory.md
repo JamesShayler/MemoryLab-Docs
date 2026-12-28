@@ -33,4 +33,7 @@ The executable and the DLLs it uses are **modules**. Alongside them are the
 heap, where a program creates data while running, and a **stack** for each
 thread.
 
+The [memory scanner](/user-guide/memory-scanner/) searches the contents of this
+memory for values.
+
 Next: [Addresses](/concepts/addresses/).

@@ -3,7 +3,9 @@ title: Process Explorer
 description: Browse processes, search them and inspect memory regions and modules.
 ---
 
-The Process Explorer is MemoryLab's only tool today. It is read-only.
+The Process Explorer is where you choose and examine a process. It is read-only.
+To search the selected process's memory, select **Scan this process's memory** to
+open the [memory scanner](/user-guide/memory-scanner/).
 
 ## Process list
 

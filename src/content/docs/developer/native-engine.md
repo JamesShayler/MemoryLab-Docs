@@ -20,6 +20,7 @@ unrecognised argument or invalid process ID ends the engine with exit code 2.
 | `engine/core` | Entry point and request dispatcher |
 | `engine/ipc` | Named pipe transport |
 | `engine/process` | Read-only process inspection |
+| `engine/scanner` | Read-only memory scanner |
 
 ## Inspection
 
@@ -30,8 +31,20 @@ unrecognised argument or invalid process ID ends the engine with exit code 2.
 | Modules | `CreateToolhelp32Snapshot` with module flags |
 | Regions | `VirtualQueryEx` on a handle opened with `PROCESS_QUERY_INFORMATION` and `SYNCHRONIZE` |
 
-The engine requests no debug privilege and no right to read or write another
-process's memory.
+The engine requests no debug privilege and never asks for the right to write to
+another process.
+
+## Scanning
+
+The scanner opens the target with `PROCESS_QUERY_INFORMATION`, `PROCESS_VM_READ`
+and `SYNCHRONIZE`, lists memory with `VirtualQueryEx` and reads it with
+`ReadProcessMemory`. Inspection in the Process Explorer does not ask for read
+access.
+
+A pass runs on background threads, so status, results and cancel requests are
+answered while it works. Results are stored per block of memory in a compact
+form, within a [fixed limit](/advanced/performance/#result-limit). Parts that
+cannot be read are counted and skipped. The session ends with the engine.
 
 A process lifetime is identified by PID plus creation time. While collecting
 details, the engine holds a handle so the PID cannot be reused underneath it.

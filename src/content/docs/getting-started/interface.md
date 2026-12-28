@@ -7,6 +7,7 @@ description: The parts of the MemoryLab window.
 
 | Control | What it does |
 | --- | --- |
+| **Explorer** / **Scanner** | Switches between the Process Explorer and the [memory scanner](/user-guide/memory-scanner/). |
 | **Auto-refresh** | Updates the process list and the selected process every three seconds. On at each start. |
 | **Refresh** | Updates them now. |
 | **Simple** / **Advanced** | Chooses how much detail is shown. The pressed button is the current mode. |
@@ -25,9 +26,17 @@ corner of this column to make it wider or narrower.
 The right side describes the selected process. Until you select one, it asks you
 to choose a process. The **?** buttons beside labels explain them.
 
+- **Scan this process's memory** opens the scanner for the selected process.
 - **Simple** shows a summary.
 - **Advanced** adds tables of memory regions and loaded modules. Select a column
   heading to sort, and open **What do these columns mean?** for explanations.
+
+## Scanner view
+
+The Scanner view replaces the list and details with the scan form, progress and
+[results](/user-guide/memory-scanner/#results). **Simple** asks what you are
+looking for in plain words; **Advanced** shows the value type, comparison and
+other options.
 
 ## Messages
 
@@ -37,6 +46,7 @@ again** or a switch to a new instance of the program.
 
 A banner reading "Demo data: no engine is connected" means the interface is
 running in an ordinary web browser, as happens during frontend development. The
-processes shown then are invented.
+processes shown then are invented, and so are the addresses and values of any
+scan.
 
 See also [Keyboard shortcuts](/reference/keyboard-shortcuts/).

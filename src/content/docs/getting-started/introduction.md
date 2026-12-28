@@ -8,23 +8,24 @@ development, debugging, research and authorised testing.
 
 ## What works today
 
-Version 0.1.0 is a pre-release. It provides a **read-only Process Explorer**:
+Version 0.1.0 is a pre-release. It provides a **read-only Process Explorer** and
+a **read-only memory scanner**:
 
 - a list of running processes with search;
 - each process's location, architecture, memory in use and thread count;
 - in Advanced mode, sorting, memory regions and loaded modules;
 - Simple and Advanced modes, and light and dark themes;
-- inline explanations and a short tour.
+- inline explanations and a short tour;
+- [searching a process's memory](/user-guide/memory-scanner/) for numbers, text
+  and byte patterns, and narrowing the matches.
 
-It reads information only. It does not read the contents of another process's
-memory, and it changes nothing in other processes.
+It only reads. It changes nothing in other processes.
 
 ## What is planned
 
 These are **not implemented**:
 
-- memory scanner
-- memory and hex editor
+- memory and hex editor, including changing a value found by a scan
 - debugger
 - runtime diagnostics
 - workspaces

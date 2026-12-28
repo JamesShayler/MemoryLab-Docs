@@ -1,6 +1,6 @@
 ---
 title: Error codes
-description: Error codes returned by the engine and the interface.
+description: Error codes returned by the engine, host and interface, including scanner errors.
 ---
 
 ## Engine errors
@@ -13,12 +13,27 @@ response.
 | `invalid_request` | The request is too large, too deeply nested, not a JSON object, or has a missing or wrong `id`, `v`, `method` or `params`. |
 | `unsupported_version` | `v` is not a supported protocol version. |
 | `unknown_method` | The method does not exist. |
-| `invalid_params` | A parameter is missing or malformed. |
+| `invalid_params` | A parameter is missing or malformed, or a scan value or comparison does not suit the value type. |
 | `process_not_found` | The process is no longer running. |
 | `process_changed` | The process ID now belongs to a different process. |
 | `access_denied` | Windows denied access to the process. |
 | `response_too_large` | The result exceeds the response size limit. |
 | `internal_error` | The engine could not complete the request. |
+
+## Scan errors
+
+| Code | Meaning | What to do |
+| --- | --- | --- |
+| `scan_not_found` | The `scanId` is unknown, closed or replaced by a newer scan. | Start a new scan. |
+| `scan_busy` | `scan.next` was sent while a pass was running. | Wait for the pass to end, or cancel it. |
+| `scan_failed` | A pass could not finish. Reported in the `error` field of `scan.status`, with a message. | Try again. If the engine ran out of memory, close other programs or search for something more specific. |
+
+A scan can also report `access_denied` (starting it), `process_changed`
+(starting it), `process_not_found` (starting it, narrowing, or in `scan.status`
+when the program exits during a pass) and `invalid_params`.
+
+Reaching the [result limit](/advanced/performance/#result-limit) is not an error:
+the pass completes and is marked as incomplete.
 
 ## Host errors
 
@@ -38,7 +53,10 @@ Produced by the user interface itself.
 | Code | Meaning |
 | --- | --- |
 | `timeout` | No response within 10 seconds. |
-| `invalid_response` | The response had neither a result nor an error. |
+| `invalid_response` | The response did not have the expected form. |
+
+The scanner also checks what you type before sending it, and shows a plain
+message such as "Enter a value to look for."
 
 ## Engine exit codes
 

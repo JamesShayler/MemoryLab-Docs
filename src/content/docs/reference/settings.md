@@ -3,7 +3,9 @@ title: Settings
 description: The options MemoryLab has and where they are stored.
 ---
 
-There is no settings screen. The options are the controls in the top bar.
+There is no settings screen. The general options are the controls in the top bar;
+scan options are part of the scan form and listed
+[below](#scan-options).
 
 | Setting | Values | Default | Remembered |
 | --- | --- | --- | --- |
@@ -23,3 +25,23 @@ in:
 
 Deleting this folder while MemoryLab is closed resets them. The theme is saved on
 the first run, so later changes to the Windows theme are not followed.
+
+## Scan options
+
+None of these are remembered after MemoryLab is closed. See the
+[memory scanner guide](/user-guide/memory-scanner/) for what each one does.
+
+| Option | Mode | Default |
+| --- | --- | --- |
+| What are you looking for? | Simple | A whole number I can see |
+| Stored as wide text | Simple, text | Off |
+| It probably has decimals | Simple, unseen value | Off |
+| Value type | Advanced | `i32` |
+| Comparison | Advanced | Is exactly |
+| Text encoding | Advanced, text | UTF-8 |
+| Aligned addresses only | Advanced, numbers | On |
+| Writable memory only | Advanced | On |
+
+Simple mode always uses aligned addresses and writable memory, whatever the
+Advanced settings say. The number of scan threads and the
+[result limit](/advanced/performance/#result-limit) cannot be changed.

@@ -49,6 +49,21 @@ node tests/e2e/smoke.mjs
 Use `--bin build/msvc/bin` for an MSVC build. Its screenshot shows the real
 process list of your computer, so check it before sharing.
 
+## Scanner benchmark
+
+The benchmark is not part of `ctest`. From the source folder, with other busy
+programs closed:
+
+```powershell
+.\tests\performance\record.ps1
+.\tests\performance\record.ps1 -SizeMiB 512 -Reps 10
+```
+
+Use `-Preset msvc` for an MSVC build. Each run appends the commit, processor,
+processor load beforehand, memory, Windows version and measurements to
+`tests\performance\history\scan.jsonl`; no user or machine names are recorded.
+It needs `git` on `PATH`.
+
 ## Frontend
 
 ```powershell
