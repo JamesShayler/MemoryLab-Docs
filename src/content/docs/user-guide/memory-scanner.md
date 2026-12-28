@@ -40,6 +40,8 @@ Two extra choices:
 
 Simple mode always searches aligned addresses in writable memory.
 
+![Scanner in Simple mode, scanning practice.exe. A whole number I can see is selected under What are you looking for, 5000 is typed as the number on screen, and the First scan button is below.](../../../assets/screenshots/scan-setup.png)
+
 ## First scan in Advanced mode
 
 | Setting | Choices | Default |
@@ -53,6 +55,8 @@ Simple mode always searches aligned addresses in writable memory.
 
 The **?** buttons explain the value type, encoding, alignment and writable
 settings. Then select **First scan**.
+
+![Scanner first-scan form in Advanced mode: Value type set to i32, Comparison set to Is exactly, an empty Value box, and Aligned addresses only and Writable memory only both ticked.](../../../assets/screenshots/scan-setup-advanced.png)
 
 Turning off **Aligned addresses only** or **Writable memory only** tests more
 places, so it takes longer and can give more matches.
@@ -98,7 +102,11 @@ For text and byte patterns only an exact value, **changed** and **not changed**
 are offered. The value type and the other first-scan settings stay as they were;
 select **New scan** to choose others.
 
+![Scan results after narrowing to 6250: 2 matches. The first address now reads 7100 under Value now, marked changed, while At last scan still shows 6250; the second still reads 6250.](../../../assets/screenshots/scan-narrowed.png)
+
 ## Results
+
+![Scan results after the first pass: 7 matches. The Narrow down choices sit above a table of addresses, each showing 5000 under both Value now and At last scan, with a Copy button.](../../../assets/screenshots/scan-results.png)
 
 | Column | Meaning |
 | --- | --- |

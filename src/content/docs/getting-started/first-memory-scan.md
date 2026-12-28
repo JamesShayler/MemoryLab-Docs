@@ -61,11 +61,15 @@ The heading now reads **Scanning practice.exe** with its process ID.
 2. In **The number on screen right now**, type `5000`.
 3. Select **First scan**.
 
+![Scanner in Simple mode, scanning practice.exe. A whole number I can see is selected under What are you looking for, 5000 is typed as the number on screen, and the First scan button is below.](../../../assets/screenshots/scan-setup.png)
+
 When the pass ends, a line such as "Pass 1 finished:" followed by the number of
 matches appears, with a table of results below it. A program this small may give
 only one match. In most programs there are many, because other parts of their
 memory hold the same number by chance; the next steps are how you tell them
 apart.
+
+![Scan results after the first pass: 7 matches. The Narrow down choices sit above a table of addresses, each showing 5000 under both Value now and At last scan, with a Copy button.](../../../assets/screenshots/scan-results.png)
 
 ## 4. Change the value and narrow down
 
@@ -90,6 +94,8 @@ Change the score once more and watch the table. MemoryLab re-reads the visible
 rows about every one and a half seconds. The address that holds your score shows
 the new number in **Value now**, marked **changed**, while **At last scan** still
 shows the old one.
+
+![Scan results after narrowing to 6250: 2 matches. The first address now reads 7100 under Value now, marked changed, while At last scan still shows 6250; the second still reads 6250.](../../../assets/screenshots/scan-narrowed.png)
 
 Select **Copy** to copy its address.
 

@@ -24,6 +24,8 @@ and the previous list stays, labelled with the time it was taken.
 
 Select a process to see:
 
+![Process Explorer in Simple mode, dark theme. The list is filtered to a demo program, practice.exe, and the details show its process ID, location C:\Dev\demo\practice.exe, x64 architecture, memory in use, threads, committed memory and loaded modules, with a Scan this process's memory button.](../../../assets/screenshots/explorer-simple.png)
+
 | Field | Meaning |
 | --- | --- |
 | Process ID | The number Windows gives the running program |
@@ -45,6 +47,8 @@ themselves, such as access denied, are not retried automatically.
 ## Advanced mode
 
 Both tables can be sorted by selecting a column heading.
+
+![Process Explorer in Advanced mode with practice.exe selected. Below the summary, the Memory regions tab lists each region's base address, size, protection, state and type.](../../../assets/screenshots/explorer-advanced.png)
 
 ### Memory regions
 
