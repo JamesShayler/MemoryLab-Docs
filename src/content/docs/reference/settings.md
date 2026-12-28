@@ -41,7 +41,12 @@ None of these are remembered after MemoryLab is closed. See the
 | Text encoding | Advanced, text | UTF-8 |
 | Aligned addresses only | Advanced, numbers | On |
 | Writable memory only | Advanced | On |
+| Use temporary disk space for large scans | Advanced | On |
 
-Simple mode always uses aligned addresses and writable memory, whatever the
-Advanced settings say. The number of scan threads and the
-[result limit](/advanced/performance/#result-limit) cannot be changed.
+Simple mode always uses aligned addresses and writable memory, and allows
+temporary disk space, whatever the Advanced settings say. The number of scan
+threads and the sizes of the
+[result limits](/advanced/performance/#result-limit) cannot be changed. Scan
+results that go to disk are stored in
+[temporary files](/advanced/performance/#temporary-files), separate from the
+settings above.

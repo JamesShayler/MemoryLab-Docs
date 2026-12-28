@@ -1,6 +1,6 @@
 ---
 title: Performance
-description: What affects scan time, the result limit, and how MemoryLab limits its work.
+description: What affects scan time, result limits, temporary files on disk, and how MemoryLab limits its work.
 ---
 
 No benchmark results have been published for MemoryLab.
@@ -27,20 +27,65 @@ scanned and the interface. The number cannot be changed in MemoryLab.
 
 ## Result limit
 
-The engine keeps at most **512 MiB** of stored results, and **one pass can add at
-most 384 MiB** of that. So a first pass stops at 384 MiB, which leaves room to
-narrow: while a later pass runs, the old and the new results exist side by side.
-The limit covers addresses and recorded values. There is no fixed number of
-matches: how many fit depends on the type, on how the matches are spread, and on
-what they hold. The limit cannot be changed.
+The engine keeps stored results in memory up to **512 MiB**, and writes what does
+not fit to [temporary files](#temporary-files) on disk. Small scans never touch
+the disk.
 
-When it is reached, the pass ends early, keeps what it has, and MemoryLab warns
-that **the result list is incomplete**. The warning stays for later passes of the
-same scan. Start a new scan with a specific value, a narrower type, or writable
-memory only.
+| Limit | Value |
+| --- | --- |
+| Results held in memory | 512 MiB, of which one pass adds at most 384 MiB before using the disk |
+| Temporary files | 64 GiB in all, of which one pass uses at most 48 GiB |
+| Free space | Never less than 8 GiB is left free on the drive |
 
-Scans with an unknown initial value use the most, because they record what the
-memory holds.
+A pass takes at most three quarters of each limit so that the next pass has room:
+while a later pass runs, the old and the new results exist side by side. The
+sizes of these limits cannot be changed in MemoryLab. You can turn disk use off
+with **Use temporary disk space for large scans** in Advanced mode; then only the
+memory limit applies.
+
+When a pass runs out of room, it ends early, keeps what it has, and MemoryLab
+warns that **the result list is incomplete**. The warning stays for later passes
+of the same scan. Usually the cause is the disk: the drive is nearly full, the
+limit was reached, or a temporary file could not be created or written. Free some
+space, or start a new scan with a specific value or a narrower type.
+
+## Temporary files
+
+Scans that produce a lot of results, mostly those with an **unknown initial
+value**, store them in:
+
+```text
+%LOCALAPPDATA%\SHARLAB\MemoryLab\scan
+```
+
+:::caution[These files hold the scanned program's memory]
+Whatever was in that memory, including passwords, keys or personal data, can be
+in them.
+
+- They are **not encrypted** by MemoryLab.
+- Only your user account is given access, and no other program can open a file
+  while MemoryLab has it open.
+- Windows deletes a file when MemoryLab closes it, and also when the engine
+  exits or is killed. A file left behind by a power cut or system crash is
+  deleted the next time MemoryLab's engine starts.
+- Deleting is **not a secure wipe**. The data may be recoverable from the drive
+  afterwards.
+:::
+
+A file is closed when no current result needs it, for example after **New scan**
+or when you close MemoryLab.
+
+### Disk space and SSD wear
+
+While files exist, the scanner shows how much disk space they are using.
+
+**Large scans write many gigabytes to your drive.** A first pass for an unknown
+value can write about as much as the memory it scans, and later passes write
+again while the list is still large. On an SSD this counts towards its write
+endurance, and it adds up if you repeat such scans often. To write less, search
+for a known value where you can, choose the narrowest scope that will do (keep
+**Writable memory only** on), and select **New scan** when you have finished so
+that the files are released.
 
 ## Watching results
 

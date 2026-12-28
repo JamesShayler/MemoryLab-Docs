@@ -10,8 +10,16 @@ These limitations apply to the 0.1.0 pre-release.
 - Values can be found and watched but not changed. Memory editing is planned.
 - Only one scan can exist at a time, and it cannot be saved or exported.
 - There is no undo of a narrowing step, and no wildcard in byte patterns.
-- [Stored results are limited](/advanced/performance/#result-limit): 384 MiB per
-  pass and 512 MiB in all. Beyond that the list is incomplete.
+- Large scans write many gigabytes to the drive, which counts towards an SSD's
+  write endurance.
+- [Temporary scan files](/advanced/performance/#temporary-files) contain the
+  scanned program's memory. They are deleted when closed but not encrypted or
+  securely wiped.
+- [Results are limited](/advanced/performance/#result-limit) by memory, a disk
+  limit of 64 GiB and the free space on the drive. Beyond that the list is
+  incomplete.
+- The temporary files are always on the drive that holds your local application
+  data.
 - The program keeps running during a pass, so the values are not a snapshot of
   one instant.
 

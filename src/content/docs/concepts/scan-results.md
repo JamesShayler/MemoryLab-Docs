@@ -18,6 +18,10 @@ A scan is a series of **passes**:
 A first scan for a common value can match many addresses. Change the value in
 the program, narrow down, and repeat until few remain.
 
+Results that do not fit in memory are kept in
+[temporary files](/advanced/performance/#temporary-files) on disk, which hold
+data copied from the scanned program.
+
 ## Unknown values
 
 If you cannot see the number, the first pass records what every candidate

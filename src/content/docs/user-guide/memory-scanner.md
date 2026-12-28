@@ -38,7 +38,8 @@ Two extra choices:
 - **It probably has decimals** (with *Something I cannot see*) records `f32`
   values instead of `i32`.
 
-Simple mode always searches aligned addresses in writable memory.
+Simple mode always searches aligned addresses in writable memory, and uses
+temporary disk space when a scan needs it.
 
 ![Scanner in Simple mode, scanning practice.exe. A whole number I can see is selected under What are you looking for, 5000 is typed as the number on screen, and the First scan button is below.](../../../assets/screenshots/scan-setup.png)
 
@@ -52,11 +53,12 @@ Simple mode always searches aligned addresses in writable memory.
 | **Text encoding** | **UTF-8** or **UTF-16**. Shown for text only. | UTF-8 |
 | **Aligned addresses only** | For numbers, tests only addresses divisible by the size of the type. Not shown for text or byte patterns, which are searched at every address. | On |
 | **Writable memory only** | Searches only memory the program can write to. Turn it off to include read-only data and code. | On |
+| **Use temporary disk space for large scans** | Lets results that do not fit in memory go to [temporary files](#large-scans-and-temporary-files). Off keeps everything in memory, so a large scan is cut short sooner. | On |
 
-The **?** buttons explain the value type, encoding, alignment and writable
-settings. Then select **First scan**.
+The **?** buttons explain the value type, encoding, alignment, writable and
+temporary disk space settings. Then select **First scan**.
 
-![Scanner first-scan form in Advanced mode: Value type set to i32, Comparison set to Is exactly, an empty Value box, and Aligned addresses only and Writable memory only both ticked.](../../../assets/screenshots/scan-setup-advanced.png)
+![Scanner first-scan form in Advanced mode: Value type set to i32, Comparison set to Is exactly, an empty Value box, and Aligned addresses only, Writable memory only and Use temporary disk space for large scans all ticked.](../../../assets/screenshots/scan-setup-advanced.png)
 
 Turning off **Aligned addresses only** or **Writable memory only** tests more
 places, so it takes longer and can give more matches.
@@ -76,8 +78,8 @@ ordinary characters.
 ## While a pass runs
 
 A progress bar shows how much has been read, with a count of matches, and
-**Cancel** stops the pass. During the first pass the count grows as matches are
-found; during a later pass it is still the number of results being narrowed.
+**Cancel** stops the pass. The first pass shows how many matches there are so
+far; a later pass shows how many it is narrowing.
 
 - cancelling the **first** pass keeps the matches found before it stopped;
 - cancelling a **later** pass keeps the results of the previous pass.
@@ -123,12 +125,39 @@ the ones shown, so a very long list can still be scrolled. Click the table, or
 move to it with <kbd>Tab</kbd>, to use the
 [keyboard](/reference/keyboard-shortcuts/#in-the-scan-results).
 
-Under the status line, two notes can appear:
+Under the status line, these notes can appear:
 
-- **The result list is incomplete** means there were more matches than
-  MemoryLab keeps. See [Performance](/advanced/performance/#result-limit).
+- **The result list is incomplete** means some matches were dropped. The message
+  says whether memory or the disk ran out, and what to do. See
+  [Performance](/advanced/performance/#result-limit).
+- **Temporary files are using** an amount of disk space: the scan is large enough
+  to be stored on disk.
 - An amount that **could not be read and was skipped** is normal for memory that
   is freed or protected while a pass runs.
+
+## Large scans and temporary files
+
+Results that do not fit in memory, mostly from an **unknown initial value**, are
+written to temporary files in:
+
+```text
+%LOCALAPPDATA%\SHARLAB\MemoryLab\scan
+```
+
+:::caution
+The files contain data copied from the scanned program's memory. They are deleted
+when MemoryLab closes them, but they are **not encrypted and not securely wiped**.
+Large scans also write **many gigabytes** to your drive.
+:::
+
+Before an unknown-value scan, MemoryLab notes that it may write a temporary copy
+of the program's memory to disk. The files use at most 64 GiB and always leave
+8 GiB free. Read
+[Temporary files](/advanced/performance/#temporary-files) for the details.
+
+To keep scan data off the disk, turn off **Use temporary disk space for large
+scans** in Advanced mode before the first scan. Choose a specific value or a
+narrower type then, because less fits.
 
 ## Starting over, and when the program exits
 

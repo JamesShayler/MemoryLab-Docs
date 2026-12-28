@@ -21,6 +21,7 @@ unrecognised argument or invalid process ID ends the engine with exit code 2.
 | `engine/ipc` | Named pipe transport |
 | `engine/process` | Read-only process inspection |
 | `engine/scanner` | Read-only memory scanner |
+| `engine/platform` | Windows security helpers for the pipe and scan files |
 
 ## Inspection
 
@@ -43,7 +44,10 @@ access.
 
 A pass runs on background threads, so status, results and cancel requests are
 answered while it works. Results are stored per block of memory in a compact
-form, within a [fixed limit](/advanced/performance/#result-limit). Parts that
+form in memory and, beyond a [fixed limit](/advanced/performance/#result-limit),
+in private [temporary files](/advanced/performance/#temporary-files) that Windows
+deletes when they are closed. At start the engine removes any left by a crash of
+the system. Parts that
 cannot be read are counted and skipped. The session ends with the engine.
 
 A process lifetime is identified by PID plus creation time. While collecting

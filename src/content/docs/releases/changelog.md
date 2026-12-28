@@ -12,6 +12,8 @@ Nothing has been released yet.
 - Read-only memory scanner: integer, floating point, text and byte-pattern
   searches, unknown initial values, and narrowing over later passes, with
   progress, cancel and a live result list.
+- Large scans keep results in private temporary files, deleted when closed, with
+  limits on size and on the free space left.
 - `scan.*` methods and the `scan_not_found`, `scan_busy` and `scan_failed` error
   codes in protocol version 1.
 - Engine serving read-only process listing and process details over a named

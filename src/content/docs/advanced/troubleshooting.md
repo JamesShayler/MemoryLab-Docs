@@ -61,9 +61,25 @@ encoded; try an unknown initial value.
 yet when the pass read it, or the program may have moved it. Start a new scan and
 narrow after the program shows the new value.
 
-**"The result list is incomplete".** The
-[result limit](/advanced/performance/#result-limit) was reached. Start a new scan
-with a more specific value or type.
+**"The result list is incomplete".** A
+[result limit](/advanced/performance/#result-limit) was reached; the message says
+which.
+
+- *The temporary files reached their size limit, or the disk could not take
+  more:* free space on the drive that holds your user profile (8 GiB is always
+  left free) and start a new scan, or search for something more specific.
+- *More matches than MemoryLab can keep in memory:* start a new scan with a more
+  specific value or type.
+- *Temporary disk use was off:* search for something more specific, or turn
+  **Use temporary disk space for large scans** on in Advanced mode.
+
+**The drive filled up, or was written to heavily.** Large scans use
+[temporary files](/advanced/performance/#temporary-files). Select **New scan** or
+close MemoryLab to release them.
+
+**Files remain in the `scan` folder.** While a scan is open this is expected.
+After a power cut or system crash, MemoryLab removes them the next time it
+starts.
 
 **Some memory "could not be read and was skipped".** This is normal for memory
 that changes while a scan runs.

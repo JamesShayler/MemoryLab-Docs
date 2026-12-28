@@ -102,6 +102,7 @@ addresses, offsets and scanned values travel as strings.
 | `encoding` | string | `utf8` (default) or `utf16`; affects `string` only |
 | `aligned` | boolean | Default `true`; affects numeric types only |
 | `writableOnly` | boolean | Default `true` |
+| `maxDiskBytes` | string | Optional decimal limit on [temporary files](/advanced/performance/#temporary-files), default 64 GiB; `"0"` uses memory only |
 
 Result: `{ "scanId": 1 }`.
 
@@ -135,6 +136,8 @@ Result: `{ "scanId": 1 }`, the same ID.
   "bytesUnreadable": "0",
   "resultCount": "0",
   "truncated": false,
+  "truncatedBy": null,
+  "diskBytes": "0",
   "elapsedMs": 0,
   "firstResultMs": null,
   "error": null
@@ -153,9 +156,17 @@ Result: `{ "scanId": 1 }`, the same ID.
   Together they reach `bytesTotal` unless the pass ends early. `bytesTotal` grows
   at the start of the first pass, while memory is being listed. A later pass
   reads and counts only ranges with results.
-- `truncated` means the [result limit](/advanced/performance/#result-limit) was
-  reached: some matches were dropped and the pass ended early, with state
-  `completed`. It stays set for passes that narrow those results.
+- `truncated` means there was no room for more
+  [results](/advanced/performance/#result-limit): some matches were dropped and
+  the pass ended early, with state `completed`. It stays set for passes that
+  narrow those results.
+- `truncatedBy` is `null`, `"memory"` (the memory bound, when temporary files are
+  off or the target is extremely large) or `"disk"` (`maxDiskBytes` or the free
+  space reserve was reached, or a file could not be created or written). It
+  follows the same rules as `truncated`.
+- `diskBytes` is the current size of the temporary files. It covers both old and
+  new results while a later pass runs, and may include up to 256 MiB reserved
+  ahead.
 - `elapsedMs` and `firstResultMs` refer to the current or last pass.
 
 ### `scan.results`
@@ -228,6 +239,8 @@ privilege.
 | Scan sessions per engine | 1 |
 | Results per `scan.results` response | 500 |
 | Text or byte pattern | 256 bytes |
-| Stored scan results | 512 MiB, at most 384 MiB added by one pass |
+| Scan results in memory | 512 MiB, at most 384 MiB added by one pass |
+| Scan temporary files | 64 GiB by default, at most three quarters used by one pass |
+| Free disk space kept | 8 GiB |
 | Requests queued in the host | 32 |
 | Interface timeout | 10 seconds |

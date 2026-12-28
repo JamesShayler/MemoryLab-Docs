@@ -18,9 +18,12 @@ Use it when a value is not shown as a number, such as a bar or a hidden state.
    addresses that change by themselves, such as timers and counters.
 4. Repeat, alternating changes and quiet periods.
 
-The first count is very large. In a big process it can reach the
-[result limit](/advanced/performance/#result-limit). The notice about an
-incomplete list then means the address you want may already be gone.
+The first count is very large, and in a big process the record of it goes to
+[temporary files](/advanced/performance/#temporary-files): expect gigabytes to be
+written to your drive, holding the program's memory, unless you turn
+**Use temporary disk space for large scans** off. If the drive or a
+[limit](/advanced/performance/#result-limit) runs out, the notice about an
+incomplete list means the address you want may already be gone.
 
 If nothing useful remains, start again with another type: `f32` and `f64` are the
 usual alternatives to `i32`.

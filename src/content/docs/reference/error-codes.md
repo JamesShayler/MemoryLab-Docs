@@ -26,14 +26,16 @@ response.
 | --- | --- | --- |
 | `scan_not_found` | The `scanId` is unknown, closed or replaced by a newer scan. | Start a new scan. |
 | `scan_busy` | `scan.next` was sent while a pass was running. | Wait for the pass to end, or cancel it. |
-| `scan_failed` | A pass could not finish. Reported in the `error` field of `scan.status`, with a message. | Try again. If the engine ran out of memory, close other programs or search for something more specific. |
+| `scan_failed` | A pass could not finish, for example because the engine ran out of memory or stored results could not be read back from the disk. Reported in the `error` field of `scan.status`, with a message. | Try again. Close other programs or search for something more specific; if it was a disk error, check the drive. |
 
 A scan can also report `access_denied` (starting it), `process_changed`
 (starting it), `process_not_found` (starting it, narrowing, or in `scan.status`
 when the program exits during a pass) and `invalid_params`.
 
-Reaching the [result limit](/advanced/performance/#result-limit) is not an error:
-the pass completes and is marked as incomplete.
+Running out of room for [results](/advanced/performance/#result-limit), in memory
+or on disk, is not an error: the pass completes and is marked as incomplete, and
+`truncatedBy` says which ran out. If stored results cannot be read back while
+`scan.results` is being answered, that request fails with `internal_error`.
 
 ## Host errors
 
