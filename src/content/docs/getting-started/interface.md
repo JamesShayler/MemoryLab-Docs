@@ -1,0 +1,42 @@
+---
+title: Understanding the interface
+description: The parts of the MemoryLab window.
+---
+
+## Top bar
+
+| Control | What it does |
+| --- | --- |
+| **Auto-refresh** | Updates the process list and the selected process every three seconds. On at each start. |
+| **Refresh** | Updates them now. |
+| **Simple** / **Advanced** | Chooses how much detail is shown. The pressed button is the current mode. |
+| **Light theme** / **Dark theme** | Names the theme you will switch to. |
+| **Show tour** | Opens the three-step introduction. |
+
+## Process list
+
+The left side has a search box, a count of processes, and one row per process
+with its name, process ID (PID) and memory in use. In Advanced mode, the
+**Name**, **PID** and **Memory** buttons sort the list. You can drag the lower
+corner of this column to make it wider or narrower.
+
+## Details
+
+The right side describes the selected process. Until you select one, it asks you
+to choose a process. The **?** buttons beside labels explain them.
+
+- **Simple** shows a summary.
+- **Advanced** adds tables of memory regions and loaded modules. Select a column
+  heading to sort, and open **What do these columns mean?** for explanations.
+
+## Messages
+
+A highlighted banner reports a problem, for example that a process has exited or
+that the engine did not respond. Some banners offer a button, such as **Try
+again** or a switch to a new instance of the program.
+
+A banner reading "Demo data: no engine is connected" means the interface is
+running in an ordinary web browser, as happens during frontend development. The
+processes shown then are invented.
+
+See also [Keyboard shortcuts](/reference/keyboard-shortcuts/).

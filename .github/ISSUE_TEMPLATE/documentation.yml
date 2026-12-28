@@ -1,0 +1,22 @@
+name: Documentation problem
+description: Something is wrong, unclear or missing.
+labels: [documentation]
+body:
+  - type: markdown
+    attributes:
+      value: This repository is public. Do not include secrets, personal data or process dumps, and report vulnerabilities privately (see SECURITY.md).
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      placeholder: https://docs.sharlab.cc/...
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested change

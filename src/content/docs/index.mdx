@@ -1,0 +1,36 @@
+---
+title: SHARLAB MemoryLab documentation
+description: Learn to use MemoryLab, a Windows tool for application development, debugging, research and authorised testing.
+template: splash
+hero:
+  tagline: A Windows tool for application development, debugging, research and authorised testing.
+  actions:
+    - text: Get started
+      link: /getting-started/introduction/
+      icon: right-arrow
+    - text: Product website
+      link: https://sharlab.cc
+      icon: external
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+:::caution[Pre-release software]
+MemoryLab is at version 0.1.0. There are no downloads or installers, and the
+source code is not yet publicly available. Today it provides a **read-only
+Process Explorer**. The memory scanner, editor, debugger, runtime tools,
+workspaces and plugin API are planned and do not exist yet.
+:::
+
+<CardGrid>
+	<LinkCard title="Introduction" description="What works today and what is planned." href="/getting-started/introduction/" />
+	<LinkCard title="Explore processes" description="Use the Process Explorer." href="/user-guide/process-explorer/" />
+	<LinkCard title="Learn the concepts" description="Addresses, data types and memory regions." href="/concepts/application-memory/" />
+	<LinkCard title="Developer reference" description="Architecture, IPC protocol and building." href="/developer/architecture/" />
+</CardGrid>
+
+## Responsible use
+
+Use MemoryLab only on software you own or are authorised to test. It does not
+bypass anti-cheat or other protections and does not try to hide itself.

@@ -1,0 +1,12 @@
+/* SHARLAB accent colours. Dark theme first, then light. */
+:root {
+	--sl-color-accent-low: #0b2e33;
+	--sl-color-accent: #0e7c86;
+	--sl-color-accent-high: #a5e4ea;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #cdeef1;
+	--sl-color-accent: #0b6a73;
+	--sl-color-accent-high: #07444a;
+}

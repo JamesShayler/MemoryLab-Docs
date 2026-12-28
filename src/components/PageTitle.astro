@@ -1,0 +1,63 @@
+---
+// Starlight has no breadcrumbs, so add them above its default page title.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+
+const { sidebar, entry, hasSidebar } = Astro.locals.starlightRoute;
+type Entry = (typeof sidebar)[number];
+
+// Labels of the sidebar groups leading to the current page.
+function trail(entries: Entry[]): string[] | undefined {
+	for (const item of entries) {
+		if (item.type === 'link') {
+			if (item.isCurrent) return [];
+		} else {
+			const rest = trail(item.entries);
+			if (rest) return [item.label, ...rest];
+		}
+	}
+	return undefined;
+}
+
+const groups = hasSidebar ? trail(sidebar) : undefined;
+---
+
+{
+	groups && (
+		<nav class="breadcrumbs" aria-label="Breadcrumb">
+			<ol>
+				<li>
+					<a href="/">Home</a>
+				</li>
+				{groups.map((label) => (
+					<li>{label}</li>
+				))}
+				<li aria-current="page">{entry.data.title}</li>
+			</ol>
+		</nav>
+	)
+}
+<Default />
+
+<style>
+	.breadcrumbs ol {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+	.breadcrumbs li {
+		margin: 0;
+	}
+	.breadcrumbs li + li::before {
+		content: '/';
+		content: '/' / '';
+		margin-inline-end: 0.5rem;
+	}
+	.breadcrumbs a {
+		color: var(--sl-color-text-accent);
+	}
+</style>
