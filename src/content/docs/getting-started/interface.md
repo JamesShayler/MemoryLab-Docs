@@ -1,74 +1,64 @@
 ---
 title: Understanding the interface
-description: The parts of the MemoryLab window.
+description: The parts of the MemoryLab window, and what Simple and Advanced mode show.
 ---
+
+The window has a top bar, a row of tabs and one screen below them. Each screen is
+a stack of bordered parts with a title.
+
+![The window in Simple mode: the top bar with Simple and Advanced, Light theme and Show tour; seven tabs, each with a short hint; the process list filtered to one practice program; and its Next step and About this program parts.](../../../assets/screenshots/explorer-simple.png)
 
 ## Top bar
 
 | Control | What it does |
 | --- | --- |
-| **Explorer** / **Scanner** / **Editor** / **Pointers** / **Debugger** / **Workspace** / **Monitor** | Switches between the Process Explorer, the [memory scanner](/user-guide/memory-scanner/), the [memory editor](/user-guide/memory-editor/), your [saved pointers](/user-guide/pointers/), the [debugger](/user-guide/debugger/), the selected program's [workspace](/user-guide/workspaces/) and the [Monitor](/user-guide/runtime-tools/). |
-| **Auto-refresh** | Updates the process list and the selected process every three seconds. On at each start. |
-| **Refresh** | Updates them now. |
 | **Simple** / **Advanced** | Chooses how much detail is shown. The pressed button is the current mode. |
 | **Light theme** / **Dark theme** | Names the theme you will switch to. |
 | **Show tour** | Opens the four-step introduction. |
+| **Auto-refresh** | Advanced mode. Updates the process list and the selected process every three seconds. On at each start, and always on in Simple mode. |
+| **Refresh** | Advanced mode. Updates them now. <kbd>F5</kbd> does the same in either mode. |
 
-## Process list
+## Tabs
 
-The left side has a search box, a count of processes, and one row per process
-with its name, process ID (PID) and memory in use. In Advanced mode, the
-**Name**, **PID** and **Memory** buttons sort the list. You can drag the lower
-corner of this column to make it wider or narrower.
+In Simple mode each tab has a hint under its name.
 
-## Details
+| Tab | Hint | What it shows |
+| --- | --- | --- |
+| **Explorer** | 1. Pick a program | The [Process Explorer](/user-guide/process-explorer/) |
+| **Scanner** | 2. Find the value | The [memory scanner](/user-guide/memory-scanner/) |
+| **Editor** | 3. Change or freeze it | The [memory editor](/user-guide/memory-editor/) |
+| **Pointers** | Find it again later | Your [saved pointers](/user-guide/pointers/) |
+| **Debugger** | See what changes it | The [debugger](/user-guide/debugger/) |
+| **Workspace** | Save your work | The selected program's [workspace](/user-guide/workspaces/) |
+| **Monitor** | Watch a program run | The [Monitor](/user-guide/runtime-tools/) |
 
-The right side describes the selected process. Until you select one, it asks you
-to choose a process. The **?** buttons beside labels explain them.
+## What Simple and Advanced show
 
-- **Scan this process's memory** opens the scanner for the selected process.
-- **Open in memory editor** shows its memory in the editor.
-- **Simple** shows a summary.
-- **Advanced** adds tables of memory regions and loaded modules. Select a column
-  heading to sort, and open **What do these columns mean?** for explanations.
+| Screen | Simple | Advanced adds |
+| --- | --- | --- |
+| Explorer | Names and process IDs; process ID, location and memory in use; **Find a value in this program** | Sorting and a memory column, **Open in memory editor**, architecture, threads, committed memory, modules, and the **Inside this program** tables |
+| Scanner | Questions in plain words; results with the value now | Value type, comparison and scan options; the value at the last scan, protection and region type; **Copy** and **Watch** |
+| Editor | The **Change or freeze** part, and lists that have something in them | **Memory bytes** (the hex view), all value types, **Bookmark**, **Find what reads this**, and every list |
+| Pointers | Value, check and repair, **Change**, **Watch**, **Freeze** | Value type and path counts, search settings, typed paths |
+| Debugger | What writes to a value | Attaching without a watch, pause, step, breakpoints |
+| Workspace | **Load** or **Save** and notes | Choosing pointers, replacing, deleting and listing workspaces |
+| Monitor | Four charts and the newest loaded files | Pausing, chart scales and tables of threads, files and readings |
 
-## Scanner view
+## Explorer
 
-The Scanner view replaces the list and details with the scan form, progress and
-[results](/user-guide/memory-scanner/#results). **Simple** asks what you are
-looking for in plain words; **Advanced** shows the value type, comparison and
-other options.
+The left part, **Programs running now**, has a search box, a count of processes
+and one row per process. You can drag its lower corner to change its width. The
+right side describes the selected process; until you select one it asks you to
+**Choose a program**. The **?** buttons beside labels explain them.
 
-## Editor view
+## Bars above every screen
 
-The [memory editor](/user-guide/memory-editor/) replaces the list and details
-with a warning, the hex view, the form for a new value, the watchlist, frozen
-values, bookmarks and write history. If a change is waiting for confirmation, or
-has a result you have not seen, the other views show a banner with **Show
-editor**. While anything is [frozen](/user-guide/memory-editor/#freezing-a-value),
-every view shows a banner with **Stop all**.
-
-## Pointers view
-
-The [Pointers view](/user-guide/pointers/#the-pointers-view) replaces the list
-and details with your saved pointers and where each one leads. **Make pointer**
-opens a panel above whichever view you are in.
-
-## Debugger view
-
-The [Debugger view](/user-guide/debugger/) lists what writes to the value being
-watched; **Advanced** adds pausing, stepping and breakpoints. While the debugger
-is attached, every view shows a banner with **Detach**.
-
-## Workspace view
-
-The [Workspace view](/user-guide/workspaces/) saves and loads the watchlist,
-bookmarks, notes and pointers of the selected program.
-
-## Monitor view
-
-The [Monitor view](/user-guide/runtime-tools/) charts the selected program's CPU,
-memory, handles and threads, and lists DLLs it loads or unloads.
+- **Make pointer** opens a panel above whichever screen you are on.
+- While anything is [frozen](/user-guide/memory-editor/#freezing-a-value), a bar
+  offers **Stop all**.
+- While the debugger is attached, a bar offers **Detach**.
+- If a change is waiting for confirmation, or has a result you have not seen,
+  the other screens offer **Show editor**.
 
 ## Messages
 

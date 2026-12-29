@@ -20,7 +20,7 @@ Nothing has been released yet.
   `debug_not_found` error codes in protocol version 1.
 - Per-user [installer and portable zip](/getting-started/install/), not yet
   published. Programs show their version in their file properties.
-- [Monitor](/user-guide/runtime-tools/) view: a read-only live view of a
+- [Monitor](/user-guide/runtime-tools/) screen: a read-only live view of a
   process's CPU, memory, handles and threads, its thread list and the DLLs it
   loads or unloads. New `diagnostics.sample` method.
 - [Workspaces](/user-guide/workspaces/): save a program's watchlist, bookmarks,
@@ -28,7 +28,7 @@ Nothing has been released yet.
   run are marked **Possibly stale**. New `workspaces.*` methods and the
   `workspace_not_found` and `workspaces_unavailable` error codes.
 - [Saved pointers](/user-guide/pointers/): **Make pointer** searches for a way to
-  reach a value, and the **Pointers** view finds it again after a restart, with
+  reach a value, and the **Pointers** screen finds it again after a restart, with
   View/Edit, Watch and Freeze. A pointer is marked **Not checked yet** until you
   confirm its value after a restart. New `pointer.*` and `pointers.*` methods and the
   `search_not_found`, `pointer_not_found`, `pointer_unresolved` and
@@ -57,6 +57,11 @@ Nothing has been released yet.
 
 ### Changed
 
+- A simpler, square design: every screen is a stack of titled parts. Simple mode
+  shows a hint under each tab and leaves out the hex view, the process details
+  beyond location and memory in use, sorting and the auto-refresh controls.
+  Some labels changed, for example **Find a value in this program** and
+  **Change or freeze**.
 - MemoryLab can now change another process's memory, after you confirm each
   change or freeze. Exploring, scanning and pointers still only read.
 - The host's job object lets child processes break away, which only the debugger

@@ -23,13 +23,16 @@ processes. Do not use it on online games.
 1. Find the address of the value, for example with the
    [memory scanner](/user-guide/memory-scanner/), and show it in the
    [memory editor](/user-guide/memory-editor/).
-2. Select the value in the hex view and set **Kind of value** to match it.
-3. Select **Find what writes to this**. The button is next to the selected value
-   in the editor, and on each entry of the watchlist.
+2. Set **Kind of value** to match it.
+3. Select **Find what writes to this**. The button is under **Change or freeze**
+   in the editor and, in Advanced mode, on each entry of the watchlist.
 4. If the debugger is not attached to the program yet, answer the Windows dialog
    **MemoryLab - Confirm debugger**. It is attached only if you choose **Attach
    debugger**; the default is **Cancel**.
-5. The **Debugger** view opens and says **Watching. Go to the program and make
+
+   ![Windows dialog titled MemoryLab - Confirm debugger, asking to attach a debugger to find what writes to 4 bytes. It warns that the program can notice, slow down, close or crash, names practice.exe and its path, and offers Attach debugger and Cancel.](../../../assets/screenshots/debugger-confirm.png)
+
+5. The **Debugger** screen opens and says **Watching. Go to the program and make
    the value change.** Do something in the program that changes the value.
 6. Each instruction that wrote it appears under **Instructions found**, with the
    place in the program (such as `game.exe+0x1050`) and how often it wrote.
@@ -39,6 +42,8 @@ processes. Do not use it on online games.
 8. Select **Stop watching** when you have what you need, then **Detach** when you
    have finished with the program.
 
+![The Debugger screen in Simple mode: a bar reading Debugger attached to practice.exe with Detach, a warning, What writes to this value with the address and Watching, 3 times so far, and under Instructions found practice.exe+0x14B1, wrote 3 times, with Stop this instruction writing and Details.](../../../assets/screenshots/debugger.png)
+
 Watching does not pause the program. Each write holds up the writing thread for
 some 50 to 100 microseconds, so a value written in a tight loop slows the program
 down until you stop watching.
@@ -46,8 +51,7 @@ down until you stop watching.
 A watch covers 1 to 8 bytes, according to the kind of value or the number of
 bytes selected. One value is watched at a time: watching another stops the first.
 
-In Advanced mode, **Find what reads this** next to the selected value also finds
-reads. Instructions that only write are listed too, because the processor cannot
+In Advanced mode, **Find what reads this** in the editor also finds reads. Instructions that only write are listed too, because the processor cannot
 report reads alone.
 
 ### What can be missed
@@ -68,6 +72,8 @@ report reads alone.
 On a row under **Instructions found**, select **Stop this instruction writing**,
 and in the dialog **MemoryLab - Confirm code change** choose **Stop this
 instruction**. MemoryLab replaces the instruction with one that does nothing.
+
+![Windows dialog titled MemoryLab - Confirm code change: the address, place, instruction and bytes, a warning that the same instruction may write other values, and Stop this instruction and Cancel.](../../../assets/screenshots/debugger-stop-confirm.png)
 
 :::caution
 One instruction often writes many values, for example the same field of every
@@ -97,14 +103,17 @@ program's new code alone and says so.
 
 Every view shows a bar reading **Debugger attached to** the program's name, with
 **Detach** (and **Resume** if the program is paused). From other views,
-**Show debugger** returns to the Debugger view. MemoryLab attaches to one program
+**Show debugger** returns to the Debugger screen. MemoryLab attaches to one program
 at a time.
 
 ## Pause, step and breakpoints (Advanced mode)
 
 Choose **Advanced** in the top bar. To attach without watching a value, select a
-program in the Explorer, open the **Debugger** view and select **Attach to**
-*name*.
+program in the Explorer, open the **Debugger** tab and, under **Attach without
+watching a value**, select **Attach to** *name*. Once attached, the screen has
+**Pause and step** and **Breakpoints** parts.
+
+![Pause and step while paused: the thread list, Step one instruction, twelve lines of code each with Break here, the registers and the call stack, above the Breakpoints part with an address and bytes form.](../../../assets/screenshots/debugger-advanced.png)
 
 | Control | What it does |
 | --- | --- |

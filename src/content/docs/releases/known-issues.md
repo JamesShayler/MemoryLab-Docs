@@ -91,8 +91,8 @@ These limitations apply to the 0.1.0 pre-release.
 - Nothing is saved automatically, and MemoryLab does not warn about unsaved
   changes when it closes.
 - Programs are matched by file name, so two with the same name share a workspace.
-- Saved addresses usually go stale when the program restarts. The controls beside
-  the editor's hex view are not blocked at a stale address.
+- Saved addresses usually go stale when the program restarts. The editor's own
+  controls are not blocked at a stale address.
 - The file is not encrypted, and there is no export or import.
 - With two MemoryLab windows, the last save of a program's workspace wins.
 

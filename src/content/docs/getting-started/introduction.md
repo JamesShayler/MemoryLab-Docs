@@ -12,8 +12,9 @@ Version 0.1.0 is a pre-release. It provides a Process Explorer, a memory scanner
 a memory editor, saved pointers, a debugger, workspaces and a Monitor:
 
 - a list of running processes with search;
-- each process's location, architecture, memory in use and thread count;
-- in Advanced mode, sorting, memory regions and loaded modules;
+- each process's location and memory in use;
+- in Advanced mode, sorting, architecture, threads, memory regions, loaded
+  modules and the hex view;
 - Simple and Advanced modes, and light and dark themes;
 - inline explanations and a short tour;
 - [searching a process's memory](/user-guide/memory-scanner/) for numbers, text

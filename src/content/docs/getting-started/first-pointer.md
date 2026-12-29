@@ -60,7 +60,7 @@ With MSVC, use `cl /EHsc /O2 pointer-practice.cpp` in a developer shell instead.
 ## 2. Find the score
 
 1. Start MemoryLab **normally** and stay in **Simple** mode.
-2. Select `pointer-practice.exe`, then **Scan this process's memory**.
+2. Select `pointer-practice.exe`, then **Find a value in this program**.
 3. Type `5000` and select **First scan**.
 4. In the practice program, type `6250` and press <kbd>Enter</kbd>. In
    MemoryLab, enter `6250` and select **Narrow down**.
@@ -73,7 +73,7 @@ With MSVC, use `cl /EHsc /O2 pointer-practice.cpp` in a developer shell instead.
    **Name**.
 3. Select **Save pointer**, then **Show my pointers**.
 
-The **Pointers** view shows **Value now** with your score. The pointer is marked
+The **Pointers** screen shows **Value now** with your score. The pointer is marked
 **Not checked yet**, and can only be checked after the program restarts.
 
 ## 4. Restart and check
@@ -82,7 +82,7 @@ The **Pointers** view shows **Value now** with your score. The pointer is marked
    is back at 5000, and is probably at a different address.
 2. Type `7777` and press <kbd>Enter</kbd>, so that the right value is easy to
    recognise.
-3. Look at **Score** in the **Pointers** view.
+3. Look at **Score** on the **Pointers** screen.
 
 You will see one of these:
 
@@ -109,8 +109,7 @@ can break it.
 
 ## 6. Freeze it (optional)
 
-1. On the **Score** card, leave **Value shown** empty, select **Freeze** and
-   confirm with **Freeze value**.
+1. On the **Score** card, select **Freeze** and confirm with **Freeze value**.
 2. In the practice program, type `1` and press <kbd>Enter</kbd>, then press
    <kbd>Enter</kbd> again. The second line shows the frozen score. The first may
    still show `1`, because the program printed before MemoryLab put the value

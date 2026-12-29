@@ -42,7 +42,7 @@ or on disk, is not an error: the pass completes and is marked as incomplete, and
 | Code | Meaning | What to do |
 | --- | --- | --- |
 | `search_not_found` | The `searchId` is unknown or replaced by a newer search. | Search again. |
-| `pointer_not_found` | No saved pointer has this `id`. | Reopen the Pointers view. |
+| `pointer_not_found` | No saved pointer has this `id`. | Reopen the Pointers screen. |
 | `pointer_unresolved` | No path leads to this address now. Nothing was saved or changed. | Find the value again with the scanner. |
 | `pointers_unavailable` | `pointers.json` cannot be read or written. It is left as it was. | Check the file and its folder. |
 
@@ -70,7 +70,7 @@ is refused.
 
 | Code | Meaning | What to do |
 | --- | --- | --- |
-| `workspace_not_found` | `workspaces.delete` named a program with no saved workspace. | Open the Workspace view again. |
+| `workspace_not_found` | `workspaces.delete` named a program with no saved workspace. | Open the Workspace screen again. |
 | `workspaces_unavailable` | `workspaces.json` cannot be read or written. It is left as it was. | Check the file and its folder. |
 
 `workspaces.save` answers `invalid_params` for anything that is not valid,

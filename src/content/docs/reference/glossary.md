@@ -18,7 +18,7 @@ description: Terms used in MemoryLab and these documents.
 | Bookmark | An address the editor remembers until MemoryLab closes, unless saved in a workspace. |
 | Host | `memorylab.exe`, the desktop window that shows the interface and relays messages to the engine. |
 | Module | An executable or DLL loaded into a process. |
-| Monitor | The view that charts a running program's CPU, memory, handles and threads. |
+| Monitor | The screen that charts a running program's CPU, memory, handles and threads. |
 | Named pipe | A Windows mechanism that lets two processes exchange data. |
 | Narrowing | A later scan pass that keeps only the matches meeting a new condition. |
 | Pass | One search through memory, or through the previous matches. |

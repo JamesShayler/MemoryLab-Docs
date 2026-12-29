@@ -11,7 +11,7 @@ scan options are part of the scan form and listed
 | --- | --- | --- | --- |
 | Mode | Simple, Advanced | Simple | Yes |
 | Theme | Light, Dark | Follows the Windows app theme until first stored | Yes |
-| Auto-refresh | On, Off | On | No |
+| Auto-refresh (Advanced mode) | On, Off | On, and always on in Simple mode | No |
 
 MemoryLab also remembers that you have finished or skipped the tour. The refresh
 interval is three seconds and cannot be changed.
@@ -28,8 +28,8 @@ the first run, so later changes to the Windows theme are not followed.
 
 ## Editor
 
-The editor has **Bytes per row** (8, 16 or 32; default 16), **Kind of value** and
-**Text encoding**. None are remembered after MemoryLab is closed, and neither are
+The editor has **Bytes per row** (Advanced mode; 8, 16 or 32; default 16),
+**Kind of value** and **Text encoding**. None are remembered after MemoryLab is closed, and neither are
 the watchlist, bookmarks or the history on screen. The watchlist and bookmarks
 can be saved in a [workspace](/user-guide/workspaces/). All
 [freezes](/user-guide/memory-editor/#freezing-a-value) end when it closes. The

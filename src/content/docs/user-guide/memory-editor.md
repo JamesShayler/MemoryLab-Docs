@@ -22,23 +22,39 @@ New to this? Start with
 
 | From | What it opens |
 | --- | --- |
-| **Edit** on a [scan result](/user-guide/memory-scanner/#results) | The scanned process, at that address, with the scan's value type and encoding |
-| **Open in memory editor** in the [Process Explorer](/user-guide/process-explorer/) | The selected process, at a block of ordinary writable data, or failing that the program file |
+| **Change or freeze** (Simple) or **Edit** (Advanced) on a [scan result](/user-guide/memory-scanner/#results) | The scanned process, at that address, with the scan's value type and encoding |
+| **Open in memory editor** in the [Process Explorer](/user-guide/process-explorer/) (Advanced) | The selected process, at a block of ordinary writable data, or failing that the program file |
 | **View** in the Advanced **Memory regions** table | The start of that region |
-| **View/Edit** on a [saved pointer](/user-guide/pointers/#the-pointers-view) | The program the pointer belongs to, at the address it leads to |
-| **Editor** in the top bar | The process already in the editor, or the selected one |
+| **Change** (Simple) or **View/Edit** (Advanced) on a [saved pointer](/user-guide/pointers/#the-pointers-screen) | The program the pointer belongs to, at the address it leads to |
+| The **Editor** tab | The process already in the editor, or the selected one |
 
-The heading reads **Memory of** followed by the program's name and process ID.
-If you select a different process in the Process Explorer, the editor keeps the
-one it has and offers **Show … instead**.
+The screen is headed with the program's name and process ID. If you select a
+different process in the Process Explorer, the editor keeps the one it has and
+offers **Show … instead**.
+
+## Simple and Advanced
+
+**Simple** mode shows one part, **Change or freeze**: the value now and its
+address, **Kind of value**, **New value**, **Review change**, **Freeze**, and
+**Make pointer**, **Watch** and **Find what writes to this**. Until a value has
+been chosen it offers **Find a value** instead. The **Watchlist**, **Frozen
+values**, **Bookmarks** and **Changes made** parts appear once they hold
+something.
+
+![The editor in Simple mode: a warning about changing memory, then the Change or freeze part with the value now, Kind of value, New value, Review change and Freeze, and Make pointer, Watch and Find what writes to this.](../../../assets/screenshots/editor-simple.png)
+
+**Advanced** mode adds the **Memory bytes** part, every value type, **Bookmark**
+and **Find what reads this**, and always shows the lists, with **Write history**
+in bytes.
 
 ## The hex view
 
-Each row shows its starting address, the bytes in hexadecimal and the same bytes
-as ASCII characters, with a dot for anything that is not printable ASCII. It
-shows 16 rows.
+The hex view is under **Memory bytes**, in Advanced mode. Each row shows its
+starting address, the bytes in hexadecimal and the same bytes as ASCII
+characters, with a dot for anything that is not printable ASCII. It shows 16
+rows.
 
-![Memory editor showing practice.exe. A table of 16 rows of bytes and their characters, with the first four bytes selected and the words PRACTICE PLAYER ONE readable further down. Below it, the selected address is described as private, RW-, can be changed, and the whole number reads 6250.](../../../assets/screenshots/editor-hex.png)
+![The Memory bytes part: an address box with Go, Previous page, Next page and Bytes per row, then 16 rows of bytes and characters with the words PRACTICE PLAYER ONE readable and four bytes selected. Below, the address is described as private, RW-, can be changed, followed by the bytes read as each number type and as text.](../../../assets/screenshots/editor-hex.png)
 
 - The bytes are read again about every 1.5 seconds. Bytes that differ from the
   previous reading are highlighted.
@@ -52,36 +68,33 @@ Click a byte to select it. Shift-click, or <kbd>Shift</kbd> with the arrow keys,
 selects up to 256 bytes. See
 [keyboard shortcuts](/reference/keyboard-shortcuts/#in-the-hex-view).
 
-Beside the table, MemoryLab shows the selected address, its region's type and
-protection, whether it **can be changed**, and what the bytes mean as values:
-
-- **Simple** mode: **Whole number** (`i32`), **Decimal number** (`f32`), **Text**
-  (UTF-8) and **Wide text** (UTF-16).
-- **Advanced** mode: every integer and floating point type, plus both kinds of
-  text.
-
-The two text readings use the selected bytes. The numbers start at the first
-selected byte.
+Below the table, MemoryLab shows the selected address, its region's type and
+protection, whether it **can be changed**, and what the bytes mean as every
+integer and floating point type and as **Text** (UTF-8) and **Wide text**
+(UTF-16). The two text readings use the selected bytes. The numbers start at the
+first selected byte.
 
 ## Changing a value
 
-1. Select the first byte to change.
+1. Open the value from a scan result or a pointer, or in Advanced mode select
+   the first byte to change.
 2. Choose the **Kind of value**. Simple mode offers whole number, decimal number
    and text; Advanced mode offers all [value types](/concepts/data-types/),
    including **Byte pattern**. For text, choose **UTF-8** or **UTF-16**.
 3. Enter the **New value**, written as for the
    [scanner](/user-guide/memory-scanner/#entering-values).
-4. Select **Review change at** followed by the address. MemoryLab reads the
-   current bytes and shows old against new. Nothing is written.
+4. Select **Review change** (in Advanced mode, **Review change at** followed by
+   the address). MemoryLab reads the current bytes and shows old against new.
+   Nothing is written.
 5. Select **Continue to confirmation**, or **Cancel**.
 6. In the window **MemoryLab - Confirm memory write**, select **Write to
    memory**. **Cancel** is the default button.
 
-![The edit controls under the hex view: the selected bytes read as whole number 6250, with Bookmark and Watch buttons, Kind of value set to Whole number, 9999 typed as the new value, and a button to review the change at the selected address.](../../../assets/screenshots/editor-form.png)
+![The Change or freeze part in Advanced mode: Kind of value set to i32, an empty New value box, Review change at the address, Freeze, and Make pointer, Watch, Find what writes to this, Find what reads this and Bookmark.](../../../assets/screenshots/editor-form.png)
 
-![The Check the change panel above the hex view, listing the program practice.exe, the address, type i32, old value 6250 and new value 9999 with their bytes. It says nothing has been written and offers Continue to confirmation and Cancel.](../../../assets/screenshots/editor-review.png)
+![The Check the change part in Simple mode: program practice.exe, address, type Whole number, old value and new value, with Continue to confirmation and Cancel.](../../../assets/screenshots/editor-review.png)
 
-![Windows dialog titled MemoryLab - Confirm memory write. It asks to write 4 bytes, shows the address, current value 6250, new value 9999, their bytes, the process practice.exe and its path C:\Dev\demo\practice.exe, warns that the process may misbehave, and offers Write to memory and Cancel, with Cancel as the default.](../../../assets/screenshots/editor-confirm.png)
+![Windows dialog titled MemoryLab - Confirm memory write. It asks to write 4 bytes, shows the address, current value 5000, new value 9999, their bytes, the process practice.exe and its path C:\Dev\demo\practice.exe, warns that the process may misbehave, and offers Write to memory and Cancel, with Cancel as the default.](../../../assets/screenshots/editor-confirm.png)
 
 The confirmation window belongs to the desktop app, not to the page you were
 typing in. It shows the number of bytes, the process ID, the address, the
@@ -145,18 +158,18 @@ protection.
 At the selected address:
 
 1. Choose the **Kind of value** and enter the **New value**.
-2. Select **Freeze**, beside **Review change at**.
+2. Select **Freeze**, beside **Review change**.
 
 On a watchlist row:
 
-1. Leave the box marked **Value shown** empty to freeze what the row shows, or
-   type another value in it.
-2. Select **Freeze** on that row.
+1. Select **Freeze** on that row to freeze what it shows.
+2. In Advanced mode you can first type another value in the box marked **Value
+   shown**.
 
 Either way, a window titled **MemoryLab - Confirm memory write** opens. It asks
 whether to **keep writing** to the process and shows the address, the value to
 keep and the program. Select **Freeze value**; **Cancel** is the default. There
-is no review panel first. Every freeze is confirmed separately, also when you
+is no review step first. Every freeze is confirmed separately, also when you
 turn the same one on again.
 
 A frozen value is at most **16 bytes**, and at most **16 values** can be frozen
@@ -166,6 +179,10 @@ Text shorter than the selection, or than the watched text, is followed by zero
 bytes.
 
 ### While values are frozen
+
+![The editor in Simple mode while a value is frozen: a bar reading 1 value frozen with Stop all, Freeze shown as pressed, and Frozen values and Changes made parts below.](../../../assets/screenshots/editor-frozen.png)
+
+![Windows dialog titled MemoryLab - Confirm memory write asking to keep writing 4 bytes: the address, the value to keep, the process and its path, with Freeze value and Cancel, Cancel being the default.](../../../assets/screenshots/freeze-confirm.png)
 
 A banner above every view says how many values are frozen, with **Stop all**.
 Outside the editor it also offers **Show frozen values**.
@@ -198,24 +215,24 @@ been reused for something else while it stays writable.
 ## Watchlist
 
 The watchlist shows values that update while the editor is open. Add to it with
-**Watch** on a scan result, or **Watch** beside the hex view, which uses the
-current **Kind of value**. It holds up to 100 entries. Each can have a label, and
+**Watch** on a scan result (Advanced), or **Watch** under **Change or freeze**,
+which uses the current **Kind of value**. It holds up to 100 entries. Each can have a label, and
 has **Show** and **Remove**. A value longer than 16 bytes shows its beginning.
 **unavailable** means it cannot be read, for example because the program has
 exited.
 
-**Make pointer** on a row, or beside the hex view, starts saving a
+**Make pointer** on a row, or under **Change or freeze**, starts saving a
 [pointer](/user-guide/pointers/) to that address.
 
 ## Find what writes to this
 
-**Find what writes to this**, next to the selected value and on each watchlist
-entry, attaches the [debugger](/user-guide/debugger/#find-what-writes-to-this)
+**Find what writes to this**, under **Change or freeze** and, in Advanced mode,
+on each watchlist entry, attaches the [debugger](/user-guide/debugger/#find-what-writes-to-this)
 after you confirm it, and lists the instructions that change the value.
 
 ## Bookmarks
 
-**Bookmark** beside the hex view remembers the selected address so that you can
+In Advanced mode, **Bookmark** remembers the selected address so that you can
 return to it with **Show**.
 
 :::note
@@ -228,13 +245,14 @@ of a value between runs, [save a pointer](/user-guide/pointers/).
 
 ## History and undo
 
-**Write history** lists the changes made in this session, newest first, up to
-200: the time, program, address, old and new bytes, and the outcome
+**Changes made** (Simple) or **Write history** (Advanced) lists the changes made in this session, newest first, up to
+200: the time, program, address, old and new values (bytes in Advanced mode),
+and the outcome
 (`written`, `unverified`, `partial` or `failed`). Cancelled and refused changes
 are not listed, and neither are [freezes](#freezing-a-value), so **Undo** does
 not apply to them.
 
-![The lower part of the memory editor after a write: the selected value now reads 9999, the Watchlist and Bookmarks are empty, and Write history has one row with the time, practice.exe, the address, the old and new bytes, the outcome written and an Undo link.](../../../assets/screenshots/editor-history.png)
+![The Changes made part with one row: time, program, address, old value and new value, written, and Undo.](../../../assets/screenshots/editor-history.png)
 
 **Undo** prepares a new write that puts the old bytes back. You review and
 confirm it like any other change, and it is refused if the memory is no longer

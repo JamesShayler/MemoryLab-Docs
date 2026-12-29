@@ -15,10 +15,10 @@ scanning, start with
 ## Opening the scanner
 
 Select a process in the [Process Explorer](/user-guide/process-explorer/), then
-select **Scan this process's memory**, or use the **Explorer** and **Scanner**
-buttons in the top bar to switch views. **Back to Process Explorer** also returns.
+select **Find a value in this program**, or select the **Scanner** tab. The
+screen is headed with the program's name and process ID.
 
-Switching views keeps the scan, and a running pass carries on. There is one scan
+Switching tabs keeps the scan, and a running pass carries on. There is one scan
 at a time. If you select a different process while you have a scan, the scanner
 says so and offers **Discard it and scan** the new one. A scan cannot start or be
 narrowed while a [pointer search](/user-guide/pointers/) is running.
@@ -42,7 +42,7 @@ Two extra choices:
 Simple mode always searches aligned addresses in writable memory, and uses
 temporary disk space when a scan needs it.
 
-![Scanner in Simple mode, scanning practice.exe. A whole number I can see is selected under What are you looking for, 5000 is typed as the number on screen, and the First scan button is below.](../../../assets/screenshots/scan-setup.png)
+![The Find a value part in Simple mode. A whole number I can see is selected under What are you looking for, 5000 is typed as the number on screen, and the First scan button is below.](../../../assets/screenshots/scan-setup.png)
 
 ## First scan in Advanced mode
 
@@ -59,7 +59,7 @@ temporary disk space when a scan needs it.
 The **?** buttons explain the value type, encoding, alignment, writable and
 temporary disk space settings. Then select **First scan**.
 
-![Scanner first-scan form in Advanced mode: Value type set to i32, Comparison set to Is exactly, an empty Value box, and Aligned addresses only, Writable memory only and Use temporary disk space for large scans all ticked.](../../../assets/screenshots/scan-setup-advanced.png)
+![The first-scan form in Advanced mode: Value type set to i32, Comparison set to Is exactly, an empty Value box, and Aligned addresses only, Writable memory only and Use temporary disk space for large scans all ticked.](../../../assets/screenshots/scan-setup-advanced.png)
 
 Turning off **Aligned addresses only** or **Writable memory only** tests more
 places, so it takes longer and can give more matches.
@@ -105,20 +105,20 @@ For text and byte patterns only an exact value, **changed** and **not changed**
 are offered. The value type and the other first-scan settings stay as they were;
 select **New scan** to choose others.
 
-![Scan results after narrowing to 6250: 2 matches. The first address now reads 7100 under Value now, marked changed, while At last scan still shows 6250; the second still reads 6250.](../../../assets/screenshots/scan-narrowed.png)
-
 ## Results
 
-![Scan results after the first pass: 7 matches. The Narrow down choices sit above a table of addresses, each showing 5000 under both Value now and At last scan, with Copy, Edit and Watch actions.](../../../assets/screenshots/scan-results.png)
+![Simple mode after narrowing: pass 2 finished with 1 match. The results table has Address, Value now, showing 7100 marked changed, and the actions Change or freeze and Make pointer.](../../../assets/screenshots/scan-narrowed.png)
+
+![The same screen in Advanced mode after a first pass: a Next comparison list and Value box, and results with At last scan, Protection and Region type columns and Copy, Edit, Watch and Make pointer actions.](../../../assets/screenshots/scan-results-advanced.png)
 
 | Column | Meaning |
 | --- | --- |
 | **Address** | Where the value is, in hexadecimal |
 | **Value now** | Read again about every 1.5 seconds for the rows on screen. **changed** marks a value that differs from the last scan; **unreadable** means it can no longer be read. |
-| **At last scan** | The value recorded by the last finished pass, or a dash if the first pass did not finish |
+| **At last scan** | Advanced mode. The value recorded by the last finished pass, or a dash if the first pass did not finish |
 | **Protection** | Advanced mode. See [Memory regions](/concepts/memory-regions/). |
 | **Region type** | Advanced mode: `private`, `mapped` or `image` |
-| **Actions** | **Copy** copies the address. **Edit** opens it in the [memory editor](/user-guide/memory-editor/). **Watch** adds it to the editor's [watchlist](/user-guide/memory-editor/#watchlist). **Make pointer** starts saving a [pointer](/user-guide/pointers/) to it. |
+| **Actions** | **Change or freeze** (Simple) or **Edit** (Advanced) opens it in the [memory editor](/user-guide/memory-editor/). Advanced also has **Copy**, which copies the address, and **Watch**, which adds it to the editor's [watchlist](/user-guide/memory-editor/#watchlist). **Make pointer** starts saving a [pointer](/user-guide/pointers/) to it. |
 
 Results are listed in address order. The line above the table gives your
 position and the time the values were read. The table loads only the rows near
@@ -131,9 +131,9 @@ Under the status line, these notes can appear:
 - **The result list is incomplete** means some matches were dropped. The message
   says whether memory or the disk ran out, and what to do. See
   [Performance](/advanced/performance/#result-limit).
-- **Temporary files are using** an amount of disk space: the scan is large enough
+- Advanced mode: **Temporary files are using** an amount of disk space: the scan is large enough
   to be stored on disk.
-- An amount that **could not be read and was skipped** is normal for memory that
+- Advanced mode: an amount that **could not be read and was skipped** is normal for memory that
   is freed or protected while a pass runs.
 
 ## Large scans and temporary files

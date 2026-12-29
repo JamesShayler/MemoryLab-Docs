@@ -42,7 +42,7 @@ These work when the results table itself has the focus.
 
 ## In the hex view
 
-These work when the table of bytes has the focus.
+Advanced mode. These work when the table of bytes has the focus.
 
 | Keys | Action |
 | --- | --- |

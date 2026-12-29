@@ -20,10 +20,12 @@ are lost.
 ## Saving
 
 1. Select the program in the [Process Explorer](/user-guide/process-explorer/).
-2. Select **Workspace** in the top bar. The heading reads **Workspace for**
+2. Select the **Workspace** tab. The heading reads **Workspace for**
    followed by the program's name.
 3. Type any **Notes** you want to keep.
 4. Select **Save**.
+
+![The Workspace screen in Simple mode for practice.exe: Saved for this program with the time, 1 watched, 1 bookmarked, 1 pointer and a Save button, and a Notes box below.](../../../assets/screenshots/workspace.png)
 
 **Save** stores the watchlist and bookmarks that belong to this program, the
 notes and the pointers. It replaces what was saved for the program before, so
@@ -44,7 +46,7 @@ takes the place of **Save**, so that you do not overwrite something you have not
 seen.
 
 Pointers are not "loaded" into anything: they are always in the
-[Pointers view](/user-guide/pointers/#the-pointers-view). The workspace only
+[Pointers screen](/user-guide/pointers/#the-pointers-screen). The workspace only
 records which ones belong with it. It stores a pointer's identity and name, not
 its paths, so deleting a pointer is not undone by a workspace.
 
@@ -67,8 +69,8 @@ Select **It is still right** only after checking that the address really holds
 what you saved it for.
 
 :::caution
-The mark protects the row, not the address. The controls beside the editor's hex
-view work there as anywhere else. A change or freeze still asks you to confirm,
+The mark protects the row, not the address. The editor's other controls
+work there as anywhere else. A change or freeze still asks you to confirm,
 so read the values in that window carefully.
 :::
 
@@ -82,13 +84,15 @@ the program go with the workspace (up to 50).
 
 **Advanced** mode also has:
 
+![The Workspace screen in Advanced mode, adding Delete saved workspace, Show watchlist and bookmarks, Show pointers, Pointers to keep with it with Score ticked, and All saved workspaces listing practice.exe.](../../../assets/screenshots/workspace-advanced.png)
+
 | Control | What it does |
 | --- | --- |
 | **Pointers to keep with it** | A box for each pointer, to choose which go with the workspace |
 | **Replace it with what is open now** | Saves over a workspace you have not loaded. If you typed no notes, the saved notes are kept. |
 | **Delete saved workspace** | Removes it from the file. What is on screen stays. |
 | **All saved workspaces** | Lists every program's workspace, each with a delete button |
-| **Show watchlist and bookmarks**, **Show pointers** | Opens the editor or the Pointers view |
+| **Show watchlist and bookmarks**, **Show pointers** | Opens the editor or the Pointers screen |
 
 Replacing and deleting take a second selection.
 

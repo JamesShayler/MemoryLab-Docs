@@ -30,10 +30,10 @@ one of these places:
 | --- | --- |
 | A [scan result](/user-guide/memory-scanner/#results) | That address, with the scan's value type |
 | A row of the editor's [watchlist](/user-guide/memory-editor/#watchlist) | The watched address |
-| Beside the hex view in the [editor](/user-guide/memory-editor/#the-hex-view) | The selected address, with the current **Kind of value** |
+| Under **Change or freeze** in the [editor](/user-guide/memory-editor/) | The selected address, with the current **Kind of value** |
 
-A panel headed **Make a pointer to** the address opens above the current view. It
-stays there while you switch views, until you select **Close**.
+A panel headed **Make a pointer to** the address opens above the current screen.
+It stays there while you switch tabs, until you select **Close**.
 
 - In **Simple** mode the search starts at once.
 - In **Advanced** mode, set **Maximum depth** and **Maximum offset** if you wish,
@@ -44,7 +44,11 @@ A search can take a few minutes for a large program. It shows progress and has a
 can run at a time, so wait for a scan pass to finish first.
 
 When it says **Found it**, type a **Name** of up to 64 characters and select
-**Save pointer**. MemoryLab keeps only the paths that still lead to the address
+**Save pointer**:
+
+![The Make a pointer panel in Simple mode: Found it. Give it a name and save it, with Score typed as the name and a Save pointer button.](../../../assets/screenshots/pointer-save.png)
+
+MemoryLab keeps only the paths that still lead to the address
 at that moment. If none do, nothing is saved: find the value again.
 
 If nothing is found, check that the address is still the right one. In Simple
@@ -66,7 +70,7 @@ there by definition.
 
 1. Close the program and start it again.
 2. Change the value in the program to something recognisable, if you can.
-3. In MemoryLab, select **Pointers** in the top bar.
+3. In MemoryLab, select the **Pointers** tab.
 4. Compare **Value now** with what the program shows. A number can match by
    chance, so change it in the program once more and check that the pointer
    follows.
@@ -93,10 +97,12 @@ menu, before the value has been loaded.
 Either way MemoryLab warns that only a few of the saved ways work. First let the
 program load the thing you are looking for, for example by opening the saved game
 or document. Say yes only once you can see the value in the program: the paths
-that do not work now are then **forgotten**. **View/Edit**, **Watch** and
-**Freeze** are still offered, so look at the value before you use them.
+that do not work now are then **forgotten**. **Change** (or **View/Edit**),
+**Watch** and **Freeze** are still offered, so look at the value before you use them.
 
-## The Pointers view
+## The Pointers screen
+
+![The Saved pointers screen in Simple mode. The Score card for practice.exe is marked Checked after a restart and shows the value now and its address, with Change, Watch and Freeze and a Not the right value? line.](../../../assets/screenshots/pointers.png)
 
 **Saved pointers** lists all of them, with those of the process selected in the
 [Process Explorer](/user-guide/process-explorer/) first, marked **Chosen
@@ -106,18 +112,20 @@ Explorer. The values are read again about every 1.5 seconds.
 
 | Control | What it does |
 | --- | --- |
-| **View/Edit** | Opens the address in the [memory editor](/user-guide/memory-editor/) |
+| **Change** (Simple) or **View/Edit** (Advanced) | Opens the address in the [memory editor](/user-guide/memory-editor/) |
 | **Watch** | Adds it to the editor's watchlist |
 | **Freeze** | [Freezes the value](#freezing-what-a-pointer-leads-to) |
 | **Yes, it's right** / **No, it's wrong** | [Checks the pointer](#checking-a-pointer) after a restart |
 | **Find it with the scanner** | Chooses the program and opens the scanner, to [repair the pointer](#repairing-a-pointer) |
 | **Delete**, then **Really delete?** | Removes the saved pointer |
 
-View/Edit, Watch and Freeze appear when more than half of the paths agree on one
+These buttons and **Watch** and **Freeze** appear when more than half of the paths agree on one
 address. While the pointer is **Not checked yet**, look at the value before you
 change or freeze it: the address may be the wrong one.
 Advanced mode also shows the value type, the number of saved paths, how many
-work now and how many of those agree.
+work now and how many of those agree, and a box for freezing another value.
+
+![The same card in Advanced mode, adding the value type, 1 path, 1 works now and 1 agrees, a View/Edit button and a Value shown box beside Freeze.](../../../assets/screenshots/pointers-advanced.png)
 
 A saved pointer records the value type but not the length of text. Text is read
 up to its terminating zero, and at most 16 bytes are read.
@@ -156,8 +164,8 @@ same panel, then delete the old one.
 
 ## Freezing what a pointer leads to
 
-On a pointer's card, leave the **Value shown** box empty or type another value,
-then select **Freeze** and confirm, as for any
+On a pointer's card, select **Freeze** and confirm (in Advanced mode you can
+first type another value in the **Value shown** box), as for any
 [freeze](/user-guide/memory-editor/#freezing-a-value). Freezing keeps putting the
 value back. The program can still show its own value for a moment before that.
 

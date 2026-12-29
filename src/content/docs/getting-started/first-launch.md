@@ -19,8 +19,8 @@ This tutorial assumes you have [installed MemoryLab](/getting-started/install/) 
    Follow it with **Next**, or select **Skip tour**. **Show tour** brings it
    back later.
 
-3. The running processes are listed on the left. The list refreshes every three
-   seconds.
+3. The running processes are listed on the left, under **Programs running now**.
+   The list refreshes every three seconds.
 
 4. Start a program you know, such as Notepad.
 
@@ -28,13 +28,14 @@ This tutorial assumes you have [installed MemoryLab](/getting-started/install/) 
    `notepad`.
 
 6. Click it, or press <kbd>Down arrow</kbd> to move into the list and then
-   <kbd>Enter</kbd>. The right-hand side shows where it is installed, its
-   architecture, the memory it is using and its thread count.
+   <kbd>Enter</kbd>. The right-hand side shows its process ID, where it is
+   installed and the memory it is using, with **Find a value in this program**.
 
 7. Select the **?** button beside a label to read what it means.
 
-8. Select **Advanced**. You can now sort the process list and view the process's
-   **Memory regions** and **Modules**.
+8. Select **Advanced**. You can now sort the process list, see more about the
+   process and view its **Memory regions** and **Modules** under **Inside this
+   program**.
 
 If a process cannot be inspected, MemoryLab tells you why. Windows protects some
 processes, including elevated and system processes; this is expected.

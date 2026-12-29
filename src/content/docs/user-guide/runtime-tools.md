@@ -3,22 +3,24 @@ title: Monitor
 description: Watch a running program's CPU, memory, handles, threads and loaded files. The Monitor only reads.
 ---
 
-The **Monitor** view shows how a running program behaves over time. It only
+The **Monitor** screen shows how a running program behaves over time. It only
 reads: it does not attach to the program, suspend it, inject anything or write
 to it, and it saves nothing to disk. It is not a debugger or a profiler.
 
 ## Watching a program
 
 1. Select the program in the [Process Explorer](/user-guide/process-explorer/).
-2. Select **Monitor** in the top bar.
+2. Select the **Monitor** tab.
 
-A reading is taken about once a second. Watching starts when you open the view,
-and carries on while you look at another view. Returning to **Monitor** with a
+A reading is taken about once a second. Watching starts when you open the screen,
+and carries on while you look at another one. Returning to **Monitor** with a
 different process selected starts again for that one, and the earlier readings
 are discarded. Watching stops when the program closes; the figures from before
 remain on screen.
 
 ## What it shows
+
+![The Monitor in Simple mode watching practice.exe: charts of processor, memory in use, open handles and threads, each with the latest figure and its change, and a Files loaded or unloaded (DLLs) part.](../../../assets/screenshots/monitor.png)
 
 | Chart | Meaning |
 | --- | --- |
@@ -40,7 +42,10 @@ changes.
 - The top of each chart's scale, the highest CPU and memory figures, and
   **Private** memory (memory committed to this program alone).
 - All the recorded changes, up to 200.
-- Three tables: **Threads**, **Loaded files** and **Readings**.
+- A **Details** part with one of three tables: **Threads**, **Loaded files** or
+  **Readings**.
+
+![The Monitor in Advanced mode: Pause watching, chart scales, highest and private figures, and the Details part showing the Readings table with time, CPU, memory, private memory, handles and threads.](../../../assets/screenshots/monitor-advanced.png)
 
 The thread table shows **Thread ID**, **Name**, **CPU (one core)**, **CPU
 time**, **Priority** and **Started**. A thread's CPU figure is a share of **one**

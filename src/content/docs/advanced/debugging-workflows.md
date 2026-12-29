@@ -11,7 +11,7 @@ program.
 
 1. [Scan](/user-guide/memory-scanner/) for the value and narrow until few
    addresses remain.
-2. Show the address in the [editor](/user-guide/memory-editor/) and select
+2. Open the value in the [editor](/user-guide/memory-editor/) and select
    [**Find what writes to this**](/user-guide/debugger/#find-what-writes-to-this).
 3. Change the value in the program. Note the places listed, such as
    `app.exe+0x1050`, and open **Details** for the registers.
