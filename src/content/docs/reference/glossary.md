@@ -13,6 +13,8 @@ description: Terms used in MemoryLab and these documents.
 | Engine | `memorylab-engine.exe`, the native process that inspects other processes. |
 | Handle | Something Windows holds open for a program, such as a file. |
 | Freeze | Writing one value back repeatedly until it is turned off. |
+| Breakpoint | A mark on an instruction that pauses the program when it gets there. |
+| Debugger | `memorylab-debugger.exe`, the process that attaches to a program to watch, pause and step it. |
 | Bookmark | An address the editor remembers until MemoryLab closes, unless saved in a workspace. |
 | Host | `memorylab.exe`, the desktop window that shows the interface and relays messages to the engine. |
 | Module | An executable or DLL loaded into a process. |
@@ -30,6 +32,7 @@ description: Terms used in MemoryLab and these documents.
 | Stale address | An address saved in an earlier run of a program, which may now hold something else. |
 | Static address | An address at a fixed offset inside a module. |
 | Thread | A path of execution within a process. |
+| Watch (debugger) | Having the processor report each instruction that writes, or also reads, an address. |
 | Watchlist | Addresses whose values the editor keeps reading until MemoryLab closes. |
 | Workspace | The saved watchlist, bookmarks, notes and pointer references of one program. |
 | Write | A change to a process's memory. |

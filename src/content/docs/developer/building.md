@@ -49,6 +49,17 @@ node tests/e2e/smoke.mjs
 Use `--bin build/msvc/bin` for an MSVC build. Its screenshot shows the real
 process list of your computer, so check it before sharing.
 
+## Packaging
+
+```powershell
+.\scripts\build.ps1
+.\scripts\package.ps1     # output in build\package\llvm
+```
+
+This makes the installer, the portable zip and `SHA256SUMS.txt`. Packages built
+locally have `-dev` in their names and are not for publishing: releases are built
+with MSVC by a workflow that only creates a draft.
+
 ## Scanner benchmark
 
 The benchmark is not part of `ctest`. From the source folder, with other busy

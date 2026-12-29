@@ -35,6 +35,11 @@ can be saved in a [workspace](/user-guide/workspaces/). All
 [freezes](/user-guide/memory-editor/#freezing-a-value) end when it closes. The
 [write log](/user-guide/memory-editor/#the-write-log) is kept on disk.
 
+## Debugger
+
+The [debugger](/user-guide/debugger/) keeps no settings. Its
+[log](/user-guide/debugger/#the-debugger-log) is kept on disk.
+
 ## Saved pointers
 
 [Saved pointers](/user-guide/pointers/#where-pointers-are-kept) are kept between

@@ -15,7 +15,9 @@ description: Supported systems, targets and toolchains.
 
 MemoryLab lists running processes and labels those it can query `x64`, `x86`,
 `arm64` or `unknown`. What it can inspect depends on the permissions of your user
-account. Protected and elevated processes cannot be inspected, scanned or edited.
+account. Protected and elevated processes cannot be inspected, scanned, edited or debugged.
+The [debugger](/user-guide/debugger/#when-a-program-is-refused) is also refused by
+some other programs.
 MemoryLab refuses to run as administrator, including where Windows runs every
 program with administrator rights (the built-in Administrator account, or User
 Account Control turned off). The

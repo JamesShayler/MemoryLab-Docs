@@ -26,6 +26,7 @@ exit code 3.
 | `engine/pointers` | Pointer search, path resolution and the saved pointer file (read access only) |
 | `engine/diagnostics` | Read-only readings of a running process for the Monitor |
 | `engine/workspaces` | The saved workspace file; opens no process |
+| `engine/debugger` | `memorylab-debugger.exe`, a [separate process](/developer/architecture/#the-debugger-process) using the Windows debug API |
 | `engine/platform` | Windows security helpers for the pipe, scan files, log, saved pointers and workspaces |
 
 ## Inspection

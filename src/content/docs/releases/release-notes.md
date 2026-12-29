@@ -3,8 +3,12 @@ title: Release notes
 description: Notes for MemoryLab releases.
 ---
 
-MemoryLab has not had a public release. Version **0.1.0** is in development;
-there are no downloads and the source code is not yet publicly available.
+MemoryLab has not had a release yet.
+
+## 0.1.0 (preview, not yet published)
+
+The first preview, for Windows x64, for development, research and authorised
+testing. Expect rough edges, and changes to saved files between versions.
 
 It offers a [Process Explorer](/user-guide/process-explorer/), a
 [memory scanner](/user-guide/memory-scanner/) and a
@@ -22,7 +26,31 @@ addresses from an earlier run are marked as possibly stale. The
 [Monitor](/user-guide/runtime-tools/) shows CPU, memory, handles, threads and DLL
 changes while a program runs. It takes samples, so it can miss short events.
 
-There is no debugger and no plugin API yet.
+The [debugger](/user-guide/debugger/) finds what writes to a value and can switch
+that instruction off. Advanced mode adds pausing, stepping and breakpoints. There
+is no plugin API yet.
 
-Editing can crash programs or corrupt saved files. See the [Changelog](/releases/changelog/) for details and
+## Before you use it
+
+Editing memory can crash programs or corrupt saved files. Back up first. Do not
+use MemoryLab on online games or other software whose rules forbid it. It has no
+anti-cheat bypass or stealth features.
+
+**The debugger is new and has only been tested on MemoryLab's own test programs,
+not on real games.** It asks before it attaches. Save your work in the program
+first:
+
+- the program can slow down, close or crash while attached, and can notice the
+  debugger;
+- if `memorylab-debugger.exe` is killed or crashes, nothing can clean up: see
+  [what cannot be guaranteed](/user-guide/debugger/#what-cannot-be-guaranteed).
+
+## Installing
+
+The release will have a per-user installer, a portable zip and checksums. The
+files are not signed, so Windows SmartScreen will probably warn about them. They
+need the Microsoft Edge WebView2 Runtime. See
+[Installing MemoryLab](/getting-started/install/).
+
+See the [Changelog](/releases/changelog/) for details and
 [Known issues](/releases/known-issues/) for current limitations.

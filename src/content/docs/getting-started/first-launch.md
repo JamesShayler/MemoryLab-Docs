@@ -3,9 +3,11 @@ title: First launch
 description: Start MemoryLab and inspect your first process.
 ---
 
-This tutorial assumes you have [built MemoryLab](/getting-started/installation/).
+This tutorial assumes you have [installed MemoryLab](/getting-started/install/) or
+[built it](/getting-started/installation/).
 
-1. Start the app:
+1. Start the app from the Start menu, or run `memorylab.exe` in the portable
+   folder. A build from source starts with:
 
    ```powershell
    .\build\llvm\bin\memorylab.exe

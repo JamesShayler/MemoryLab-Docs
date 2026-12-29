@@ -1,7 +1,12 @@
 ---
 title: Troubleshooting
-description: Fix problems building or starting MemoryLab, inspecting processes, scanning and editing.
+description: Fix problems installing, building or starting MemoryLab, inspecting processes, scanning, editing and debugging.
 ---
+
+## Installing
+
+**Windows SmartScreen warns about the file.** The files are not signed. See
+[SmartScreen will warn you](/getting-started/install/#smartscreen-will-warn-you).
 
 ## Building
 
@@ -22,7 +27,7 @@ needs internet access.
 | Message | What to do |
 | --- | --- |
 | MemoryLab does not run as administrator… | Start it normally. See [what is refused](/user-guide/memory-editor/#what-is-refused-and-why). |
-| The user interface files are missing. | Run `scripts\build.ps1`, which copies them into place. |
+| The user interface files are missing. | Extract the whole portable folder or install again. In a source build, run `scripts\build.ps1`. |
 | The MemoryLab engine could not be started. | Check that `memorylab-engine.exe` is beside `memorylab.exe` and was not blocked by security software. |
 | The Microsoft Edge WebView2 Runtime is required. | Install the WebView2 Runtime and check that `WebView2Loader.dll` is beside the app. |
 | Please update the Microsoft Edge WebView2 Runtime. | Update the runtime. |
@@ -153,6 +158,23 @@ still want.
 
 **The program crashed or behaves strangely.** Restart it. If it saved the damage,
 restore your backup.
+
+## Debugger
+
+**The program is refused.** See
+[when a program is refused](/user-guide/debugger/#when-a-program-is-refused).
+
+**Nothing is found while watching.** Make the program change the value. It may
+have moved to another address, or be written by something the debugger
+[cannot see](/user-guide/debugger/#what-can-be-missed).
+
+**The program slowed down.** A value written very often costs time on each write.
+Select **Stop watching**.
+
+**The program closed when the debugger attached.** Some programs close themselves
+when they notice a debugger. MemoryLab does not hide from them.
+
+**The debugger was lost.** Changes may remain in the program. Restart it.
 
 ## Pointers
 

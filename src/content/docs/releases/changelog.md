@@ -9,6 +9,17 @@ Nothing has been released yet.
 
 ### Added
 
+- [Debugger](/user-guide/debugger/): **Find what writes to this** (in Advanced
+  mode also what reads it), a reversible **Stop this instruction writing**, and in
+  Advanced mode pause, resume, step, breakpoints, registers, threads and call
+  stack. Attaching, breakpoints and switching off an instruction are each
+  confirmed in a native window and logged.
+- `memorylab-debugger.exe`, a separate process that detaches and cleans up by
+  itself when MemoryLab closes or crashes. New `debug.*` methods and the
+  `debug_refused`, `debug_busy`, `debug_detached`, `not_paused` and
+  `debug_not_found` error codes in protocol version 1.
+- Per-user [installer and portable zip](/getting-started/install/), not yet
+  published. Programs show their version in their file properties.
 - [Monitor](/user-guide/runtime-tools/) view: a read-only live view of a
   process's CPU, memory, handles and threads, its thread list and the DLLs it
   loads or unloads. New `diagnostics.sample` method.
@@ -48,6 +59,8 @@ Nothing has been released yet.
 
 - MemoryLab can now change another process's memory, after you confirm each
   change or freeze. Exploring, scanning and pointers still only read.
+- The host's job object lets child processes break away, which only the debugger
+  does.
 - A scan cannot start or be narrowed while a pointer search is running.
 - The host and engine refuse to run as administrator.
 - An engine that does not answer within 30 seconds is restarted.

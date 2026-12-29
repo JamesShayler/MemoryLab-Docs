@@ -47,6 +47,25 @@ These limitations apply to the 0.1.0 pre-release.
 - The write log is not encrypted and grows without limit.
 - The confirmation window shows text as UTF-8, so UTF-16 text can look odd there.
 
+## Debugger
+
+- It is new and has only been tested on MemoryLab's own test programs, never on a
+  real game.
+- It can slow down, close or crash the program, and the program can notice it.
+- If `memorylab-debugger.exe` is killed or crashes, cleanup cannot run: watches,
+  breakpoints and switched-off instructions stay, and a paused program stays
+  suspended. See
+  [what cannot be guaranteed](/user-guide/debugger/#what-cannot-be-guaranteed).
+- One program at a time, and one watched value at a time in the interface.
+- Some writes are not seen, and a found instruction is sometimes only the
+  likeliest one. See [what can be missed](/user-guide/debugger/#what-can-be-missed).
+- Switching off an instruction affects every value it writes, not only the one
+  watched.
+- Programs that refuse a debugger, and protected or elevated ones, cannot be
+  debugged.
+- Some code cannot be given a breakpoint or switched off, such as code generated
+  by recent .NET.
+
 ## Pointers
 
 - After a restart a new pointer can lead to a wrong address, even when most of its
@@ -85,7 +104,8 @@ These limitations apply to the 0.1.0 pre-release.
 
 ## General
 
-- Protected and elevated processes cannot be inspected, scanned or edited.
+- Protected and elevated processes cannot be inspected, scanned, edited or
+  debugged.
 - MemoryLab does not start with administrator rights, which includes the built-in
   Administrator account and systems with User Account Control turned off.
 - Hardware shadow stack (CET) compatibility is set only in MSVC builds, not in
@@ -96,4 +116,5 @@ These limitations apply to the 0.1.0 pre-release.
 - Auto-refresh is on again at every start, and the process list width and sort
   order are not remembered.
 - The theme does not follow later changes to the Windows theme.
-- There is no installer, download or automatic update.
+- No release has been published yet. There are no automatic updates.
+- The release files are not signed, so Windows SmartScreen warns about them.

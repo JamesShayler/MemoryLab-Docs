@@ -1,11 +1,12 @@
 ---
-title: Installation (building from source)
+title: Building from source
 description: Tutorial for building MemoryLab from source on Windows.
 ---
 
 :::note[Source access required]
-There is no installer or download, and the source code is not yet publicly
-available. Follow this tutorial only if you already have a copy of the source.
+The source code is not yet publicly available. Follow this tutorial only if you
+already have a copy of it. For the installer and portable zip, see
+[Installing MemoryLab](/getting-started/install/).
 :::
 
 This tutorial uses the default toolchain, llvm-mingw. For other options see
@@ -54,6 +55,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
 ```
 
 Keep the files in the `bin` folder together: the app needs
-`memorylab-engine.exe`, `WebView2Loader.dll` and the `ui` folder beside it.
+`memorylab-engine.exe`, `memorylab-debugger.exe`, `WebView2Loader.dll` and the
+`ui` folder beside it.
 
 Next: [First launch](/getting-started/first-launch/).

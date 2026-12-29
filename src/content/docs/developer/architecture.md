@@ -8,6 +8,11 @@ description: The parts of MemoryLab and how they communicate.
 | memorylab.exe (host)         |  <-------------------->  | memorylab-engine.exe  |
 |   WebView2: React interface  |      JSON, protocol v1   |   inspection, writes  |
 +------------------------------+                          +-----------------------+
+                                                                     |  named pipe
+                                                          +-------------------------+
+                                                          | memorylab-debugger.exe  |
+                                                          |  Windows debug API      |
+                                                          +-------------------------+
 ```
 
 | Part | Source folder | Role |
@@ -15,6 +20,7 @@ description: The parts of MemoryLab and how they communicate.
 | Frontend | `apps/frontend` | React and TypeScript interface, built with Vite |
 | Host | `apps/desktop-host` | Win32 window holding WebView2; relays messages |
 | Engine | `engine` | C++20 process that answers requests |
+| Debugger | `engine/debugger` | Separate process, started by the engine at the first attach |
 | Protocol library | `libraries/protocol` | Request validation and response encoding |
 | Tests | `tests` | Native unit and integration tests |
 
@@ -43,6 +49,22 @@ reads and writes; those methods open no process. The
 [Monitor](/developer/ipc-protocol/#diagnosticssample) asks the engine for one
 read-only reading at a time, and the page keeps the history.
 
+## The debugger process
+
+The engine passes `debug.*` requests to `memorylab-debugger.exe`, which speaks the
+same framing and envelope over a pipe of its own. It is separate so that it
+outlives the others: the job object ends the engine at once when the host goes,
+but lets the debugger break away. When it loses its pipe, or the engine that
+started it, it removes its changes, detaches and exits. It cannot do so if it is
+itself killed; see
+[what cannot be guaranteed](/user-guide/debugger/#what-cannot-be-guaranteed).
+
+It accepts only the engine that started it, exits if nothing arrives within 10
+seconds of the start, and refuses to run elevated.
+
+Attaching, breakpoints and switching off an instruction are approved like writes:
+the host asks in a native window and sends its own `debug.commit*` request.
+
 ## Security boundaries
 
 - The interface is loaded only from the local `ui` folder. Other navigation, new
@@ -51,7 +73,8 @@ read-only reading at a time, and the page keeps the history.
 - The engine's pipe has a random name, can be opened only by the current user and
   rejects remote clients. The engine accepts only the host's process ID, and the
   host checks that it reached the engine it started.
-- The engine is placed in a job object, so it ends when the host exits.
+- The engine is placed in a job object, so it ends when the host exits. Only the
+  debugger breaks away from it.
 - The protocol limits message sizes and JSON nesting depth.
 
 ### Writing
@@ -72,7 +95,7 @@ read-only reading at a time, and the page keeps the history.
 
 ### Hardening
 
-- The host and engine refuse to run elevated.
+- The host, engine and debugger refuse to run elevated.
 - DLLs that the programs link to are loaded from System32 only, and the WebView2
   loader by full path. The C++ runtime is linked statically.
 - Both toolchains build with Control Flow Guard. Only the MSVC build is marked

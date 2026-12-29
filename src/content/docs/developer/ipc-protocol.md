@@ -545,6 +545,75 @@ Without a reply the outcome is unknown, not failed; never retry automatically.
 For a freeze, read `memory.freezes` to learn what is active. Request IDs in the
 interface start at a random value.
 
+## Debugger methods
+
+These serve the [debugger](/user-guide/debugger/). The engine passes them to
+`memorylab-debugger`. All 64-bit values are strings and bytes are contiguous
+upper-case hexadecimal pairs. One program can be attached at a time.
+
+| Method | Parameters | Result |
+| --- | --- | --- |
+| `debug.attach` | `{ pid, startTime, watch?: { address, length, kind } }` | As `debug.status` |
+| `debug.status` | `{}` | See below |
+| `debug.detach` | `{}` | `{ clean, message }` |
+| `debug.watch` | `{ address, length, kind }`, `length` 1 to 8, `kind` `write` or `access` | `{ watchId }` |
+| `debug.unwatch` | `{ watchId }` | `{}`; its results stay |
+| `debug.hits` | `{ watchId }` | `{ items }`, at most 100, most hits first |
+| `debug.pause`, `debug.resume` | `{}` | As `debug.status` |
+| `debug.step` | `{ threadId }` | As `debug.status` |
+| `debug.threads` | `{}` | `{ items: [{ threadId, address, module, offset }] }`, at most 1000 |
+| `debug.context` | `{ threadId }` | `{ registers, code, stack, stackComplete }` |
+| `debug.breakpoint` | `{ pid, startTime, address, expected }` | `{ breakpointId }` |
+| `debug.removeBreakpoint` | `{ breakpointId }` | `{}` |
+| `debug.patch` | `{ pid, startTime, address, expected }` | `{ patchId }` |
+| `debug.unpatch` | `{ patchId }` | `{ restored, message }` |
+
+`expected` is the whole instruction, 1 to 15 bytes. `step`, `threads`, `context`
+and `resume` give `not_paused` while the program runs. `detach` never needs
+confirmation, and the host also sends it when the page is reloaded, lost or stops
+responding. `clean` is `false` if something may remain, and `message` says what.
+
+### Confirmed methods
+
+`debug.attach`, `debug.breakpoint` and `debug.patch` are sent to the host. It
+checks them, asks in a native window (default **Cancel**) and sends
+`debug.commitAttach`, `debug.commitBreakpoint` or `debug.commitPatch` with a
+`deadline` 5 seconds after approval. The page cannot send these
+(`unknown_method`). Only one dialog of any kind is open at a time (`busy`), and a
+refusal is `write_declined`. Turning something off needs no confirmation, and nor
+do `watch`, `pause`, `resume` and `step`, which the attach dialog names.
+
+### `debug.status`
+
+```json
+{ "state": "attached", "pid": 1, "startTime": "1", "name": "app.exe", "since": 0,
+  "paused": false, "stop": null, "message": "", "watches": [], "breakpoints": [],
+  "patches": [] }
+```
+
+| Field | Meaning |
+| --- | --- |
+| `state` | `detached`, `attached`, `exited` (the target ended) or `lost` (the debugger process ended unexpectedly). Results stay until the next attach. |
+| `stop` | While paused, `{ reason, threadId, address, breakpointId }`; `reason` is `pause`, `step` or `breakpoint` |
+| `watches` | `{ watchId, address, length, kind, active, hits, instructions, dropped, since }` |
+| `breakpoints` | `{ breakpointId, address, module, offset, bytes, text, hits }` |
+| `patches` | `{ patchId, address, module, offset, bytes, text, active, message }` |
+
+### A hit
+
+```json
+{ "hitId": 1, "address": "0x7FF612341050", "certain": true, "module": "app.exe",
+  "offset": "0x1050", "bytes": "8901", "text": "mov [rcx], eax", "access": "write",
+  "count": 12, "threadId": 1, "lastAt": 0, "patchable": true,
+  "registers": { "rax": "0x1", "rip": "0x7FF612341052" } }
+```
+
+The processor stops after the instruction, so MemoryLab works out which one came
+before. `certain` is `false` if that leaves doubt; with no guess at all, `address`
+is where the program continued, `bytes` is empty and `access` is `unknown`.
+`access` is `read`, `write`, `readwrite` or `unknown`. `module` and `offset` are
+`null` outside any module. `patchable` says whether `debug.patch` would accept it.
+
 ## Limits
 
 | Limit | Value |
@@ -571,7 +640,7 @@ interface start at a random value.
 | Scan temporary files | 64 GiB by default, at most three quarters used by one pass |
 | Free disk space kept | 8 GiB |
 | Requests queued in the host | 32 |
-| Interface timeout | 10 seconds, none for `memory.write` and `memory.freeze` |
+| Interface timeout | 10 seconds, none for requests awaiting your confirmation |
 | Bytes per `memory.read` | 4096 |
 | Items per `memory.readMany` | 100, each up to 16 bytes |
 | Bytes per write | 256 |
@@ -582,3 +651,10 @@ interface start at a random value.
 | Interval between freeze passes | About 10 ms |
 | Write history | 200 entries |
 | Host wait for the engine | 30 seconds, then it is restarted |
+| Attached programs | 1 |
+| Watches kept | 8, stopped ones giving way |
+| Instructions per watch | 100; further hits are counted in `dropped` |
+| Breakpoints | 32 |
+| Threads per `debug.threads` | 1,000 |
+| Instructions and stack frames per `debug.context` | 12 and 64 |
+| Approval of a debugger action | 5 seconds |

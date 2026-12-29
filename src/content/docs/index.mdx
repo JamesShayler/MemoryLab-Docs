@@ -17,16 +17,18 @@ hero:
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 :::caution[Pre-release software]
-MemoryLab is at version 0.1.0. There are no downloads or installers, and the
-source code is not yet publicly available. Today it provides a Process
-Explorer, a memory scanner, a memory editor that can change or freeze values
-and writes only what you confirm, saved pointers, workspaces and a Monitor for
-watching a running program. The debugger and plugin API are planned and do not
-exist yet.
+MemoryLab is at version 0.1.0, which has not been released: there is nothing to
+download yet, and the source code is not yet publicly available. It provides a
+Process Explorer, a memory scanner, a memory editor that can change or freeze
+values and writes only what you confirm, saved pointers, a new debugger,
+workspaces and a Monitor for watching a running program. The plugin API is
+planned and does not exist yet.
 :::
 
 <CardGrid>
 	<LinkCard title="Introduction" description="What works today and what is planned." href="/getting-started/introduction/" />
+	<LinkCard title="Install" description="Installer, portable zip and the SmartScreen warning." href="/getting-started/install/" />
+	<LinkCard title="Find what writes a value" description="Use the debugger." href="/user-guide/debugger/" />
 	<LinkCard title="Explore processes" description="Use the Process Explorer." href="/user-guide/process-explorer/" />
 	<LinkCard title="Your first memory scan" description="Find a value in a program you wrote." href="/getting-started/first-memory-scan/" />
 	<LinkCard title="Your first memory edit" description="Change a value safely, and undo it." href="/getting-started/first-memory-edit/" />

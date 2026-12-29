@@ -207,6 +207,12 @@ exited.
 **Make pointer** on a row, or beside the hex view, starts saving a
 [pointer](/user-guide/pointers/) to that address.
 
+## Find what writes to this
+
+**Find what writes to this**, next to the selected value and on each watchlist
+entry, attaches the [debugger](/user-guide/debugger/#find-what-writes-to-this)
+after you confirm it, and lists the instructions that change the value.
+
 ## Bookmarks
 
 **Bookmark** beside the hex view remembers the selected address so that you can

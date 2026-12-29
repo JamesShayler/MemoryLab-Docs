@@ -1,6 +1,6 @@
 ---
 title: Error codes
-description: Error codes returned by the engine, host and interface, including scanner, pointer, workspace, Monitor and editor errors.
+description: Error codes returned by the engine, host and interface, including scanner, pointer, debugger, workspace, Monitor and editor errors.
 ---
 
 ## Engine errors
@@ -50,6 +50,22 @@ The pointer methods can also report `scan_busy`, `invalid_params` (for example a
 address with no readable memory, a pointer saved for another program, or more
 than 500 pointers), `process_not_found`, `process_changed` and `access_denied`.
 
+## Debugger errors
+
+| Code | Meaning | What to do |
+| --- | --- | --- |
+| `debug_refused` | The program or this address cannot be debugged that way. The message says why. | See [when a program is refused](/user-guide/debugger/#when-a-program-is-refused). |
+| `debug_busy` | A program is attached already. | Detach it first. |
+| `debug_detached` | No program is attached, or not the one named. | Attach again. |
+| `not_paused` | The program has to be paused for this. | Pause it first. |
+| `debug_not_found` | No such watch, breakpoint, patch or thread. | Look at the current state. |
+
+The `debug.*` methods can also report `invalid_params`, `value_changed` (the code
+no longer holds the expected bytes), and for confirmed actions `write_declined`,
+`write_expired`, `write_refused`, `process_not_found`, `process_changed`,
+`access_denied` and `busy`. An attach, breakpoint or patch that cannot be logged
+is refused.
+
 ## Workspace errors
 
 | Code | Meaning | What to do |
@@ -92,7 +108,7 @@ Sent by the desktop host.
 | --- | --- |
 | `engine_unavailable` | The engine has stopped. Restart MemoryLab. |
 | `engine_restarted` | The engine gave no answer for 30 seconds and was replaced. Any scan or pointer search is lost, and nothing stays frozen. Saved pointers and workspaces are kept. |
-| `busy` | 32 requests are already queued, or another write or freeze is waiting for confirmation. Retry later. |
+| `busy` | 32 requests are already queued, or another write, freeze or debugger action is waiting for confirmation. Retry later. |
 
 The host also answers a request over 64 KiB with `invalid_request`. It checks
 `memory.write` and `memory.freeze` itself, so it can also send `invalid_params`,
@@ -105,7 +121,7 @@ Produced by the user interface itself.
 
 | Code | Meaning |
 | --- | --- |
-| `timeout` | No response within 10 seconds. A write or freeze request has no such time limit. |
+| `timeout` | No response within 10 seconds. Requests awaiting your confirmation have no such time limit. |
 | `invalid_response` | The response did not have the expected form. |
 
 The scanner also checks what you type before sending it, and shows a plain

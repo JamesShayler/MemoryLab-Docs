@@ -36,6 +36,7 @@ export default defineConfig({
 					label: 'Getting started',
 					items: [
 						{ slug: 'getting-started/introduction' },
+						{ slug: 'getting-started/install' },
 						{ slug: 'getting-started/installation' },
 						{ slug: 'getting-started/first-launch' },
 						{ slug: 'getting-started/interface' },
@@ -53,7 +54,7 @@ export default defineConfig({
 						{ slug: 'user-guide/pointers' },
 						{ slug: 'user-guide/workspaces' },
 						{ slug: 'user-guide/runtime-tools' },
-						soon('user-guide/debugger'),
+						{ slug: 'user-guide/debugger' },
 					],
 				},
 				{
@@ -70,7 +71,7 @@ export default defineConfig({
 					label: 'Advanced',
 					items: [
 						{ slug: 'advanced/advanced-scanning' },
-						soon('advanced/debugging-workflows'),
+						{ slug: 'advanced/debugging-workflows' },
 						{ slug: 'advanced/performance' },
 						soon('advanced/custom-layouts'),
 						{ slug: 'advanced/troubleshooting' },
