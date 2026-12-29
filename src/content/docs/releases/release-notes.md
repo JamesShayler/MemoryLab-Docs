@@ -12,5 +12,9 @@ It offers a [Process Explorer](/user-guide/process-explorer/), a
 The editor can also [freeze a value](/user-guide/memory-editor/#freezing-a-value),
 writing it back until you turn the freeze off. This does not stop the program
 writing, and a freeze left on can corrupt memory the program has reused.
+You can save [pointers](/user-guide/pointers/) to find a value again after a
+program restarts. A new one can lead to the wrong place until you have checked it after a
+restart, an update can break it, and a freeze does not follow a value that moves.
+
 Editing can crash programs or corrupt saved files. See the [Changelog](/releases/changelog/) for details and
 [Known issues](/releases/known-issues/) for current limitations.

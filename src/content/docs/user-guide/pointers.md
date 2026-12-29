@@ -1,0 +1,192 @@
+---
+title: Pointers
+description: Save a way to find a value again after a program restarts, test it, repair it, and know its limits.
+---
+
+An address is only good for one run of a program. A **saved pointer** records a
+way to reach a value from a fixed place in the program, so that MemoryLab can
+often find it again after a restart. See
+[why addresses change](/concepts/addresses/#finding-a-value-again) for the idea,
+or follow [Your first pointer](/getting-started/first-pointer/) to try it.
+
+Making and following pointers only **reads** the program. Changing or freezing
+the value they lead to goes through the same confirmation as in the
+[memory editor](/user-guide/memory-editor/).
+
+:::caution[Check a new pointer after a restart]
+After a restart a new pointer can show an address and value that look settled but are
+wrong. It is marked **Not checked yet** until you confirm the value after a
+restart. An update to the program can break even a checked pointer.
+:::
+
+## Making a pointer
+
+First find the value, usually with the
+[memory scanner](/user-guide/memory-scanner/). Then select **Make pointer** in
+one of these places:
+
+| Where | Points to |
+| --- | --- |
+| A [scan result](/user-guide/memory-scanner/#results) | That address, with the scan's value type |
+| A row of the editor's [watchlist](/user-guide/memory-editor/#watchlist) | The watched address |
+| Beside the hex view in the [editor](/user-guide/memory-editor/#the-hex-view) | The selected address, with the current **Kind of value** |
+
+A panel headed **Make a pointer to** the address opens above the current view. It
+stays there while you switch views, until you select **Close**.
+
+- In **Simple** mode the search starts at once.
+- In **Advanced** mode, set **Maximum depth** and **Maximum offset** if you wish,
+  then select **Search**.
+
+A search can take a few minutes for a large program. It shows progress and has a
+**Cancel** button. A cancelled search finds nothing. One scan or pointer search
+can run at a time, so wait for a scan pass to finish first.
+
+When it says **Found it**, type a **Name** of up to 64 characters and select
+**Save pointer**. MemoryLab keeps only the paths that still lead to the address
+at that moment. If none do, nothing is saved: find the value again.
+
+If nothing is found, check that the address is still the right one. In Simple
+mode you can select **Search harder (takes longer)**.
+
+## Checking a pointer
+
+A pointer cannot be checked in the run it was saved in: it leads to the right place
+there by definition.
+
+1. Close the program and start it again.
+2. Change the value in the program to something recognisable, if you can.
+3. In MemoryLab, select **Pointers** in the top bar.
+4. Compare **Value now** with what the program shows. A number can match by
+   chance, so change it in the program once more and check that the pointer
+   follows.
+5. Beside **Not checked yet: is this the right value?**, select one of these:
+   - **Yes, it's right**. The pointer keeps only the paths that lead there and is
+     marked **Checked after a restart**.
+   - **No, it's wrong**. Choose the right one from the other candidates, if it is
+     there, or [repair the pointer](#repairing-a-pointer).
+
+The question appears only while the value can be read, since you cannot judge a
+value you do not see.
+
+## The Pointers view
+
+**Saved pointers** lists all of them, with those of the process selected in the
+[Process Explorer](/user-guide/process-explorer/) first, marked **Chosen
+process**. A pointer is matched to a program by its file name. If one copy of it
+is running, MemoryLab uses that one. If several are, select one in the Process
+Explorer. The values are read again about every 1.5 seconds.
+
+| Control | What it does |
+| --- | --- |
+| **View/Edit** | Opens the address in the [memory editor](/user-guide/memory-editor/) |
+| **Watch** | Adds it to the editor's watchlist |
+| **Freeze** | [Freezes the value](#freezing-what-a-pointer-leads-to) |
+| **Yes, it's right** / **No, it's wrong** | [Checks the pointer](#checking-a-pointer) after a restart |
+| **Find it with the scanner** | Chooses the program and opens the scanner, to [repair the pointer](#repairing-a-pointer) |
+| **Delete**, then **Really delete?** | Removes the saved pointer |
+
+View/Edit, Watch and Freeze appear when more than half of the paths agree on one
+address. While the pointer is **Not checked yet**, look at the value before you
+change or freeze it: the address may be the wrong one.
+Advanced mode also shows the value type, the number of paths and how many of
+those that resolve agree.
+
+A saved pointer records the value type but not the length of text. Text is read
+up to its terminating zero, and at most 16 bytes are read.
+
+## When the pointer is not sure
+
+One saved pointer usually holds many possible paths. After a restart some of them
+may lead elsewhere. MemoryLab settles on an address only when **more than half**
+of the paths that resolve lead to it. Otherwise it says **This pointer is not
+sure where the value is** and lists up to 10 candidates with their values.
+
+Choose the one that shows the value you can see in the program and select **This
+is the right one**. The pointer then keeps only the paths that lead there, which
+usually makes it more reliable, and after a restart it also counts as checked. The paths removed cannot be brought back, so be
+sure first: change the value and watch which candidate follows.
+
+Agreement is not proof. Many paths can depend on the same coincidence, and then most
+of them lead to the same wrong address. If the address shown is wrong, select **No,
+it's wrong**, or open **Not the right value?** on a pointer that is already checked,
+to see the other candidates and how to repair it.
+
+## Repairing a pointer
+
+If no candidate is right, or it says **Not found right now**:
+
+1. Make sure the program has loaded the thing you are looking for, for example
+   that a game or document is open.
+2. Select **Find it with the scanner**, scan for the value and select **Make
+   pointer** next to it.
+3. Under **Is this a value you saved before?**, select **This is** followed by
+   its name. This keeps only the saved paths that lead to the new address, and
+   needs no search.
+
+If that says the pointer has no way to this value, save it as a new pointer in the
+same panel, then delete the old one.
+
+## Freezing what a pointer leads to
+
+On a pointer's card, leave the **Value shown** box empty or type another value,
+then select **Freeze** and confirm, as for any
+[freeze](/user-guide/memory-editor/#freezing-a-value). Freezing keeps putting the
+value back. The program can still show its own value for a moment before that.
+
+:::caution
+A freeze stays at the address the pointer led to **when you turned it on**. It
+does not follow the pointer if the value moves, and then it keeps writing to the
+old place. Turn freezes off before the program changes level or screen, loads or
+closes. A pointer is never frozen by itself when a program starts.
+:::
+
+## Advanced mode
+
+A **path** is a module name, an offset in that module and up to six further
+offsets, such as `game.exe+0x1A2B0 → +0x10 → +0x8`. MemoryLab reads the pointer
+at the module's offset, adds the first further offset, and so on. The last result
+is the value's address. A value that lies inside a module needs no further
+offsets.
+
+| Search setting | Choices | Default |
+| --- | --- | --- |
+| **Maximum depth** | 1 to 6 further offsets | 5 |
+| **Maximum offset** | 0 to 65536 bytes for each step | 4096 |
+
+A greater depth or offset finds more, takes longer and finds more paths that only
+work by chance. The panel lists up to 100 of the paths found, those with fewer
+offsets first. **A limit was reached, so there may be more** is normal for a
+large program and is not a problem by itself.
+
+To enter a path you already know, open **Type a path instead**, fill in
+**Module**, **Module offset** and **Offsets, in order** (hexadecimal, separated by
+spaces or commas), give it a name and select **Save this path**. It is saved only
+if it leads to the address at the top of the panel.
+
+## Where pointers are kept
+
+```text
+%LOCALAPPDATA%\SHARLAB\MemoryLab\pointers.json
+```
+
+The file is for your Windows account only and holds, for each pointer, its name,
+the program's file name, the value type, the paths, when it was saved, the start
+time of the process it was saved from and whether you have checked it. It holds
+no values from the program's memory. At most 500 pointers with 200 paths
+each are kept.
+
+MemoryLab skips entries it cannot make sense of, and copies the file to
+`pointers.backup.json` before it next saves. A file it cannot read at all is
+reported and left as it is.
+
+## What a pointer cannot do
+
+- It cannot be relied on until you have checked it after a restart, and even then
+  an update to the program can break it.
+- A value that only ever lives in a function's local variables (on the stack)
+  usually has no path to save.
+- Programs that move their data around while running, such as those with a
+  moving garbage collector, may have no path that lasts.
+- Renaming the program's file stops its pointers from matching.
+- Pointers cannot be renamed or exported from MemoryLab.

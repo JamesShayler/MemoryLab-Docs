@@ -104,7 +104,8 @@ addresses, offsets and scanned values travel as strings.
 | `writableOnly` | boolean | Default `true` |
 | `maxDiskBytes` | string | Optional decimal limit on [temporary files](/advanced/performance/#temporary-files), default 64 GiB; `"0"` uses memory only |
 
-Result: `{ "scanId": 1 }`.
+Result: `{ "scanId": 1 }`. `scan.start` and `scan.next` are `scan_busy` while a
+[pointer search](#pointer-methods) is running.
 
 `string` and `bytes` support only `exact`. A `bytes` value is hex pairs with
 optional spaces, such as `"DE AD BE EF"`. A pattern is 1 to 256 bytes after
@@ -227,6 +228,88 @@ results; a later one leaves the results as they were. Close discards the session
 Committed, readable, non-guard regions; with `writableOnly`, only writable ones.
 The engine opens the target with query and read access and requests no debug
 privilege.
+
+## Pointer methods
+
+These serve [saved pointers](/user-guide/pointers/). They only read the target.
+64-bit values are strings, and `startTime` is **required** wherever `pid` is.
+
+A **path** is `{ "module": "game.exe", "offset": "0x1A2B0", "offsets": ["0x10",
+"0x8"] }`. To resolve it, start at the module's base plus `offset`, then for each
+entry of `offsets` read the pointer there and add the entry. The final address is
+the value's. Without `offsets` it is a static value. There are at most 6 offsets,
+each at most 65536. Pointers are 4 bytes in a 32-bit target. Module names are
+compared ignoring case and `offset` must lie inside the module. A path does not
+resolve if its module is missing, a read fails or the final address holds no
+readable memory.
+
+### `pointer.start`
+
+`{ pid, startTime, address, maxDepth?, maxOffset? }`, where `maxDepth` is 1 to 6
+(default 5) and `maxOffset` 0 to 65536 (default 4096). It returns
+`{ searchId }`, a number, at once. It is `invalid_params` if there is no readable
+memory at `address`, and `scan_busy` while a scan pass runs. A new search ends
+and replaces an earlier one.
+
+### `pointer.status`, `pointer.cancel` and `pointer.results`
+
+`pointer.status` with `{ searchId }` returns
+`{ state, progress, found, truncated, message }`. `state` is `running`, `done`,
+`cancelled` or `failed`, `progress` is 0 to 1, `found` is 0 until the search is
+done, and `message` is empty unless it failed. `truncated` means a bound on
+memory, time or result count was reached.
+
+`pointer.cancel` with `{ searchId }` returns `{}`.
+
+`pointer.results` with `{ searchId, limit? }` returns `{ items }`, at most 100
+paths, best first: fewer offsets, then the main module, then smaller offsets.
+
+### `pointers.list` and `pointers.delete`
+
+`pointers.list` with `{}` returns
+`{ items: [{ id, name, exe, valueType, paths, savedAt, checked }] }`, where `id` is
+a string, `exe` the target's file name and `paths` a count. `checked` is `true` once
+the user has confirmed the value [in a later run](#pointersconfirm). `pointers.delete` with
+`{ id }` returns `{}`.
+
+### `pointers.save`
+
+`{ pid, startTime, name, valueType, address, searchId }` saves what a search
+found. `{ pid, startTime, name, valueType, path, address? }` saves a path entered
+by hand. `name` is 1 to 64 characters and `valueType` a scan value type. It
+returns `{ id, paths }`.
+
+Only paths that resolve to `address` at that moment are kept; if none do, it is
+`pointer_unresolved`. Of more than 200, the best from each length and starting
+point are kept. A 501st pointer is `invalid_params`. The process's `startTime` is
+recorded and `checked` starts as `false`.
+
+### `pointers.resolve`
+
+`{ pid, startTime, id }` returns
+`{ address, agreeing, resolving, total, checked, sameRun, candidates }`. `candidates` holds at most
+10 `{ address, paths }`, most paths first, and `agreeing` is the number of paths
+leading to the first. `address` is set only if more than half of the resolving
+paths lead to it, and is otherwise `null`. The target's file name must match the
+pointer's `exe`, ignoring case (`invalid_params`).
+
+`sameRun` is `true` while the process is the one the pointer was saved from. After a
+restart most paths can agree on one wrong address, so do not present `address` as
+settled while `checked` is `false`.
+
+### `pointers.confirm`
+
+`{ pid, startTime, id, address }` keeps only the paths that now resolve to
+`address` and returns `{ paths, checked }`. If none would remain it fails with
+`pointer_unresolved` and changes nothing. `checked` becomes `true` only if `startTime`
+differs from the one recorded when the pointer was saved, and then stays `true`.
+
+### The pointer file
+
+Saved pointers are in `%LOCALAPPDATA%\SHARLAB\MemoryLab\pointers.json`. It is
+treated as untrusted: invalid entries are skipped, and the file is copied to
+`pointers.backup.json` before the next save drops them. An unreadable file is
+reported as `pointers_unavailable` and never overwritten. Saves are atomic.
 
 ## Memory methods
 
@@ -386,6 +469,12 @@ interface start at a random value.
 | Regions per response | 20,000 |
 | Scan sessions per engine | 1 |
 | Results per `scan.results` response | 500 |
+| Pointer searches per engine | 1 |
+| Offsets per pointer path | 6, each at most 65536 |
+| Pointers held during a search | About 12 million (192 MiB) |
+| Paths kept during a search | 2,000 of each length |
+| Paths per `pointer.results` response | 100 |
+| Saved pointers | 500, each with at most 200 paths |
 | Text or byte pattern | 256 bytes |
 | Scan results in memory | 512 MiB, at most 384 MiB added by one pass |
 | Scan temporary files | 64 GiB by default, at most three quarters used by one pass |

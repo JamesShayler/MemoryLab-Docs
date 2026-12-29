@@ -21,7 +21,7 @@ needs internet access.
 
 | Message | What to do |
 | --- | --- |
-| MemoryLab does not run as administratorâ€¦ | Start it normally. See [what is refused](/user-guide/memory-editor/#what-is-refused-and-why). |
+| MemoryLab does not run as administrator… | Start it normally. See [what is refused](/user-guide/memory-editor/#what-is-refused-and-why). |
 | The user interface files are missing. | Run `scripts\build.ps1`, which copies them into place. |
 | The MemoryLab engine could not be started. | Check that `memorylab-engine.exe` is beside `memorylab.exe` and was not blocked by security software. |
 | The Microsoft Edge WebView2 Runtime is required. | Install the WebView2 Runtime and check that `WebView2Loader.dll` is beside the app. |
@@ -147,5 +147,40 @@ written; the message says which. Find the address again and freeze it anew.
 
 **The program crashed or behaves strangely.** Restart it. If it saved the damage,
 restore your backup.
+
+## Pointers
+
+See [Pointers](/user-guide/pointers/) for how to check and repair them.
+
+**The pointer shows the wrong value, or is not sure.** This happens after a
+restart when some saved paths only worked by chance. Select **No, it's wrong**, then
+**This is the right one** beside the right value. If it is not listed, select
+**Find it with the scanner** and
+[repair the pointer](/user-guide/pointers/#repairing-a-pointer).
+
+**"Not found right now".** The program may not have loaded the value yet, or an
+update broke the pointer. Once it is loaded,
+[repair the pointer](/user-guide/pointers/#repairing-a-pointer).
+
+**"No way to find this value again was found".** Check that the address still
+holds the value. Try **Search harder** (Simple) or a greater depth or offset
+(Advanced). Some values have no path at all, such as a function's local variable.
+
+**"Nothing leads to that address any more".** The value moved between the search
+and saving. Find it again with the scanner.
+
+**"... has no way to this value".** No saved path leads there. Save it as a new
+pointer and delete the old one.
+
+**"Another scan or search is still running".** Wait for it to finish or cancel it.
+
+**"Start ... to use this pointer" or "Several copies ... are running".** Start the
+program, or select one copy in the Process Explorer.
+
+**"The file of saved pointers cannot be read or written".** It has been left as it
+was. Check `pointers.json` in `%LOCALAPPDATA%\SHARLAB\MemoryLab`.
+
+**"This engine does not support pointers".** The app and the engine are from
+different builds. Build both again.
 
 Error codes are listed in [Error codes](/reference/error-codes/).

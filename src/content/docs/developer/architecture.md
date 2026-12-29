@@ -34,6 +34,10 @@ engine its own `memory.commitWrite` request. `memory.freeze` works the same way,
 ending in `memory.commitFreeze`; the engine then repeats the write itself until
 told to stop.
 
+Pointer searches and [saved pointers](/developer/ipc-protocol/#pointer-methods)
+are handled by the engine, which only reads the target and keeps the saved file.
+Writing to an address a pointer led to is an ordinary confirmed write or freeze.
+
 ## Security boundaries
 
 - The interface is loaded only from the local `ui` folder. Other navigation, new

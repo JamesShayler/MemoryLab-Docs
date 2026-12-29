@@ -8,8 +8,8 @@ development, debugging, research and authorised testing.
 
 ## What works today
 
-Version 0.1.0 is a pre-release. It provides a Process Explorer, a memory scanner
-and a memory editor:
+Version 0.1.0 is a pre-release. It provides a Process Explorer, a memory scanner,
+a memory editor and saved pointers:
 
 - a list of running processes with search;
 - each process's location, architecture, memory in use and thread count;
@@ -21,9 +21,11 @@ and a memory editor:
 - [viewing and changing memory](/user-guide/memory-editor/), with a watchlist,
   bookmarks and undo;
 - [freezing a value](/user-guide/memory-editor/#freezing-a-value), so that it is
-  written back until you turn the freeze off.
+  written back until you turn the freeze off;
+- [saved pointers](/user-guide/pointers/), which can find a value again after a
+  program restarts.
 
-Exploring and scanning change nothing. MemoryLab writes to another program only
+Exploring, scanning and following pointers change nothing in other programs. MemoryLab writes to another program only
 after you confirm a change or a freeze in the editor. A confirmed freeze keeps
 writing until you turn it off.
 

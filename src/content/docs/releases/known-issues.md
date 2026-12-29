@@ -44,6 +44,21 @@ These limitations apply to the 0.1.0 pre-release.
 - The write log is not encrypted and grows without limit.
 - The confirmation window shows text as UTF-8, so UTF-16 text can look odd there.
 
+## Pointers
+
+- After a restart a new pointer can lead to a wrong address, even when most of its
+  paths agree. It is marked **Not checked yet** and asks you to confirm the value,
+  which removes the paths that only worked by chance.
+- An update to the program can break a pointer that worked, also one marked
+  **Checked after a restart**.
+- Some values have no path, such as local variables on the stack.
+- A search can reach a limit and miss paths, and can take minutes on a large
+  program. Only one scan or pointer search runs at a time.
+- A freeze does not follow a pointer: it stays at the address it was turned on
+  at, even if the value moves.
+- Pointers are matched by the program's file name, and cannot be renamed or
+  exported.
+
 ## General
 
 - Protected and elevated processes cannot be inspected, scanned or edited.

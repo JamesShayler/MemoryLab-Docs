@@ -20,7 +20,8 @@ buttons in the top bar to switch views. **Back to Process Explorer** also return
 
 Switching views keeps the scan, and a running pass carries on. There is one scan
 at a time. If you select a different process while you have a scan, the scanner
-says so and offers **Discard it and scan** the new one.
+says so and offers **Discard it and scan** the new one. A scan cannot start or be
+narrowed while a [pointer search](/user-guide/pointers/) is running.
 
 ## First scan in Simple mode
 
@@ -117,7 +118,7 @@ select **New scan** to choose others.
 | **At last scan** | The value recorded by the last finished pass, or a dash if the first pass did not finish |
 | **Protection** | Advanced mode. See [Memory regions](/concepts/memory-regions/). |
 | **Region type** | Advanced mode: `private`, `mapped` or `image` |
-| **Actions** | **Copy** copies the address. **Edit** opens it in the [memory editor](/user-guide/memory-editor/). **Watch** adds it to the editor's [watchlist](/user-guide/memory-editor/#watchlist). |
+| **Actions** | **Copy** copies the address. **Edit** opens it in the [memory editor](/user-guide/memory-editor/). **Watch** adds it to the editor's [watchlist](/user-guide/memory-editor/#watchlist). **Make pointer** starts saving a [pointer](/user-guide/pointers/) to it. |
 
 Results are listed in address order. The line above the table gives your
 position and the time the values were read. The table loads only the rows near

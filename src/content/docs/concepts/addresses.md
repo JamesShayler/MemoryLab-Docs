@@ -21,6 +21,24 @@ created while a program runs can be placed anywhere the allocator chooses. An
 offset from a module's base often stays the same between runs of the same build,
 but an update to the program can change it.
 
+## Finding a value again
+
+Data created while a program runs often has to be found by the program itself
+from somewhere fixed. A **static** address, inside a module, may hold a
+**pointer** (an address stored in memory) to a block of data, which may hold a
+pointer to another, and so on. Such a chain is written as a **path**: a module,
+an offset in it, then an offset to add after reading each pointer.
+
+```text
+game.exe+0x1A2B0 → +0x10 → +0x8
+```
+
+The module may load somewhere else next time, and the blocks may be somewhere
+else too, but the same path can still arrive at the value. MemoryLab can search
+for such paths and keep them as [saved pointers](/user-guide/pointers/). Some
+paths found by a search only worked by chance, and an update to the program can
+change the offsets, so a path has to be tested.
+
 ## Large numbers
 
 A 64-bit address can exceed the range that JavaScript numbers hold exactly, so

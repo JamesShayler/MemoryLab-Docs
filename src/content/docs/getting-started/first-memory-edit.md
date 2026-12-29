@@ -95,4 +95,6 @@ Score: 9999  (type a new score, then press Enter)
   number. Undo, then narrow the scan further.
 
 Next: the [memory editor guide](/user-guide/memory-editor/) describes the hex
-view, the watchlist, bookmarks and everything MemoryLab refuses to do.
+view, the watchlist, bookmarks and everything MemoryLab refuses to do. Or continue
+with [Your first pointer](/getting-started/first-pointer/), to find a value again
+after a restart.

@@ -23,7 +23,8 @@ exit code 3.
 | `engine/process` | Read-only process inspection |
 | `engine/scanner` | Memory scanner (read access only) |
 | `engine/editor` | Reads for the editor, checked writes, freezes, history and write log |
-| `engine/platform` | Windows security helpers for the pipe, scan files and log |
+| `engine/pointers` | Pointer search, path resolution and the saved pointer file (read access only) |
+| `engine/platform` | Windows security helpers for the pipe, scan files, log and saved pointers |
 
 ## Inspection
 
@@ -53,8 +54,17 @@ deletes when they are closed. At start the engine removes any left by a crash of
 the system. Parts that
 cannot be read are counted and skipped. The session ends with the engine.
 
-## Writing
+## Pointer search
 
+The search works backwards from the address on background threads. One pass over
+the readable committed memory finds the aligned pointer-sized values that point
+to at most `maxOffset` bytes before it, the next those that point to just before
+these, and so on. A path is complete at an address inside a loaded module. Device
+memory and files mapped for reading are skipped, and stacks are not treated as
+static. Memory, time and result counts are bounded; when there are too many, the
+smallest offsets are kept.
+
+## Writing
 `memory.commitWrite` first opens the target for reading and checks the deadline,
 identity, region and current bytes (see the
 [protocol](/developer/ipc-protocol/#memorycommitwrite)). It then opens a second

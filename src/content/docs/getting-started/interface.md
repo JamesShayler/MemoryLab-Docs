@@ -7,7 +7,7 @@ description: The parts of the MemoryLab window.
 
 | Control | What it does |
 | --- | --- |
-| **Explorer** / **Scanner** / **Editor** | Switches between the Process Explorer, the [memory scanner](/user-guide/memory-scanner/) and the [memory editor](/user-guide/memory-editor/). |
+| **Explorer** / **Scanner** / **Editor** / **Pointers** | Switches between the Process Explorer, the [memory scanner](/user-guide/memory-scanner/), the [memory editor](/user-guide/memory-editor/) and your [saved pointers](/user-guide/pointers/). |
 | **Auto-refresh** | Updates the process list and the selected process every three seconds. On at each start. |
 | **Refresh** | Updates them now. |
 | **Simple** / **Advanced** | Chooses how much detail is shown. The pressed button is the current mode. |
@@ -48,6 +48,12 @@ has a result you have not seen, the other views show a banner with **Show
 editor**. While anything is [frozen](/user-guide/memory-editor/#freezing-a-value),
 every view shows a banner with **Stop all**.
 
+## Pointers view
+
+The [Pointers view](/user-guide/pointers/#the-pointers-view) replaces the list
+and details with your saved pointers and where each one leads. **Make pointer**
+opens a panel above whichever view you are in.
+
 ## Messages
 
 A highlighted banner reports a problem, for example that a process has exited or
@@ -57,6 +63,7 @@ again** or a switch to a new instance of the program.
 A banner reading "Demo data: no engine is connected" means the interface is
 running in an ordinary web browser, as happens during frontend development. The
 processes shown then are invented, and so are the addresses and values of any
-scan and the memory in the editor. Changes there affect nothing real.
+scan, the memory in the editor and the saved pointers. Changes there affect
+nothing real.
 
 See also [Keyboard shortcuts](/reference/keyboard-shortcuts/).

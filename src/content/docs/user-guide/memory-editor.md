@@ -25,6 +25,7 @@ New to this? Start with
 | **Edit** on a [scan result](/user-guide/memory-scanner/#results) | The scanned process, at that address, with the scan's value type and encoding |
 | **Open in memory editor** in the [Process Explorer](/user-guide/process-explorer/) | The selected process, at a block of ordinary writable data, or failing that the program file |
 | **View** in the Advanced **Memory regions** table | The start of that region |
+| **View/Edit** on a [saved pointer](/user-guide/pointers/#the-pointers-view) | The program the pointer belongs to, at the address it leads to |
 | **Editor** in the top bar | The process already in the editor, or the selected one |
 
 The heading reads **Memory of** followed by the program's name and process ID.
@@ -197,6 +198,9 @@ has **Show** and **Remove**. A value longer than 16 bytes shows its beginning.
 **unavailable** means it cannot be read, for example because the program has
 exited.
 
+**Make pointer** on a row, or beside the hex view, starts saving a
+[pointer](/user-guide/pointers/) to that address.
+
 ## Bookmarks
 
 **Bookmark** beside the hex view remembers the selected address so that you can
@@ -204,7 +208,8 @@ return to it with **Show**.
 
 :::note
 The watchlist and bookmarks last **only until you close MemoryLab**. They are not
-saved to disk. Addresses usually change when the program restarts anyway.
+saved to disk. Addresses usually change when the program restarts anyway. To keep
+hold of a value between runs, [save a pointer](/user-guide/pointers/).
 :::
 
 ## History and undo

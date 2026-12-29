@@ -19,10 +19,13 @@ description: Terms used in MemoryLab and these documents.
 | Narrowing | A later scan pass that keeps only the matches meeting a new condition. |
 | Pass | One search through memory, or through the previous matches. |
 | PID | Process identifier. Windows can reuse it after a process exits. |
+| Pointer | An address stored in memory. A [saved pointer](/user-guide/pointers/) is a named set of pointer paths to one value. |
+| Pointer path | A module, an offset in it and further offsets, followed through pointers to reach an address. |
 | Process | A running program. |
 | Region | Neighbouring pages with the same state, type and protection. |
 | Reserved memory | Addresses set aside but not yet usable. |
 | Scan | A search of a process's memory, made of one or more passes. |
+| Static address | An address at a fixed offset inside a module. |
 | Thread | A path of execution within a process. |
 | Watchlist | Addresses whose values the editor keeps reading until MemoryLab closes. |
 | Write | A change to a process's memory. |

@@ -1,6 +1,6 @@
 ---
 title: Error codes
-description: Error codes returned by the engine, host and interface, including scanner and editor errors.
+description: Error codes returned by the engine, host and interface, including scanner, pointer and editor errors.
 ---
 
 ## Engine errors
@@ -25,7 +25,7 @@ response.
 | Code | Meaning | What to do |
 | --- | --- | --- |
 | `scan_not_found` | The `scanId` is unknown, closed or replaced by a newer scan. | Start a new scan. |
-| `scan_busy` | `scan.next` was sent while a pass was running. | Wait for the pass to end, or cancel it. |
+| `scan_busy` | `scan.next` was sent while a pass was running, a scan and a pointer search were asked for at once, or `pointers.save` named a search that is still running. | Wait for the pass or search to end, or cancel it. |
 | `scan_failed` | A pass could not finish, for example because the engine ran out of memory or stored results could not be read back from the disk. Reported in the `error` field of `scan.status`, with a message. | Try again. Close other programs or search for something more specific; if it was a disk error, check the drive. |
 
 A scan can also report `access_denied` (starting it), `process_changed`
@@ -36,6 +36,19 @@ Running out of room for [results](/advanced/performance/#result-limit), in memor
 or on disk, is not an error: the pass completes and is marked as incomplete, and
 `truncatedBy` says which ran out. If stored results cannot be read back while
 `scan.results` is being answered, that request fails with `internal_error`.
+
+## Pointer errors
+
+| Code | Meaning | What to do |
+| --- | --- | --- |
+| `search_not_found` | The `searchId` is unknown or replaced by a newer search. | Search again. |
+| `pointer_not_found` | No saved pointer has this `id`. | Reopen the Pointers view. |
+| `pointer_unresolved` | No path leads to this address now. Nothing was saved or changed. | Find the value again with the scanner. |
+| `pointers_unavailable` | `pointers.json` cannot be read or written. It is left as it was. | Check the file and its folder. |
+
+The pointer methods can also report `scan_busy`, `invalid_params` (for example an
+address with no readable memory, a pointer saved for another program, or more
+than 500 pointers), `process_not_found`, `process_changed` and `access_denied`.
 
 ## Editor errors
 
@@ -62,7 +75,7 @@ Sent by the desktop host.
 | Code | Meaning |
 | --- | --- |
 | `engine_unavailable` | The engine has stopped. Restart MemoryLab. |
-| `engine_restarted` | The engine gave no answer for 30 seconds and was replaced. Any scan is lost. |
+| `engine_restarted` | The engine gave no answer for 30 seconds and was replaced. Any scan or pointer search is lost, and nothing stays frozen. Saved pointers are kept. |
 | `busy` | 32 requests are already queued, or another write or freeze is waiting for confirmation. Retry later. |
 
 The host also answers a request over 64 KiB with `invalid_request`. It checks

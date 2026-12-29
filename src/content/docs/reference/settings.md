@@ -34,6 +34,13 @@ the watchlist, bookmarks or the history on screen. All
 [freezes](/user-guide/memory-editor/#freezing-a-value) end when it closes. The
 [write log](/user-guide/memory-editor/#the-write-log) is kept on disk.
 
+## Saved pointers
+
+[Saved pointers](/user-guide/pointers/#where-pointers-are-kept) are kept between
+runs in `%LOCALAPPDATA%\SHARLAB\MemoryLab\pointers.json`. The search settings,
+**Maximum depth** (default 5) and **Maximum offset** (default 4096), are not
+remembered.
+
 ## Scan options
 
 None of these are remembered after MemoryLab is closed. See the

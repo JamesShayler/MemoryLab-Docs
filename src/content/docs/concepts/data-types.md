@@ -51,7 +51,9 @@ encoding.
 ## Pointers
 
 A pointer is an address stored in memory. It takes 8 bytes in a 64-bit process
-and 4 in a 32-bit one. The scanner has no separate pointer type.
+and 4 in a 32-bit one. The scanner has no separate pointer type. To find a value
+again after a restart through pointers, see
+[saved pointers](/user-guide/pointers/).
 
 ## Floating point
 
