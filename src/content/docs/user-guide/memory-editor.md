@@ -184,6 +184,12 @@ program changes it: turning a freeze off does not restore the earlier value.
 All freezes also end when you close MemoryLab, when the interface reloads, and
 when the engine stops or is restarted. They are not saved.
 
+If the MemoryLab window's page stops responding, MemoryLab also ends all freezes
+and withdraws a change or freeze that is waiting for confirmation. The system
+component that shows the page reports this only while you try to use it, so a
+hung window that you leave alone keeps freezing. To be certain nothing is being
+written, close MemoryLab.
+
 A freeze stops by itself if the program exits, or if the address can no longer be
 read or written. It stays in the list with **Freeze stopped** and the reason
 until you select **Clear**, and it never resumes. It cannot tell that memory has
@@ -207,9 +213,11 @@ exited.
 return to it with **Show**.
 
 :::note
-The watchlist and bookmarks last **only until you close MemoryLab**. They are not
-saved to disk. Addresses usually change when the program restarts anyway. To keep
-hold of a value between runs, [save a pointer](/user-guide/pointers/).
+The watchlist and bookmarks last **only until you close MemoryLab**, unless you
+save them in a [workspace](/user-guide/workspaces/). Addresses usually change
+when the program restarts, so a loaded one from an earlier run is marked
+[possibly stale](/user-guide/workspaces/#possibly-stale-addresses). To keep hold
+of a value between runs, [save a pointer](/user-guide/pointers/).
 :::
 
 ## History and undo

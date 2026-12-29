@@ -163,7 +163,7 @@ narrower type then, because less fits.
 ## Starting over, and when the program exits
 
 **New scan** discards the results. The settings you chose stay filled in until
-you close MemoryLab; they are not saved between runs.
+you close MemoryLab; scans are not saved between runs.
 
 If the scanned program exits, the scanner says so and its addresses no longer
 mean anything. Start a new scan once it is running again.

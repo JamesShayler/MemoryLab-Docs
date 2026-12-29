@@ -30,7 +30,8 @@ the first run, so later changes to the Windows theme are not followed.
 
 The editor has **Bytes per row** (8, 16 or 32; default 16), **Kind of value** and
 **Text encoding**. None are remembered after MemoryLab is closed, and neither are
-the watchlist, bookmarks or the history on screen. All
+the watchlist, bookmarks or the history on screen. The watchlist and bookmarks
+can be saved in a [workspace](/user-guide/workspaces/). All
 [freezes](/user-guide/memory-editor/#freezing-a-value) end when it closes. The
 [write log](/user-guide/memory-editor/#the-write-log) is kept on disk.
 
@@ -40,6 +41,16 @@ the watchlist, bookmarks or the history on screen. All
 runs in `%LOCALAPPDATA%\SHARLAB\MemoryLab\pointers.json`. The search settings,
 **Maximum depth** (default 5) and **Maximum offset** (default 4096), are not
 remembered.
+
+## Workspaces
+
+[Workspaces](/user-guide/workspaces/#the-file) are saved only when you select
+**Save**, in `%LOCALAPPDATA%\SHARLAB\MemoryLab\workspaces.json`.
+
+## Monitor
+
+The [Monitor](/user-guide/runtime-tools/) stores nothing. Its readings, and
+whether it is paused, are forgotten when MemoryLab closes.
 
 ## Scan options
 

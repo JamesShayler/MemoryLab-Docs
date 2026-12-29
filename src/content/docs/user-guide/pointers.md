@@ -16,7 +16,8 @@ the value they lead to goes through the same confirmation as in the
 :::caution[Check a new pointer after a restart]
 After a restart a new pointer can show an address and value that look settled but are
 wrong. It is marked **Not checked yet** until you confirm the value after a
-restart. An update to the program can break even a checked pointer.
+restart. An update to the program can break even a checked pointer, and a
+checked one can read **Not sure right now** when few of its paths work.
 :::
 
 ## Making a pointer
@@ -49,6 +50,15 @@ at that moment. If none do, nothing is saved: find the value again.
 If nothing is found, check that the address is still the right one. In Simple
 mode you can select **Search harder (takes longer)**.
 
+### Search limits
+
+A search stops reading after **five minutes**, or after **512 GiB** read in all,
+half of that from the program's modules and half from its other memory. It then
+keeps the paths it can make from what it had read, so there may be others it
+missed. It also has limits on memory and on the number of paths kept. If it
+found nothing before reaching a limit, it says **Nothing was found before the
+search reached its limit.**
+
 ## Checking a pointer
 
 A pointer cannot be checked in the run it was saved in: it leads to the right place
@@ -68,6 +78,23 @@ there by definition.
 
 The question appears only while the value can be read, since you cannot judge a
 value you do not see.
+
+## Not sure right now
+
+A pointer is weak when **fewer than a quarter** of its saved paths lead to the
+address shown. The few that do may agree by chance, for example at a game's main
+menu, before the value has been loaded.
+
+- A checked pointer then reads **Not sure right now** instead of **Checked after
+  a restart**, and in a later run asks **Not sure right now: is this the right
+  value?**
+- An unchecked one stays **Not checked yet**.
+
+Either way MemoryLab warns that only a few of the saved ways work. First let the
+program load the thing you are looking for, for example by opening the saved game
+or document. Say yes only once you can see the value in the program: the paths
+that do not work now are then **forgotten**. **View/Edit**, **Watch** and
+**Freeze** are still offered, so look at the value before you use them.
 
 ## The Pointers view
 
@@ -89,8 +116,8 @@ Explorer. The values are read again about every 1.5 seconds.
 View/Edit, Watch and Freeze appear when more than half of the paths agree on one
 address. While the pointer is **Not checked yet**, look at the value before you
 change or freeze it: the address may be the wrong one.
-Advanced mode also shows the value type, the number of paths and how many of
-those that resolve agree.
+Advanced mode also shows the value type, the number of saved paths, how many
+work now and how many of those agree.
 
 A saved pointer records the value type but not the length of text. Text is read
 up to its terminating zero, and at most 16 bytes are read.
@@ -176,9 +203,13 @@ time of the process it was saved from and whether you have checked it. It holds
 no values from the program's memory. At most 500 pointers with 200 paths
 each are kept.
 
-MemoryLab skips entries it cannot make sense of, and copies the file to
-`pointers.backup.json` before it next saves. A file it cannot read at all is
-reported and left as it is.
+MemoryLab skips entries it cannot make sense of, such as one with a value type
+it does not know, and keeps the others. Before it next saves, it copies the file
+to `pointers.backup.json`. The two copies before that are kept as
+`pointers.backup2.json` and `pointers.backup3.json`, and older ones are lost.
+These are copies of damaged files only, **not a regular backup**: deleting a
+pointer or confirming its value makes none. A file it cannot read at all,
+including one over 16 MiB, is reported and left as it is.
 
 ## What a pointer cannot do
 

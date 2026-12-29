@@ -8,7 +8,8 @@ changes nothing. To search the selected process's memory, select **Scan this
 process's memory** to open the [memory scanner](/user-guide/memory-scanner/). To
 view it byte by byte, select **Open in memory editor** to open the
 [memory editor](/user-guide/memory-editor/), which can also change it after you
-confirm.
+confirm. To see how it behaves over time, select **Monitor** in the top bar to
+open the [Monitor](/user-guide/runtime-tools/).
 
 ## Process list
 

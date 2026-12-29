@@ -1,6 +1,6 @@
 ---
 title: Error codes
-description: Error codes returned by the engine, host and interface, including scanner, pointer and editor errors.
+description: Error codes returned by the engine, host and interface, including scanner, pointer, workspace, Monitor and editor errors.
 ---
 
 ## Engine errors
@@ -50,6 +50,22 @@ The pointer methods can also report `scan_busy`, `invalid_params` (for example a
 address with no readable memory, a pointer saved for another program, or more
 than 500 pointers), `process_not_found`, `process_changed` and `access_denied`.
 
+## Workspace errors
+
+| Code | Meaning | What to do |
+| --- | --- | --- |
+| `workspace_not_found` | `workspaces.delete` named a program with no saved workspace. | Open the Workspace view again. |
+| `workspaces_unavailable` | `workspaces.json` cannot be read or written. It is left as it was. | Check the file and its folder. |
+
+`workspaces.save` answers `invalid_params` for anything that is not valid,
+including a 101st program, and saves nothing.
+
+## Monitor errors
+
+`diagnostics.sample` has no codes of its own. It reports `invalid_params`,
+`process_not_found` (also if the program closes during the reading),
+`process_changed` and `access_denied`.
+
 ## Editor errors
 
 Each of these means **nothing was written**. So do `invalid_request`,
@@ -75,7 +91,7 @@ Sent by the desktop host.
 | Code | Meaning |
 | --- | --- |
 | `engine_unavailable` | The engine has stopped. Restart MemoryLab. |
-| `engine_restarted` | The engine gave no answer for 30 seconds and was replaced. Any scan or pointer search is lost, and nothing stays frozen. Saved pointers are kept. |
+| `engine_restarted` | The engine gave no answer for 30 seconds and was replaced. Any scan or pointer search is lost, and nothing stays frozen. Saved pointers and workspaces are kept. |
 | `busy` | 32 requests are already queued, or another write or freeze is waiting for confirmation. Retry later. |
 
 The host also answers a request over 64 KiB with `invalid_request`. It checks

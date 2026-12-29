@@ -7,7 +7,7 @@ description: The parts of the MemoryLab window.
 
 | Control | What it does |
 | --- | --- |
-| **Explorer** / **Scanner** / **Editor** / **Pointers** | Switches between the Process Explorer, the [memory scanner](/user-guide/memory-scanner/), the [memory editor](/user-guide/memory-editor/) and your [saved pointers](/user-guide/pointers/). |
+| **Explorer** / **Scanner** / **Editor** / **Pointers** / **Workspace** / **Monitor** | Switches between the Process Explorer, the [memory scanner](/user-guide/memory-scanner/), the [memory editor](/user-guide/memory-editor/), your [saved pointers](/user-guide/pointers/), the selected program's [workspace](/user-guide/workspaces/) and the [Monitor](/user-guide/runtime-tools/). |
 | **Auto-refresh** | Updates the process list and the selected process every three seconds. On at each start. |
 | **Refresh** | Updates them now. |
 | **Simple** / **Advanced** | Chooses how much detail is shown. The pressed button is the current mode. |
@@ -54,6 +54,16 @@ The [Pointers view](/user-guide/pointers/#the-pointers-view) replaces the list
 and details with your saved pointers and where each one leads. **Make pointer**
 opens a panel above whichever view you are in.
 
+## Workspace view
+
+The [Workspace view](/user-guide/workspaces/) saves and loads the watchlist,
+bookmarks, notes and pointers of the selected program.
+
+## Monitor view
+
+The [Monitor view](/user-guide/runtime-tools/) charts the selected program's CPU,
+memory, handles and threads, and lists DLLs it loads or unloads.
+
 ## Messages
 
 A highlighted banner reports a problem, for example that a process has exited or
@@ -63,7 +73,7 @@ again** or a switch to a new instance of the program.
 A banner reading "Demo data: no engine is connected" means the interface is
 running in an ordinary web browser, as happens during frontend development. The
 processes shown then are invented, and so are the addresses and values of any
-scan, the memory in the editor and the saved pointers. Changes there affect
-nothing real.
+scan, the memory in the editor, the saved pointers and workspaces, and the
+Monitor's figures. Changes there affect nothing real.
 
 See also [Keyboard shortcuts](/reference/keyboard-shortcuts/).

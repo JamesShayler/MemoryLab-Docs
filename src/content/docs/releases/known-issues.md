@@ -38,7 +38,10 @@ These limitations apply to the 0.1.0 pre-release.
 - Individual rewrites are not logged, and freezes are not in the write history.
 - Code, read-only, mapped and shared memory cannot be changed, and at most 256
   bytes at once.
-- The watchlist and bookmarks are lost when MemoryLab closes.
+- The watchlist and bookmarks are lost when MemoryLab closes unless you save a
+  [workspace](/user-guide/workspaces/).
+- A hung window is only noticed while you try to use it; until then its freezes
+  go on.
 - Undo works only for changes made from the current window to a program still
   running.
 - The write log is not encrypted and grows without limit.
@@ -58,6 +61,27 @@ These limitations apply to the 0.1.0 pre-release.
   at, even if the value moves.
 - Pointers are matched by the program's file name, and cannot be renamed or
   exported.
+- A pointer with few working paths can show a wrong value. A checked one is then
+  marked **Not sure right now**, but this cannot catch every wrong address.
+- A search stops reading after five minutes or 512 GiB, and can miss paths in a
+  very large program.
+- Backups of `pointers.json` are made only when damaged entries are dropped.
+
+## Workspaces
+
+- Nothing is saved automatically, and MemoryLab does not warn about unsaved
+  changes when it closes.
+- Programs are matched by file name, so two with the same name share a workspace.
+- Saved addresses usually go stale when the program restarts. The controls beside
+  the editor's hex view are not blocked at a stale address.
+- The file is not encrypted, and there is no export or import.
+- With two MemoryLab windows, the last save of a program's workspace wins.
+
+## Monitor
+
+- Readings are samples, so short-lived threads and DLLs can be missed.
+- Only the last five minutes or so are kept, and nothing can be saved or exported.
+- CPU figures may differ from Task Manager's.
 
 ## General
 

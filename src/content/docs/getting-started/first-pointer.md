@@ -93,7 +93,9 @@ You will see one of these:
 | Another value | Select **No, it's wrong**, then **This is the right one** beside `7777`. |
 | **Not found right now**, or no candidate shows `7777` | Select **Find it with the scanner**, scan for `7777` and narrow down as in [Find the score](#2-find-the-score), select **Make pointer** and then **This is Score**. |
 
-Each of these ends with the pointer marked **Checked after a restart**. A wrong value
+Each of these ends with the pointer marked **Checked after a restart**. (A
+pointer can later read [Not sure right now](/user-guide/pointers/#not-sure-right-now)
+if few of its paths work.) A wrong value
 or being asked to choose is common after the first restart, even with a program this
 small: some of the saved paths only worked by chance, and they can even outnumber the
 right ones. Your answer keeps only those that lead to the right place.

@@ -82,6 +82,44 @@ Result:
 `base` is a hexadecimal string such as `"0x140000000"`. 64-bit values that could
 lose precision in JavaScript are sent as strings.
 
+### `diagnostics.sample`
+
+One read-only reading of a process, for the [Monitor](/user-guide/runtime-tools/).
+`{ pid, startTime, threads?, modules? }`; `pid` and `startTime` are required, and
+`threads` and `modules` (default `false`) add those lists.
+
+```json
+{
+  "clockUs": 81234567, "processors": 16, "cpuTimeUs": 1500000,
+  "workingSetBytes": 104857600, "privateBytes": 73400320,
+  "handleCount": 412, "threadCount": 23,
+  "threads": [
+    { "tid": 4100, "name": "Render", "cpuTimeUs": 900000, "priority": 0, "createdAt": 1798500000000 }
+  ],
+  "threadsTruncated": false,
+  "modules": [
+    { "name": "a.dll", "path": "C:\\a\\a.dll", "base": "0x7FF800000000", "size": 65536 }
+  ],
+  "modulesAvailable": true,
+  "modulesTruncated": false
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `clockUs` | A steady clock in microseconds, only for the time between two readings |
+| `processors` | Active logical processors |
+| `cpuTimeUs` | Processor time used since the process started, all threads together |
+| `workingSetBytes`, `privateBytes`, `handleCount` | `null` if Windows does not tell |
+| `threads` | At most 2,000. `name`, `cpuTimeUs`, `priority` and `createdAt` (Unix ms) are `null` when the thread cannot be opened or has ended; `name` also when it has none. |
+| `modules` | At most 2,000, the program file first |
+| `modulesAvailable` | `false` if the list could not be read; `modules` is then empty |
+| `threadsTruncated`, `modulesTruncated` | Present with their list |
+
+The engine keeps nothing between readings: the client works out rates from two of
+them. Errors are `invalid_params`, `process_not_found`, `process_changed` and
+`access_denied`.
+
 ## Scan methods
 
 A scan is read-only. The engine holds **one scan session**; a successful
@@ -264,6 +302,10 @@ memory, time or result count was reached.
 `pointer.results` with `{ searchId, limit? }` returns `{ items }`, at most 100
 paths, best first: fewer offsets, then the main module, then smaller offsets.
 
+A search reads at most 512 GiB in all, half from modules and half from other
+memory, and for at most five minutes. It then ends as `done` with `truncated`
+set, with the paths that can be made from what it had read.
+
 ### `pointers.list` and `pointers.delete`
 
 `pointers.list` with `{}` returns
@@ -295,21 +337,61 @@ pointer's `exe`, ignoring case (`invalid_params`).
 
 `sameRun` is `true` while the process is the one the pointer was saved from. After a
 restart most paths can agree on one wrong address, so do not present `address` as
-settled while `checked` is `false`.
+settled while `checked` is `false`. Nor present a checked one as settled while
+fewer than a quarter of its paths (`agreeing` of `total`) lead to `address`.
 
 ### `pointers.confirm`
 
 `{ pid, startTime, id, address }` keeps only the paths that now resolve to
 `address` and returns `{ paths, checked }`. If none would remain it fails with
-`pointer_unresolved` and changes nothing. `checked` becomes `true` only if `startTime`
+`pointer_unresolved` and changes nothing. Paths that another MemoryLab has removed
+in the meantime stay removed. `checked` becomes `true` only if `startTime`
 differs from the one recorded when the pointer was saved, and then stays `true`.
 
 ### The pointer file
 
 Saved pointers are in `%LOCALAPPDATA%\SHARLAB\MemoryLab\pointers.json`. It is
 treated as untrusted: invalid entries are skipped, and the file is copied to
-`pointers.backup.json` before the next save drops them. An unreadable file is
-reported as `pointers_unavailable` and never overwritten. Saves are atomic.
+`pointers.backup.json` before the next save drops them. The two such copies before
+that are `pointers.backup2.json` and `pointers.backup3.json`. The file is at most
+16 MiB. An unreadable file is reported as `pointers_unavailable` and never
+overwritten. Saves are atomic.
+
+## Workspace methods
+
+These serve [workspaces](/user-guide/workspaces/). They only read and write one
+file and open no process.
+
+| Method | Parameters | Result |
+| --- | --- | --- |
+| `workspaces.list` | `{}` | `{ items: [{ exe, savedAt, watches, bookmarks, pointers }] }`, the last three being counts |
+| `workspaces.get` | `{ exe }` | `{ workspace }`, or `{ workspace: null }` |
+| `workspaces.save` | `{ exe, notes, watches, bookmarks, pointers }` | `{ savedAt }`. Replaces the program's workspace. |
+| `workspaces.delete` | `{ exe }` | `{}` |
+
+| Field | Rule |
+| --- | --- |
+| `exe` | A file name without a folder, compared ignoring case |
+| `savedAt` | Unix time in milliseconds, set by the engine |
+| `notes` | At most 4000 characters; line breaks and tabs are the only control characters |
+| `watches` | At most 100 of `{ address, startTime, label, type, encoding, length }` |
+| `bookmarks` | At most 200 of `{ address, startTime, label }` |
+| `pointers` | At most 50 of `{ id, name }`, referring to saved pointers |
+
+`address` is a `0x` string. `startTime` is that of the run the address was **taken
+from**, and stays with the entry however often it is saved. `label` is at most 80
+characters without control characters, `type` a scan value type, `encoding`
+`utf8` or `utf16`, `length` 1 to 256 and `name` at most 64 characters.
+Characters are counted as JavaScript counts them.
+
+A client should not treat an address as right when its `startTime` differs from
+that of the process it is shown for.
+
+Invalid input is `invalid_params` and nothing is saved, as is a 101st program.
+Errors are also `workspace_not_found` (delete only) and
+`workspaces_unavailable`. The file is
+`%LOCALAPPDATA%\SHARLAB\MemoryLab\workspaces.json`, handled like
+`pointers.json`, with one backup, `workspaces.backup.json`.
 
 ## Memory methods
 
@@ -450,7 +532,11 @@ such entry. `memory.unfreezeAll` with `{}` does so for all. Once either has
 replied, nothing more is written for those entries.
 
 All freezes end when the engine exits. When the page navigates or reloads, or its
-process fails, the host sends `memory.unfreezeAll`.
+process fails, the host sends `memory.unfreezeAll` and discards any pending
+approval. If the page stops responding, the host also ends all freezes and
+withdraws a pending approval (`write_declined`), but still answers the page's
+requests, since it may recover. WebView2 reports this only while the user tries to
+use the page.
 
 ### Rules for clients
 
@@ -475,6 +561,11 @@ interface start at a random value.
 | Paths kept during a search | 2,000 of each length |
 | Paths per `pointer.results` response | 100 |
 | Saved pointers | 500, each with at most 200 paths |
+| Pointer search reading | 512 GiB and five minutes |
+| Pointer file | 16 MiB |
+| Saved workspaces | 100, file at most 16 MiB |
+| Entries in a workspace | 100 watches, 200 bookmarks, 50 pointers |
+| Threads or modules per `diagnostics.sample` | 2,000 of each |
 | Text or byte pattern | 256 bytes |
 | Scan results in memory | 512 MiB, at most 384 MiB added by one pass |
 | Scan temporary files | 64 GiB by default, at most three quarters used by one pass |

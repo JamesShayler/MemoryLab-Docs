@@ -24,7 +24,9 @@ exit code 3.
 | `engine/scanner` | Memory scanner (read access only) |
 | `engine/editor` | Reads for the editor, checked writes, freezes, history and write log |
 | `engine/pointers` | Pointer search, path resolution and the saved pointer file (read access only) |
-| `engine/platform` | Windows security helpers for the pipe, scan files, log and saved pointers |
+| `engine/diagnostics` | Read-only readings of a running process for the Monitor |
+| `engine/workspaces` | The saved workspace file; opens no process |
+| `engine/platform` | Windows security helpers for the pipe, scan files, log, saved pointers and workspaces |
 
 ## Inspection
 
@@ -38,6 +40,14 @@ exit code 3.
 The engine requests no debug privilege. It asks for the right to write to another
 process only for the moment of each write: a confirmed change, or a rewrite of a
 confirmed freeze.
+
+## Diagnostics
+
+A reading opens the process with `PROCESS_QUERY_LIMITED_INFORMATION` and
+`SYNCHRONIZE` only, and threads with `THREAD_QUERY_LIMITED_INFORMATION`. Threads
+and modules come from Windows snapshots; the module snapshot reads the target and
+is refused for some processes. Nothing is attached, suspended or written, and the
+engine keeps nothing between readings.
 
 ## Scanning
 
@@ -62,7 +72,7 @@ to at most `maxOffset` bytes before it, the next those that point to just before
 these, and so on. A path is complete at an address inside a loaded module. Device
 memory and files mapped for reading are skipped, and stacks are not treated as
 static. Memory, time and result counts are bounded; when there are too many, the
-smallest offsets are kept.
+smallest offsets are kept. Reading stops after five minutes or 512 GiB.
 
 ## Writing
 `memory.commitWrite` first opens the target for reading and checks the deadline,

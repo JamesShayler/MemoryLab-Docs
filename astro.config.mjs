@@ -51,9 +51,9 @@ export default defineConfig({
 						{ slug: 'user-guide/memory-scanner' },
 						{ slug: 'user-guide/memory-editor' },
 						{ slug: 'user-guide/pointers' },
+						{ slug: 'user-guide/workspaces' },
+						{ slug: 'user-guide/runtime-tools' },
 						soon('user-guide/debugger'),
-						soon('user-guide/runtime-tools'),
-						soon('user-guide/workspaces'),
 					],
 				},
 				{

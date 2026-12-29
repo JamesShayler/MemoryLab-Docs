@@ -17,3 +17,5 @@ application:
 - Which DLLs did it load, and from which paths?
 - How does its committed memory change while it runs? The selected process's
   details update with each refresh.
+- Do its CPU use, memory in use, handles or threads keep rising, and which DLLs
+  does it load or unload? Use the [Monitor](/user-guide/runtime-tools/).

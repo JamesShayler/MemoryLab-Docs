@@ -9,6 +9,13 @@ Nothing has been released yet.
 
 ### Added
 
+- [Monitor](/user-guide/runtime-tools/) view: a read-only live view of a
+  process's CPU, memory, handles and threads, its thread list and the DLLs it
+  loads or unloads. New `diagnostics.sample` method.
+- [Workspaces](/user-guide/workspaces/): save a program's watchlist, bookmarks,
+  notes and pointers and load them in a later session. Addresses from an earlier
+  run are marked **Possibly stale**. New `workspaces.*` methods and the
+  `workspace_not_found` and `workspaces_unavailable` error codes.
 - [Saved pointers](/user-guide/pointers/): **Make pointer** searches for a way to
   reach a value, and the **Pointers** view finds it again after a restart, with
   View/Edit, Watch and Freeze. A pointer is marked **Not checked yet** until you
@@ -44,3 +51,15 @@ Nothing has been released yet.
 - A scan cannot start or be narrowed while a pointer search is running.
 - The host and engine refuse to run as administrator.
 - An engine that does not answer within 30 seconds is restarted.
+
+### Fixed
+
+- Running out of memory while starting threads for a pointer search or scan is
+  reported, instead of ending the engine or leaving the scan running for ever.
+- A checked pointer to which fewer than a quarter of its saved paths lead is
+  shown as **Not sure right now**.
+- A pointer search ends after five minutes or 512 GiB, with what it has found.
+- One saved pointer with an unknown value type no longer hides all the others,
+  the last three damaged `pointers.json` files are kept, and confirming a pointer
+  cannot undo a change by a second MemoryLab.
+- Freezes end when the page stops responding, not only when its process exits.

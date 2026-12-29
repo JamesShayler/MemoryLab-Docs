@@ -98,8 +98,12 @@ list does not make this more expensive.
 - The host talks to the engine on a background thread, not the window's thread.
 - The process, region, module and result lists draw only the rows near the
   visible area.
-- Regions and modules are collected only for the selected process, and not while
-  the Scanner view is shown.
+- Regions and modules are collected only for the selected process, and only
+  while the Process Explorer is shown.
+- A [pointer search](/user-guide/pointers/#search-limits) stops reading after five
+  minutes or 512 GiB.
+- The [Monitor](/user-guide/runtime-tools/) takes a reading about once a second,
+  also while another view is shown, once you have opened it.
 
 Turn **Auto-refresh** off to stop the process list and the selected process's
 details updating every three seconds, and refresh with <kbd>F5</kbd> when you

@@ -38,6 +38,11 @@ Pointer searches and [saved pointers](/developer/ipc-protocol/#pointer-methods)
 are handled by the engine, which only reads the target and keeps the saved file.
 Writing to an address a pointer led to is an ordinary confirmed write or freeze.
 
+[Workspaces](/developer/ipc-protocol/#workspace-methods) are a file the engine
+reads and writes; those methods open no process. The
+[Monitor](/developer/ipc-protocol/#diagnosticssample) asks the engine for one
+read-only reading at a time, and the page keeps the history.
+
 ## Security boundaries
 
 - The interface is loaded only from the local `ui` folder. Other navigation, new
@@ -76,6 +81,8 @@ Writing to an address a pointer led to is an ordinary confirmed write or freeze.
   a debugging port into the page.
 - The host replaces an engine that does not answer within 30 seconds, and drops
   replies meant for a page that has since been reloaded.
+- If the page stops responding, the host ends all freezes and withdraws a pending
+  approval. WebView2 reports this only while the user tries to use the page.
 - Control and text-direction characters in names from other programs are shown
   visibly.
 

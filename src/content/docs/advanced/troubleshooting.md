@@ -39,7 +39,9 @@ MemoryLab tries again on later refreshes. If it continues, close and reopen it.
 
 **"The engine stopped responding and was restarted."** It gave no answer for 30
 seconds and MemoryLab replaced it. Any scan and the write history on screen are
-gone. The [write log](/user-guide/memory-editor/#the-write-log) is kept.
+gone, and nothing stays frozen. The
+[write log](/user-guide/memory-editor/#the-write-log), saved pointers and saved
+workspaces are kept.
 
 **"The MemoryLab engine has stopped."** Restart MemoryLab.
 
@@ -145,6 +147,10 @@ written; the message says which. Find the address again and freeze it anew.
 
 **"This value is frozen".** Turn the freeze off before changing it.
 
+**The frozen values disappeared after MemoryLab hung.** If the window's page
+stops responding while you use it, all freezes are ended. Turn on again those you
+still want.
+
 **The program crashed or behaves strangely.** Restart it. If it saved the damage,
 restore your backup.
 
@@ -166,6 +172,14 @@ update broke the pointer. Once it is loaded,
 holds the value. Try **Search harder** (Simple) or a greater depth or offset
 (Advanced). Some values have no path at all, such as a function's local variable.
 
+**"Nothing was found before the search reached its limit".** See
+[search limits](/user-guide/pointers/#search-limits). Check the address. A search
+can also be quicker with a smaller depth or offset (Advanced).
+
+**"Not sure right now".** Few of the saved paths work at the moment. Load the
+thing you are looking for in the program, then
+[compare the value](/user-guide/pointers/#not-sure-right-now) before answering.
+
 **"Nothing leads to that address any more".** The value moved between the search
 and saving. Find it again with the scanner.
 
@@ -182,5 +196,38 @@ was. Check `pointers.json` in `%LOCALAPPDATA%\SHARLAB\MemoryLab`.
 
 **"This engine does not support pointers".** The app and the engine are from
 different builds. Build both again.
+
+## Workspaces
+
+**"Possibly stale".** The address was saved in an earlier run of the program.
+Check what is there before selecting **It is still right**, or find the value
+again with the scanner. See
+[possibly stale addresses](/user-guide/workspaces/#possibly-stale-addresses).
+
+**Only Load is offered, and the notes cannot be typed in.** A saved workspace has
+not been loaded yet. Select **Load**, or use Advanced mode to replace or delete
+it.
+
+**"This workspace is too large to save".** Shorten the notes or labels, or remove
+some bookmarks.
+
+**"There are already 100 saved workspaces".** Delete one in Advanced mode.
+
+**"The saved workspaces could not be read or written".** The file has been left
+as it was. Check `workspaces.json` in `%LOCALAPPDATA%\SHARLAB\MemoryLab`.
+
+**"This engine does not support workspaces".** The app and the engine are from
+different builds. Build both again.
+
+## Monitor
+
+**"This process cannot be watched" or "Windows did not allow MemoryLab to look at
+this process".** Protected and elevated processes are off limits by design.
+
+**"Watching stopped".** The program closed, or its process ID now belongs to
+another. Select it again in the Process Explorer and return to the Monitor.
+
+**A thread or DLL is missing from the list.** The Monitor takes samples, so it
+misses anything that comes and goes between two readings.
 
 Error codes are listed in [Error codes](/reference/error-codes/).
