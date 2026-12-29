@@ -3,11 +3,18 @@ title: Installing MemoryLab
 description: The installer and portable zip of MemoryLab 0.1.0, the SmartScreen warning and WebView2.
 ---
 
-:::caution[Not released yet]
-MemoryLab 0.1.0 has not been published, so there is nothing to download. This page
-describes how installing it works. Until then, only those with the source can
-[build it](/getting-started/installation/).
+:::caution[Unsigned preview]
+MemoryLab 0.1.0 is a preview and its files are not signed, so
+[Windows SmartScreen will warn you](#smartscreen-will-warn-you). Its debugger has
+only been tested on MemoryLab's own test programs, not on real games. The source
+code is not public.
 :::
+
+## Download
+
+Get MemoryLab 0.1.0 from the
+[release page](https://github.com/JamesShayler/MemoryLab-Docs/releases/tag/v0.1.0).
+It was released on 30 December 2026.
 
 ## What you need
 

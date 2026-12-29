@@ -5,6 +5,10 @@ Source for the MemoryLab documentation site, built with [Astro](https://astro.bu
 `https://docs.sharlab.cc`. The application's source repository
 (`JamesShayler/MemoryLab`) is private.
 
+The application's preview downloads are published as
+[releases of this repository](https://github.com/JamesShayler/MemoryLab-Docs/releases).
+They are not signed.
+
 ## Local development
 
 Requires Node.js 22.12 or later.

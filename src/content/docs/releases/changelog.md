@@ -3,9 +3,11 @@ title: Changelog
 description: Changes in each version of MemoryLab.
 ---
 
-Nothing has been released yet.
+## 0.1.0 (30 December 2026)
 
-## Unreleased (0.1.0)
+The first [preview release](https://github.com/JamesShayler/MemoryLab-Docs/releases/tag/v0.1.0).
+The files are not signed, the debugger has not been tested on real games and the
+source code is not public.
 
 ### Added
 
@@ -18,8 +20,8 @@ Nothing has been released yet.
   itself when MemoryLab closes or crashes. New `debug.*` methods and the
   `debug_refused`, `debug_busy`, `debug_detached`, `not_paused` and
   `debug_not_found` error codes in protocol version 1.
-- Per-user [installer and portable zip](/getting-started/install/), not yet
-  published. Programs show their version in their file properties.
+- Per-user [installer and portable zip](/getting-started/install/). Programs
+  show their version in their file properties.
 - [Monitor](/user-guide/runtime-tools/) screen: a read-only live view of a
   process's CPU, memory, handles and threads, its thread list and the DLLs it
   loads or unloads. New `diagnostics.sample` method.

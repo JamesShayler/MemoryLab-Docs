@@ -48,10 +48,11 @@ The plugin API is **not implemented**. No release date is promised for it.
 
 ## Availability
 
-No release has been published, so there is nothing to download yet. An installer
-and a portable zip are prepared for 0.1.0; see
-[Installing MemoryLab](/getting-started/install/). The source code is not yet
-publicly available.
+MemoryLab 0.1.0 is available as a preview from the
+[release page](https://github.com/JamesShayler/MemoryLab-Docs/releases/tag/v0.1.0),
+as an installer or a portable zip. The files are not signed, so Windows
+SmartScreen will warn you; see
+[Installing MemoryLab](/getting-started/install/). The source code is not public.
 
 ## Responsible use
 

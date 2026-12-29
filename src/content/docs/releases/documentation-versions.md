@@ -3,8 +3,7 @@ title: Documentation versions
 description: How versioned documentation will be introduced.
 ---
 
-This site documents the current development state (0.1.0). There is only one
-version.
+This site documents MemoryLab 0.1.0. There is only one version.
 
 Versioned documentation will be introduced with the first release that behaves
 differently from a release people still use:

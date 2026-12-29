@@ -116,5 +116,7 @@ These limitations apply to the 0.1.0 pre-release.
 - Auto-refresh is on again at every start, and the process list width and sort
   order are not remembered.
 - The theme does not follow later changes to the Windows theme.
-- No release has been published yet. There are no automatic updates.
-- The release files are not signed, so Windows SmartScreen warns about them.
+- There are no automatic updates.
+- The [release files](https://github.com/JamesShayler/MemoryLab-Docs/releases/tag/v0.1.0)
+  are not signed, so Windows SmartScreen warns about them.
+- The source code is not public.

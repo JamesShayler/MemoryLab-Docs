@@ -3,9 +3,10 @@ title: Release notes
 description: Notes for MemoryLab releases.
 ---
 
-MemoryLab has not had a release yet.
+## 0.1.0 (preview, 30 December 2026)
 
-## 0.1.0 (preview, not yet published)
+[Download 0.1.0](https://github.com/JamesShayler/MemoryLab-Docs/releases/tag/v0.1.0).
+The files are not signed, and the source code is not public.
 
 The first preview, for Windows x64, for development, research and authorised
 testing. Expect rough edges, and changes to saved files between versions.
@@ -47,7 +48,8 @@ first:
 
 ## Installing
 
-The release will have a per-user installer, a portable zip and checksums. The
+The [release](https://github.com/JamesShayler/MemoryLab-Docs/releases/tag/v0.1.0)
+has a per-user installer, a portable zip and checksums. The
 files are not signed, so Windows SmartScreen will probably warn about them. They
 need the Microsoft Edge WebView2 Runtime. See
 [Installing MemoryLab](/getting-started/install/).

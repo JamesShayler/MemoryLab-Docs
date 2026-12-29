@@ -9,8 +9,10 @@ value, and narrow down.
 
 Scanning only **reads**: nothing in this tutorial changes the other program.
 
-This tutorial assumes you have [built MemoryLab](/getting-started/installation/)
-and can [start it](/getting-started/first-launch/).
+This tutorial assumes you have [installed MemoryLab](/getting-started/install/) or
+[built it](/getting-started/installation/), and can
+[start it](/getting-started/first-launch/). You also need a C++ compiler for the
+practice program.
 
 ## 1. Make a practice program
 
@@ -36,7 +38,8 @@ int main() {
 }
 ```
 
-Build and run it with the compiler you used to build MemoryLab:
+Build and run it, here with `clang++` from
+[llvm-mingw](https://github.com/mstorsjo/llvm-mingw):
 
 ```powershell
 clang++ -static practice.cpp -o practice.exe
