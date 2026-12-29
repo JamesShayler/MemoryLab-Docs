@@ -309,13 +309,71 @@ result, even if `written` is 0. Comparing and writing are not atomic.
 | `previous`, `bytes` | Bytes before, and bytes to write |
 | `outcome` | `written`, `unverified`, `partial` or `failed` |
 
-Writes that were declined or refused are not listed. There is no undo method:
-undo is a new `memory.write`.
+Writes that were declined or refused are not listed, and neither are freezes.
+There is no undo method: undo is a new `memory.write`.
+
+A `memory.commitWrite` that overlaps an active freeze is `write_refused`.
+
+### `memory.freeze`
+
+Sent by the interface to the host: `{ pid, startTime, address, bytes,
+valueType }`, where `bytes` is 1 to 16 bytes. There is no `expected`.
+
+The host checks the request and shows its confirmation window (default
+**Cancel**), saying that the value will be written repeatedly until turned off.
+It shares the one-at-a-time rule with writes (`busy`), a refusal by the user is
+`write_declined`, and reloading the page discards the approval. Every freeze is
+confirmed separately. If you confirm, the host sends `memory.commitFreeze` and
+relays its reply.
+
+### `memory.commitFreeze`
+
+Sent **only by the host**; from the interface it is `unknown_method`. It carries
+the parameters of `memory.freeze` plus `deadline`. The engine applies checks 1 to
+3 of `memory.commitWrite` and replies:
+
+```json
+{ "freezeId": 2841 }
+```
+
+IDs start at a random number. It is `write_refused` if 16 freezes are already
+active, the range overlaps an active one, or the start cannot be written to the
+log. An error means that no freeze was started.
+
+About every 10 ms the engine reads each frozen range and writes only if it
+differs, after checking the process and memory again. A freeze stops, keeping a
+`reason`, when the process exits or a check, read or write fails. A stopped
+freeze never resumes. The program can use or show its own value between passes.
+
+### `memory.freezes`, `memory.unfreeze` and `memory.unfreezeAll`
+
+Sent by the interface; none needs confirmation.
+
+`memory.freezes` with `{}` returns `{ items }`, oldest first:
+
+| Field | Meaning |
+| --- | --- |
+| `freezeId` | The freeze |
+| `pid`, `startTime`, `name`, `address` | Target |
+| `bytes`, `valueType` | The frozen value |
+| `active` | `false` once it has stopped by itself |
+| `reason` | Why it stopped; empty while active |
+| `rewrites` | Times the value was put back, not counting the first write |
+| `since` | When it started, as Unix time in milliseconds |
+
+Beyond 100 entries the oldest stopped ones are dropped. `memory.unfreeze` with
+`{ freezeId }` stops and removes one entry and returns `{}`, also if there is no
+such entry. `memory.unfreezeAll` with `{}` does so for all. Once either has
+replied, nothing more is written for those entries.
+
+All freezes end when the engine exits. When the page navigates or reloads, or its
+process fails, the host sends `memory.unfreezeAll`.
 
 ### Rules for clients
 
-A write has no short timeout, because a person is answering. Without a reply the
-outcome is unknown, not failed; never retry automatically. Request IDs in the
+A write or freeze request has no short timeout, because a person is answering.
+Without a reply the outcome is unknown, not failed; never retry automatically.
+For a freeze, read `memory.freezes` to learn what is active. Request IDs in the
 interface start at a random value.
 
 ## Limits
@@ -333,10 +391,14 @@ interface start at a random value.
 | Scan temporary files | 64 GiB by default, at most three quarters used by one pass |
 | Free disk space kept | 8 GiB |
 | Requests queued in the host | 32 |
-| Interface timeout | 10 seconds, none for `memory.write` |
+| Interface timeout | 10 seconds, none for `memory.write` and `memory.freeze` |
 | Bytes per `memory.read` | 4096 |
 | Items per `memory.readMany` | 100, each up to 16 bytes |
 | Bytes per write | 256 |
-| Approval of a write | 5 seconds |
+| Approval of a write or freeze | 5 seconds |
+| Bytes per freeze | 16 |
+| Active freezes | 16 |
+| Freeze entries listed | 100 |
+| Interval between freeze passes | About 10 ms |
 | Write history | 200 entries |
 | Host wait for the engine | 30 seconds, then it is restarted |

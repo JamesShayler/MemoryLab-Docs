@@ -44,11 +44,15 @@ Each of these means **nothing was written**. So do `invalid_request`,
 `process_changed`, `access_denied` and `busy` in reply to a write. After a write,
 any other error, or no reply, means the outcome is **unknown**.
 
+The same codes answer a request to [freeze a value](/user-guide/memory-editor/#freezing-a-value),
+where they mean that no freeze was started. After any other error, or no reply,
+it is unknown whether the value is frozen: check the list of frozen values.
+
 | Code | Sent by | Meaning | What to do |
 | --- | --- | --- | --- |
-| `write_declined` | host | You did not confirm the change. | Nothing, or try again. |
+| `write_declined` | host | You did not confirm the change or freeze. | Nothing, or try again. |
 | `write_expired` | engine | The approval was more than 5 seconds old when the engine came to write. | Try again. |
-| `write_refused` | engine, host | MemoryLab does not write to this memory or process, or could not record the write. The message says which. | See [what is refused](/user-guide/memory-editor/#what-is-refused-and-why). |
+| `write_refused` | engine, host | MemoryLab does not write to this memory or process, could not record the write, or the request conflicts with a frozen value or a freeze limit. The message says which. | See [what is refused](/user-guide/memory-editor/#what-is-refused-and-why). |
 | `value_changed` | engine | The memory no longer held the expected bytes. | Read it again and review the change. |
 
 ## Host errors
@@ -59,10 +63,10 @@ Sent by the desktop host.
 | --- | --- |
 | `engine_unavailable` | The engine has stopped. Restart MemoryLab. |
 | `engine_restarted` | The engine gave no answer for 30 seconds and was replaced. Any scan is lost. |
-| `busy` | 32 requests are already queued, or another write is waiting for confirmation. Retry later. |
+| `busy` | 32 requests are already queued, or another write or freeze is waiting for confirmation. Retry later. |
 
 The host also answers a request over 64 KiB with `invalid_request`. It checks
-`memory.write` itself, so it can also send `invalid_params`,
+`memory.write` and `memory.freeze` itself, so it can also send `invalid_params`,
 `process_not_found`, `process_changed`, `access_denied`, `write_refused` and
 `internal_error`.
 
@@ -72,7 +76,7 @@ Produced by the user interface itself.
 
 | Code | Meaning |
 | --- | --- |
-| `timeout` | No response within 10 seconds. A write has no such time limit. |
+| `timeout` | No response within 10 seconds. A write or freeze request has no such time limit. |
 | `invalid_response` | The response did not have the expected form. |
 
 The scanner also checks what you type before sending it, and shows a plain

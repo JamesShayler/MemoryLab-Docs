@@ -42,9 +42,11 @@ other options.
 ## Editor view
 
 The [memory editor](/user-guide/memory-editor/) replaces the list and details
-with a warning, the hex view, the form for a new value, the watchlist, bookmarks
-and write history. If a change is waiting for confirmation, or has a result you
-have not seen, the other views show a banner with **Show editor**.
+with a warning, the hex view, the form for a new value, the watchlist, frozen
+values, bookmarks and write history. If a change is waiting for confirmation, or
+has a result you have not seen, the other views show a banner with **Show
+editor**. While anything is [frozen](/user-guide/memory-editor/#freezing-a-value),
+every view shows a banner with **Stop all**.
 
 ## Messages
 

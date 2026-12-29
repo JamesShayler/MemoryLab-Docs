@@ -9,6 +9,10 @@ Nothing has been released yet.
 
 ### Added
 
+- [Freeze](/user-guide/memory-editor/#freezing-a-value) toggle: keeps writing a
+  confirmed value of up to 16 bytes until turned off, with a list of frozen
+  values and **Stop all**. New `memory.freeze`, `memory.commitFreeze`,
+  `memory.freezes`, `memory.unfreeze` and `memory.unfreezeAll` methods.
 - Memory editor: hex view, typed editing with a native confirmation window,
   watchlist, bookmarks, write history, undo and a
   [write log](/user-guide/memory-editor/#the-write-log).
@@ -30,6 +34,6 @@ Nothing has been released yet.
 ### Changed
 
 - MemoryLab can now change another process's memory, after you confirm each
-  change. Exploring and scanning still only read.
+  change or freeze. Exploring and scanning still only read.
 - The host and engine refuse to run as administrator.
 - An engine that does not answer within 30 seconds is restarted.

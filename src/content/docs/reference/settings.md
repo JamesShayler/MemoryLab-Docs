@@ -30,7 +30,8 @@ the first run, so later changes to the Windows theme are not followed.
 
 The editor has **Bytes per row** (8, 16 or 32; default 16), **Kind of value** and
 **Text encoding**. None are remembered after MemoryLab is closed, and neither are
-the watchlist, bookmarks or the history on screen. The
+the watchlist, bookmarks or the history on screen. All
+[freezes](/user-guide/memory-editor/#freezing-a-value) end when it closes. The
 [write log](/user-guide/memory-editor/#the-write-log) is kept on disk.
 
 ## Scan options

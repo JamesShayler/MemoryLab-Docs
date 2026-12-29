@@ -27,7 +27,15 @@ These limitations apply to the 0.1.0 pre-release.
 - A write is **not atomic**: MemoryLab compares the bytes and then writes, and the
   program can change them in between.
 - Changes can crash the target or corrupt its saves. Undo restores bytes only.
-- Values cannot be frozen.
+- A frozen value is put back about every 10 milliseconds, so the program can
+  still use or show its own value briefly.
+- The frozen address may be only a copy of the value, and then what the program
+  shows snaps back.
+- If the program frees a frozen address and reuses the memory, the freeze keeps
+  writing there. Turn freezes off before the program changes level or screen.
+- A freeze covers at most 16 bytes, at most 16 can be active, and they are not
+  saved.
+- Individual rewrites are not logged, and freezes are not in the write history.
 - Code, read-only, mapped and shared memory cannot be changed, and at most 256
   bytes at once.
 - The watchlist and bookmarks are lost when MemoryLab closes.

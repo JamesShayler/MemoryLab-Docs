@@ -127,8 +127,23 @@ written to.
 **"The outcome is unknown".** Read the value in the editor and check the
 [write log](/user-guide/memory-editor/#the-write-log) before trying again.
 
-**The value goes back.** The program writes it again from somewhere else, such as
-another copy or a calculation. MemoryLab cannot freeze values.
+**The value goes back.** The program writes it again. You can
+[freeze it](/user-guide/memory-editor/#freezing-a-value), which keeps putting your
+value back.
+
+**A frozen value still snaps back or flickers.** The program can show its own
+value briefly before MemoryLab replaces it. If it keeps returning, the address is
+probably a copy and the real value is elsewhere: turn the freeze off and scan for
+other addresses.
+
+**The program misbehaves after changing level or screen.** A freeze may be writing
+into memory that is now used for something else. Select **Stop all**, and restart
+the program if needed.
+
+**"Freeze stopped".** The program exited, or the address can no longer be read or
+written; the message says which. Find the address again and freeze it anew.
+
+**"This value is frozen".** Turn the freeze off before changing it.
 
 **The program crashed or behaves strangely.** Restart it. If it saved the damage,
 restore your backup.

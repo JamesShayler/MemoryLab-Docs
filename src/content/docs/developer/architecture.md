@@ -30,7 +30,9 @@ who have it.
 
 A write takes one more step. The interface sends `memory.write`; the host does
 not forward it. It asks you in a native window and, only if you agree, sends the
-engine its own `memory.commitWrite` request.
+engine its own `memory.commitWrite` request. `memory.freeze` works the same way,
+ending in `memory.commitFreeze`; the engine then repeats the write itself until
+told to stop.
 
 ## Security boundaries
 
@@ -45,17 +47,19 @@ engine its own `memory.commitWrite` request.
 
 ### Writing
 
-- The page cannot approve a write. The confirmation window belongs to the host,
-  defaults to **Cancel**, and shows the process name and path that Windows
-  reports. A `memory.commitWrite` from the page is rejected, and reloading the
-  page discards a pending approval.
+- The page cannot approve a write or freeze. The confirmation window belongs to
+  the host, defaults to **Cancel**, and shows the process name and path that
+  Windows reports. A `memory.commitWrite` or `memory.commitFreeze` from the page
+  is rejected, and reloading the page discards a pending approval and ends all
+  freezes.
 - The engine accepts only the host as client, and checks the target again before
   writing. It does not write to itself, the host or the host's descendants.
 - The write handle has `PROCESS_VM_WRITE` and query rights only, without
   `PROCESS_VM_OPERATION`, so it cannot change page protection. It is closed after
   the write. Reading and scanning handles cannot write.
 - Every attempted write is [logged](/user-guide/memory-editor/#the-write-log),
-  or refused if it cannot be.
+  or refused if it cannot be. For a freeze, the start and stop are logged, not
+  each rewrite.
 
 ### Hardening
 

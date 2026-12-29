@@ -11,6 +11,7 @@ description: Terms used in MemoryLab and these documents.
 | Committed memory | Virtual memory backed by RAM or the page file. |
 | Elevated process | A process running with administrator rights. |
 | Engine | `memorylab-engine.exe`, the native process that inspects other processes. |
+| Freeze | Writing one value back repeatedly until it is turned off. |
 | Bookmark | An address the editor remembers until MemoryLab closes. |
 | Host | `memorylab.exe`, the desktop window that shows the interface and relays messages to the engine. |
 | Module | An executable or DLL loaded into a process. |

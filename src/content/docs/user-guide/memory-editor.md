@@ -1,10 +1,12 @@
 ---
 title: Memory editor
-description: Read memory as bytes and values, change it with confirmation, undo changes, and what MemoryLab refuses to write.
+description: Read memory as bytes and values, change or freeze it with confirmation, undo changes, and what MemoryLab refuses to write.
 ---
 
 The editor shows the memory of one process and can change it. It writes only
-what you have approved in a separate confirmation window, one change at a time.
+what you have approved in a separate confirmation window: a single change, or a
+value to [freeze](#freezing-a-value), which is written again and again until you
+turn it off.
 
 :::danger[Editing can break things]
 A wrong change can **crash a program** and can **corrupt its saved files**. Save
@@ -115,8 +117,76 @@ MemoryLab compares the current bytes with the ones you reviewed just before
 writing. This is **not atomic**: the program keeps running and can change the
 value in between.
 
-It does not freeze values. If the program updates the number, your change is
-replaced.
+A change is written once. If the program updates the number afterwards, your
+change is replaced. To keep putting a value back, freeze it.
+
+## Freezing a value
+
+**Freeze** is a toggle button. While it is on, MemoryLab checks the address about
+every 10 milliseconds and writes your value back whenever it differs. This does
+not stop the program writing there, and it changes no code and no memory
+protection.
+
+:::caution[What freezing cannot do]
+- The program **can still show its own value for a moment** before MemoryLab puts
+  yours back. It may also use its own value in that moment.
+- The address may hold only a **copy** of the value. The program then keeps its
+  real value elsewhere, and what you see **snaps back** although the frozen
+  address still holds yours.
+- If the program stops using a frozen address and **reuses that memory** for
+  something else, the freeze **keeps writing there** and can corrupt data or
+  crash the program. **Turn freezes off before the program changes level or
+  screen**, loads or saves.
+:::
+
+### Turning a freeze on
+
+At the selected address:
+
+1. Choose the **Kind of value** and enter the **New value**.
+2. Select **Freeze**, beside **Review change at**.
+
+On a watchlist row:
+
+1. Leave the box marked **Value shown** empty to freeze what the row shows, or
+   type another value in it.
+2. Select **Freeze** on that row.
+
+Either way, a window titled **MemoryLab - Confirm memory write** opens. It asks
+whether to **keep writing** to the process and shows the address, the value to
+keep and the program. Select **Freeze value**; **Cancel** is the default. There
+is no review panel first. Every freeze is confirmed separately, also when you
+turn the same one on again.
+
+A frozen value is at most **16 bytes**, and at most **16 values** can be frozen
+at once. Two freezes cannot cover the same byte. The same
+[memory and processes are refused](#what-is-refused-and-why) as for a change.
+Text shorter than the selection, or than the watched text, is followed by zero
+bytes.
+
+### While values are frozen
+
+A banner above every view says how many values are frozen, with **Stop all**.
+Outside the editor it also offers **Show frozen values**.
+
+The editor's **Frozen values** list shows the program, address, type and value of
+each freeze (text is shown as its bytes), and how many times the value was put
+back. A change, including an undo, that overlaps a frozen value is refused: turn
+the freeze off first.
+
+### Turning a freeze off
+
+Select **Freeze** again, **Stop** in the **Frozen values** list, or **Stop all**.
+No confirmation is needed. The value stays as it was last written until the
+program changes it: turning a freeze off does not restore the earlier value.
+
+All freezes also end when you close MemoryLab, when the interface reloads, and
+when the engine stops or is restarted. They are not saved.
+
+A freeze stops by itself if the program exits, or if the address can no longer be
+read or written. It stays in the list with **Freeze stopped** and the reason
+until you select **Clear**, and it never resumes. It cannot tell that memory has
+been reused for something else while it stays writable.
 
 ## Watchlist
 
@@ -142,7 +212,8 @@ saved to disk. Addresses usually change when the program restarts anyway.
 **Write history** lists the changes made in this session, newest first, up to
 200: the time, program, address, old and new bytes, and the outcome
 (`written`, `unverified`, `partial` or `failed`). Cancelled and refused changes
-are not listed.
+are not listed, and neither are [freezes](#freezing-a-value), so **Undo** does
+not apply to them.
 
 ![The lower part of the memory editor after a write: the selected value now reads 9999, the Watchlist and Bookmarks are empty, and Write history has one row with the time, practice.exe, the address, the old and new bytes, the outcome written and an Undo link.](../../../assets/screenshots/editor-history.png)
 
@@ -169,7 +240,9 @@ is restarted.
 | Protected or elevated processes | Windows does not let a normally started program open them. |
 | A process that exited, or whose ID now belongs to another | The address would mean nothing. |
 | A value that is no longer what you reviewed | You would be overwriting something you have not seen. |
-| A write that cannot be recorded in the log | Every write must leave a record. |
+| A write, or the start of a freeze, that cannot be recorded in the log | Both must leave a record. |
+| A change that overlaps a frozen value | The freeze would overwrite it. Turn the freeze off first. |
+| A freeze of more than 16 bytes, a seventeenth active freeze, or one that overlaps another | Limits how much is written repeatedly. |
 
 Ordinary data is what remains: committed **private** or **image** memory that is
 plain read-write (`RW-`) or copy-on-write (`RC-`). See
@@ -203,6 +276,12 @@ Each line is one JSON object. There is one line before the write (`"event":
 | `written`, `readBack`, `outcome` | Only on the `end` line |
 
 A `begin` line without an `end` line means the outcome was not recorded.
+
+A freeze adds a `freeze` line when it starts and an `unfreeze` line when it
+stops. Both have `time`, `engine`, the target process fields, `address`, `bytes`
+(the frozen value) and `freeze` (its number); the `unfreeze` line adds `reason`
+and `rewrites`. **The individual rewrites are not logged**, and there is no
+`unfreeze` line if the engine is killed.
 
 :::caution
 The log holds bytes copied from the programs you edit, which can be personal

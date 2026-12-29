@@ -19,10 +19,13 @@ and a memory editor:
 - [searching a process's memory](/user-guide/memory-scanner/) for numbers, text
   and byte patterns, and narrowing the matches;
 - [viewing and changing memory](/user-guide/memory-editor/), with a watchlist,
-  bookmarks and undo.
+  bookmarks and undo;
+- [freezing a value](/user-guide/memory-editor/#freezing-a-value), so that it is
+  written back until you turn the freeze off.
 
 Exploring and scanning change nothing. MemoryLab writes to another program only
-when you confirm a change in the editor.
+after you confirm a change or a freeze in the editor. A confirmed freeze keeps
+writing until you turn it off.
 
 :::caution
 Changing memory can crash a program or corrupt its saved files, and in online

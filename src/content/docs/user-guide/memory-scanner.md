@@ -5,7 +5,8 @@ description: Search a process's memory for values, text and byte patterns, and e
 
 The scanner searches the memory of one process and then narrows the matches as
 the program changes. Scanning only reads. To change a value you have found, open
-it in the [memory editor](/user-guide/memory-editor/). Values cannot be frozen.
+it in the [memory editor](/user-guide/memory-editor/), which can also
+[freeze it](/user-guide/memory-editor/#freezing-a-value).
 
 Scan only software you own or are authorised to test. If you are new to
 scanning, start with

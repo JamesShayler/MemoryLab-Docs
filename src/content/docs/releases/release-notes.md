@@ -9,5 +9,8 @@ there are no downloads and the source code is not yet publicly available.
 It offers a [Process Explorer](/user-guide/process-explorer/), a
 [memory scanner](/user-guide/memory-scanner/) and a
 [memory editor](/user-guide/memory-editor/) that writes only what you confirm.
+The editor can also [freeze a value](/user-guide/memory-editor/#freezing-a-value),
+writing it back until you turn the freeze off. This does not stop the program
+writing, and a freeze left on can corrupt memory the program has reused.
 Editing can crash programs or corrupt saved files. See the [Changelog](/releases/changelog/) for details and
 [Known issues](/releases/known-issues/) for current limitations.
