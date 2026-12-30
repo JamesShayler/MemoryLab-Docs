@@ -44,7 +44,8 @@ MemoryLab tries again on later refreshes. If it continues, close and reopen it.
 
 **"The engine stopped responding and was restarted."** It gave no answer for 30
 seconds and MemoryLab replaced it. Any scan and the write history on screen are
-gone, and nothing stays frozen. The
+gone, and nothing stays frozen.
+[Kept values](/user-guide/keep-after-closing/) are not affected. The
 [write log](/user-guide/memory-editor/#the-write-log), saved pointers and saved
 workspaces are kept.
 
@@ -151,6 +152,18 @@ the program if needed.
 written; the message says which. Find the address again and freeze it anew.
 
 **"This value is frozen".** Turn the freeze off before changing it.
+
+**A value still changes back after closing MemoryLab.** It may be
+[kept](/user-guide/keep-after-closing/). Open MemoryLab and release it, use the
+Insert menu, or close the program.
+
+**Insert does not open the menu.** The program must be in front and have kept
+values. Console programs do not get the key, and the menu may be hidden behind
+exclusive full screen: use windowed or borderless mode.
+
+**Keeping values fails.** The message says why. Security software may have
+blocked the library. See
+[when it is refused](/user-guide/keep-after-closing/#when-it-is-refused-or-does-not-work).
 
 **The frozen values disappeared after MemoryLab hung.** If the window's page
 stops responding while you use it, all freezes are ended. Turn on again those you

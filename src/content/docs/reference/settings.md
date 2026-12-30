@@ -32,7 +32,8 @@ The editor has **Bytes per row** (Advanced mode; 8, 16 or 32; default 16),
 **Kind of value** and **Text encoding**. None are remembered after MemoryLab is closed, and neither are
 the watchlist, bookmarks or the history on screen. The watchlist and bookmarks
 can be saved in a [workspace](/user-guide/workspaces/). All
-[freezes](/user-guide/memory-editor/#freezing-a-value) end when it closes. The
+[freezes](/user-guide/memory-editor/#freezing-a-value) end when it closes;
+[kept values](/user-guide/keep-after-closing/) stay in their program. The
 [write log](/user-guide/memory-editor/#the-write-log) is kept on disk.
 
 ## Debugger

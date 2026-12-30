@@ -55,7 +55,9 @@ right side describes the selected process; until you select one it asks you to
 
 - **Make pointer** opens a panel above whichever screen you are on.
 - While anything is [frozen](/user-guide/memory-editor/#freezing-a-value), a bar
-  offers **Stop all**.
+  offers **Stop all** and, for each program,
+  [Keep after closing](/user-guide/keep-after-closing/). Kept values are listed
+  below it.
 - While the debugger is attached, a bar offers **Detach**.
 - If a change is waiting for confirmation, or has a result you have not seen,
   the other screens offer **Show editor**.

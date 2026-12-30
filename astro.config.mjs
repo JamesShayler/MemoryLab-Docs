@@ -51,6 +51,7 @@ export default defineConfig({
 						{ slug: 'user-guide/process-explorer' },
 						{ slug: 'user-guide/memory-scanner' },
 						{ slug: 'user-guide/memory-editor' },
+						{ slug: 'user-guide/keep-after-closing' },
 						{ slug: 'user-guide/pointers' },
 						{ slug: 'user-guide/workspaces' },
 						{ slug: 'user-guide/runtime-tools' },

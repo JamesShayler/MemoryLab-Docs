@@ -21,6 +21,7 @@ description: The parts of MemoryLab and how they communicate.
 | Host | `apps/desktop-host` | Win32 window holding WebView2; relays messages |
 | Engine | `engine` | C++20 process that answers requests |
 | Debugger | `engine/debugger` | Separate process, started by the engine at the first attach |
+| Keeper | `engine/keeper` | Library loaded into a target to keep values after MemoryLab closes |
 | Protocol library | `libraries/protocol` | Request validation and response encoding |
 | Tests | `tests` | Native unit and integration tests |
 
@@ -43,6 +44,12 @@ told to stop.
 Pointer searches and [saved pointers](/developer/ipc-protocol/#pointer-methods)
 are handled by the engine, which only reads the target and keeps the saved file.
 Writing to an address a pointer led to is an ordinary confirmed write or freeze.
+
+[Keeping values](/user-guide/keep-after-closing/) follows the same path:
+`memory.keep` is confirmed by the host, which sends `memory.commitKeep`. The
+engine then loads `memorylab-keeper.dll` into the target with
+`CreateRemoteThread` and `LoadLibraryW`. The library rewrites the values from
+inside the program, and runs on after the host and engine have ended.
 
 [Workspaces](/developer/ipc-protocol/#workspace-methods) are a file the engine
 reads and writes; those methods open no process. The
@@ -92,6 +99,10 @@ the host asks in a native window and sends its own `debug.commit*` request.
 - Every attempted write is [logged](/user-guide/memory-editor/#the-write-log),
   or refused if it cannot be. For a freeze, the start and stop are logged, not
   each rewrite.
+- Keeping is the one case where MemoryLab loads code into another program. It is
+  refused where a known anti-cheat library is loaded. The loaded library hides
+  nothing and changes no code or page protection. Changes made in its Insert
+  menu are logged but not confirmed by the host.
 
 ### Hardening
 

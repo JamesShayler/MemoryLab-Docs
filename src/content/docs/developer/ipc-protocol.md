@@ -545,6 +545,42 @@ Without a reply the outcome is unknown, not failed; never retry automatically.
 For a freeze, read `memory.freezes` to learn what is active. Request IDs in the
 interface start at a random value.
 
+## Methods for keeping values
+
+These serve [Keep after closing](/user-guide/keep-after-closing/).
+
+### `memory.keep`
+
+Sent by the interface to the host: `{ pid, startTime, items: [{ address, bytes,
+valueType }] }`, 1 to 16 items of one process, each of 1 to 16 bytes, no two
+overlapping. The host shows its confirmation window (default **Cancel**) listing
+the program and every value. Only one dialog is open at a time (`busy`), and a
+refusal is `write_declined`. On approval the host sends `memory.commitKeep` with
+a `deadline`.
+
+### `memory.commitKeep`
+
+Sent **only by the host**; from the interface it is `unknown_method`. It returns
+`{}` once the keeper library runs in the program and has the values. Freezes that
+overlap them are then stopped and removed. Values already kept stay, and one that
+overlaps a new one is replaced. A program keeps at most 16. After an error,
+nothing new is kept.
+
+### `memory.kept`
+
+`{}` returns `{ items: [{ pid, startTime, name, address, bytes, valueType, active,
+reason, rewrites }] }` for every running program with a keeper, including ones
+loaded by an earlier run of MemoryLab. A value whose memory can no longer be
+written stops (`active` is `false`, with a `reason`) and never resumes.
+
+### `memory.release`
+
+`{ pid, startTime, address? }` releases one value, or all of the program's without
+`address`, and returns `{}`. It needs no confirmation. Once it has replied,
+nothing more is written for what was released.
+
+A `memory.write` or freeze that overlaps a kept value is `write_refused`.
+
 ## Debugger methods
 
 These serve the [debugger](/user-guide/debugger/). The engine passes them to

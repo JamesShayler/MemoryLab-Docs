@@ -54,6 +54,17 @@ Advanced mode. These work when the table of bytes has the focus.
 <kbd>Enter</kbd> in **New value** reviews the change; it does not write. In the
 confirmation window the default button is **Cancel**.
 
+## In a program with kept values
+
+These work in the program itself, see
+[the Insert menu](/user-guide/keep-after-closing/#the-insert-menu).
+
+| Keys | Action |
+| --- | --- |
+| <kbd>Insert</kbd> | Open or close the menu, while the program is in front |
+| <kbd>Enter</kbd> | Set the value in the box you are typing in |
+| <kbd>Esc</kbd> | Close the menu |
+
 ## Tour and help
 
 <kbd>Esc</kbd> closes the tour while the focus is in it, and closes an open

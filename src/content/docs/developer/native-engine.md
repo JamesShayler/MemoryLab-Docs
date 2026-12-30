@@ -27,6 +27,7 @@ exit code 3.
 | `engine/diagnostics` | Read-only readings of a running process for the Monitor |
 | `engine/workspaces` | The saved workspace file; opens no process |
 | `engine/debugger` | `memorylab-debugger.exe`, a [separate process](/developer/architecture/#the-debugger-process) using the Windows debug API |
+| `engine/keeper` | `memorylab-keeper.dll`, loaded into a target to keep values |
 | `engine/platform` | Windows security helpers for the pipe, scan files, log, saved pointers and workspaces |
 
 ## Inspection
@@ -40,7 +41,8 @@ exit code 3.
 
 The engine requests no debug privilege. It asks for the right to write to another
 process only for the moment of each write: a confirmed change, or a rewrite of a
-confirmed freeze.
+confirmed freeze. [Keeping values](#keeping) asks for more: the right to start a
+thread and load a library.
 
 ## Diagnostics
 
@@ -91,6 +93,15 @@ high-resolution waitable timer. For each it checks that the process is running a
 the region still allows writing, reads the bytes, and if they differ opens a write
 handle, writes and closes it. Each active freeze keeps a handle to its target, so
 the PID cannot be reused while it lasts.
+
+## Keeping
+
+`memory.commitKeep` applies the checks of a freeze, refuses a target that is not
+64-bit or has a known anti-cheat library loaded, logs each value, and loads
+`memorylab-keeper.dll` with `CreateRemoteThread` and `LoadLibraryW`. The engine
+and the library share a table that only the current user can open. The library
+checks the memory and puts values back about every 2 ms, and unloads when it
+holds no value. See [Keeping values after closing](/user-guide/keep-after-closing/).
 
 A process lifetime is identified by PID plus creation time. While collecting
 details, the engine holds a handle so the PID cannot be reused underneath it.

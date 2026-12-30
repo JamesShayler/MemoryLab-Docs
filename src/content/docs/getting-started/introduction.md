@@ -8,7 +8,7 @@ development, debugging, research and authorised testing.
 
 ## What works today
 
-Version 0.1.0 is a pre-release. It provides a Process Explorer, a memory scanner,
+Version 0.1.1 is a pre-release. It provides a Process Explorer, a memory scanner,
 a memory editor, saved pointers, a debugger, workspaces and a Monitor:
 
 - a list of running processes with search;
@@ -23,6 +23,8 @@ a memory editor, saved pointers, a debugger, workspaces and a Monitor:
   bookmarks and undo;
 - [freezing a value](/user-guide/memory-editor/#freezing-a-value), so that it is
   written back until you turn the freeze off;
+- [keeping frozen values after MemoryLab closes](/user-guide/keep-after-closing/),
+  with a menu in the program on <kbd>Insert</kbd>;
 - [saved pointers](/user-guide/pointers/), which can find a value again after a
   program restarts;
 - [a debugger](/user-guide/debugger/) that finds what writes to a value and can
@@ -33,9 +35,11 @@ a memory editor, saved pointers, a debugger, workspaces and a Monitor:
   threads and loaded DLLs.
 
 Exploring, scanning, following pointers and monitoring change nothing in other programs. MemoryLab writes to another program only
-after you confirm a change or a freeze in the editor, or a breakpoint or a
+after you confirm a change, a freeze or keeping values, or a breakpoint or a
 switched-off instruction in the debugger. Attaching the debugger is also
-confirmed. A confirmed freeze keeps writing until you turn it off.
+confirmed. A confirmed freeze keeps writing until you turn it off. Keeping
+values loads a small library into the program, which keeps writing after
+MemoryLab closes; changes you make in its Insert menu are not confirmed again.
 
 :::caution
 Changing memory can crash a program or corrupt its saved files, and in online
@@ -48,8 +52,8 @@ The plugin API is **not implemented**. No release date is promised for it.
 
 ## Availability
 
-MemoryLab 0.1.0 is available as a preview from the
-[release page](https://github.com/JamesShayler/MemoryLab-Docs/releases/tag/v0.1.0),
+MemoryLab 0.1.1 is available as a preview from the
+[release page](https://github.com/JamesShayler/MemoryLab-Docs/releases/tag/v0.1.1),
 as an installer or a portable zip. The files are not signed, so Windows
 SmartScreen will warn you; see
 [Installing MemoryLab](/getting-started/install/). The source code is not public.

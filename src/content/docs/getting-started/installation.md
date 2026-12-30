@@ -55,7 +55,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
 ```
 
 Keep the files in the `bin` folder together: the app needs
-`memorylab-engine.exe`, `memorylab-debugger.exe`, `WebView2Loader.dll` and the
-`ui` folder beside it.
+`memorylab-engine.exe`, `memorylab-debugger.exe`, `WebView2Loader.dll`,
+`memorylab-keeper.dll` and the `ui` folder beside it.
 
 Next: [First launch](/getting-started/first-launch/).

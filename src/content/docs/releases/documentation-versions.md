@@ -3,10 +3,12 @@ title: Documentation versions
 description: How versioned documentation will be introduced.
 ---
 
-This site documents MemoryLab 0.1.0. There is only one version.
+This site documents MemoryLab 0.1.1. There is only one version of the site.
+[Keep after closing](/user-guide/keep-after-closing/) is new in 0.1.1 and is not in
+0.1.0.
 
-Versioned documentation will be introduced with the first release that behaves
-differently from a release people still use:
+Versioned documentation will be introduced with the first release that changes how
+a release people still use behaves:
 
 - the latest release stays at the root of `docs.sharlab.cc`, so existing links
   keep working;

@@ -17,11 +17,12 @@ hero:
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 :::caution[Pre-release software]
-MemoryLab 0.1.0 is an unsigned preview, so Windows SmartScreen will warn you.
-[Download it from the release page](https://github.com/JamesShayler/MemoryLab-Docs/releases/tag/v0.1.0).
+MemoryLab 0.1.1 is an unsigned preview, so Windows SmartScreen will warn you.
+[Download it from the release page](https://github.com/JamesShayler/MemoryLab-Docs/releases/tag/v0.1.1).
 The source code is not public. It provides a
 Process Explorer, a memory scanner, a memory editor that can change or freeze
-values and writes only what you confirm, saved pointers, a new debugger that has
+values and writes only what you confirm or enter in its Insert menu, can keep
+frozen values in a program after it closes, saved pointers, a new debugger that has
 not been tested on real games, workspaces and a Monitor for watching a running
 program. The plugin API is planned and does not exist yet.
 :::
@@ -30,6 +31,7 @@ program. The plugin API is planned and does not exist yet.
 	<LinkCard title="Introduction" description="What works today and what is planned." href="/getting-started/introduction/" />
 	<LinkCard title="Install" description="Installer, portable zip and the SmartScreen warning." href="/getting-started/install/" />
 	<LinkCard title="Find what writes a value" description="Use the debugger." href="/user-guide/debugger/" />
+	<LinkCard title="Keep values after closing" description="Keep frozen values active, with a menu on Insert." href="/user-guide/keep-after-closing/" />
 	<LinkCard title="Explore processes" description="Use the Process Explorer." href="/user-guide/process-explorer/" />
 	<LinkCard title="Your first memory scan" description="Find a value in a program you wrote." href="/getting-started/first-memory-scan/" />
 	<LinkCard title="Your first memory edit" description="Change a value safely, and undo it." href="/getting-started/first-memory-edit/" />

@@ -13,6 +13,7 @@ description: Terms used in MemoryLab and these documents.
 | Engine | `memorylab-engine.exe`, the native process that inspects other processes. |
 | Handle | Something Windows holds open for a program, such as a file. |
 | Freeze | Writing one value back repeatedly until it is turned off. |
+| Keeper | `memorylab-keeper.dll`, the library loaded into a program to [keep values](/user-guide/keep-after-closing/) after MemoryLab closes. |
 | Breakpoint | A mark on an instruction that pauses the program when it gets there. |
 | Debugger | `memorylab-debugger.exe`, the process that attaches to a program to watch, pause and step it. |
 | Bookmark | An address the editor remembers until MemoryLab closes, unless saved in a workspace. |

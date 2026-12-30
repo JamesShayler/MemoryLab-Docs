@@ -92,12 +92,14 @@ any other error, or no reply, means the outcome is **unknown**.
 The same codes answer a request to [freeze a value](/user-guide/memory-editor/#freezing-a-value),
 where they mean that no freeze was started. After any other error, or no reply,
 it is unknown whether the value is frozen: check the list of frozen values.
+For a request to [keep values](/user-guide/keep-after-closing/), an error means that
+nothing new is kept.
 
 | Code | Sent by | Meaning | What to do |
 | --- | --- | --- | --- |
-| `write_declined` | host | You did not confirm the change or freeze. | Nothing, or try again. |
+| `write_declined` | host | You did not confirm the change, freeze or keeping. | Nothing, or try again. |
 | `write_expired` | engine | The approval was more than 5 seconds old when the engine came to write. | Try again. |
-| `write_refused` | engine, host | MemoryLab does not write to this memory or process, could not record the write, or the request conflicts with a frozen value or a freeze limit. The message says which. | See [what is refused](/user-guide/memory-editor/#what-is-refused-and-why). |
+| `write_refused` | engine, host | MemoryLab does not write to this memory or process, could not record the write, or the request conflicts with a frozen or kept value or their limits, or values could not be kept. The message says which. | See [what is refused](/user-guide/memory-editor/#what-is-refused-and-why). |
 | `value_changed` | engine | The memory no longer held the expected bytes. | Read it again and review the change. |
 
 ## Host errors
@@ -107,8 +109,8 @@ Sent by the desktop host.
 | Code | Meaning |
 | --- | --- |
 | `engine_unavailable` | The engine has stopped. Restart MemoryLab. |
-| `engine_restarted` | The engine gave no answer for 30 seconds and was replaced. Any scan or pointer search is lost, and nothing stays frozen. Saved pointers and workspaces are kept. |
-| `busy` | 32 requests are already queued, or another write, freeze or debugger action is waiting for confirmation. Retry later. |
+| `engine_restarted` | The engine gave no answer for 30 seconds and was replaced. Any scan or pointer search is lost, and nothing stays frozen. Kept values, saved pointers and workspaces are kept. |
+| `busy` | 32 requests are already queued, or another write, freeze, keep or debugger action is waiting for confirmation. Retry later. |
 
 The host also answers a request over 64 KiB with `invalid_request`. It checks
 `memory.write` and `memory.freeze` itself, so it can also send `invalid_params`,

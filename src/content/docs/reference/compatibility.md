@@ -23,6 +23,8 @@ program with administrator rights (the built-in Administrator account, or User
 Account Control turned off). The
 [editor](/user-guide/memory-editor/#what-is-refused-and-why) writes only to
 ordinary read-write data.
+[Keeping values after closing](/user-guide/keep-after-closing/) works with 64-bit
+programs only.
 
 ## Building
 

@@ -3,6 +3,20 @@ title: Changelog
 description: Changes in each version of MemoryLab.
 ---
 
+## 0.1.1 (30 December 2026)
+
+A [preview release](https://github.com/JamesShayler/MemoryLab-Docs/releases/tag/v0.1.1). The files are not signed
+and the source code is not public.
+
+### Added
+
+- [Keep after closing](/user-guide/keep-after-closing/): hands frozen values to a
+  small library loaded into the program, so that they stay after MemoryLab
+  closes, until released or the program exits. Confirmed in a native window and
+  refused where a known anti-cheat library is loaded. Press <kbd>Insert</kbd> in
+  the program for a menu to change or release them there. New `memory.keep`,
+  `memory.commitKeep`, `memory.kept` and `memory.release` methods.
+
 ## 0.1.0 (30 December 2026)
 
 The first [preview release](https://github.com/JamesShayler/MemoryLab-Docs/releases/tag/v0.1.0).

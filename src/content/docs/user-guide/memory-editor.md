@@ -6,7 +6,9 @@ description: Read memory as bytes and values, change or freeze it with confirmat
 The editor shows the memory of one process and can change it. It writes only
 what you have approved in a separate confirmation window: a single change, or a
 value to [freeze](#freezing-a-value), which is written again and again until you
-turn it off.
+turn it off. The one exception is the
+[Insert menu](/user-guide/keep-after-closing/#the-insert-menu) of kept values, where
+you change them without a further confirmation.
 
 :::danger[Editing can break things]
 A wrong change can **crash a program** and can **corrupt its saved files**. Save
@@ -199,13 +201,16 @@ No confirmation is needed. The value stays as it was last written until the
 program changes it: turning a freeze off does not restore the earlier value.
 
 All freezes also end when you close MemoryLab, when the interface reloads, and
-when the engine stops or is restarted. They are not saved.
+when the engine stops or is restarted. They are not saved. To keep frozen values
+in the program after MemoryLab closes, use
+[Keep after closing](/user-guide/keep-after-closing/).
 
 If the MemoryLab window's page stops responding, MemoryLab also ends all freezes
 and withdraws a change or freeze that is waiting for confirmation. The system
 component that shows the page reports this only while you try to use it, so a
 hung window that you leave alone keeps freezing. To be certain nothing is being
-written, close MemoryLab.
+written, close MemoryLab, and release any
+[kept values](/user-guide/keep-after-closing/#release-values).
 
 A freeze stops by itself if the program exits, or if the address can no longer be
 read or written. It stays in the list with **Freeze stopped** and the reason
@@ -279,6 +284,7 @@ is restarted.
 | A value that is no longer what you reviewed | You would be overwriting something you have not seen. |
 | A write, or the start of a freeze, that cannot be recorded in the log | Both must leave a record. |
 | A change that overlaps a frozen value | The freeze would overwrite it. Turn the freeze off first. |
+| A change or freeze that overlaps a [kept value](/user-guide/keep-after-closing/) | The kept value would overwrite it. Release it first. |
 | A freeze of more than 16 bytes, a seventeenth active freeze, or one that overlaps another | Limits how much is written repeatedly. |
 
 Ordinary data is what remains: committed **private** or **image** memory that is
@@ -319,6 +325,11 @@ stops. Both have `time`, `engine`, the target process fields, `address`, `bytes`
 (the frozen value) and `freeze` (its number); the `unfreeze` line adds `reason`
 and `rewrites`. **The individual rewrites are not logged**, and there is no
 `unfreeze` line if the engine is killed.
+
+[Keeping values](/user-guide/keep-after-closing/) adds a `keep` line for each value
+before the library is loaded, a `release` line when one is released and a
+`menu-set` line when one is changed in the Insert menu. What the kept library
+puts back is not logged.
 
 :::caution
 The log holds bytes copied from the programs you edit, which can be personal

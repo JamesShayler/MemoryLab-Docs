@@ -1,9 +1,9 @@
 ---
 title: Known issues
-description: Current limitations of MemoryLab 0.1.0.
+description: Current limitations of MemoryLab 0.1.1.
 ---
 
-These limitations apply to the 0.1.0 pre-release.
+These limitations apply to the 0.1.1 pre-release.
 
 ## Scanner
 
@@ -46,6 +46,22 @@ These limitations apply to the 0.1.0 pre-release.
   running.
 - The write log is not encrypted and grows without limit.
 - The confirmation window shows text as UTF-8, so UTF-16 text can look odd there.
+
+## Keep after closing
+
+- Anti-cheat may ban you for it. MemoryLab's list of anti-cheat libraries is not
+  complete.
+- Addresses are fixed. If the program reuses one, it is overwritten, which can
+  crash the program or damage its saves.
+- Kept values end when the program closes. At most 16 per program, 64-bit
+  programs only.
+- The Insert menu has not been tried on a real game. It may not show over
+  exclusive full screen, some games pause while it is open, and console programs
+  do not get the Insert key.
+- While values are kept, Insert is taken from the program when it is in front.
+- Antivirus software may block it.
+
+See [Keeping values after closing](/user-guide/keep-after-closing/).
 
 ## Debugger
 
@@ -117,6 +133,6 @@ These limitations apply to the 0.1.0 pre-release.
   order are not remembered.
 - The theme does not follow later changes to the Windows theme.
 - There are no automatic updates.
-- The [release files](https://github.com/JamesShayler/MemoryLab-Docs/releases/tag/v0.1.0)
+- The [release files](https://github.com/JamesShayler/MemoryLab-Docs/releases/tag/v0.1.1)
   are not signed, so Windows SmartScreen warns about them.
 - The source code is not public.

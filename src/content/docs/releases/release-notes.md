@@ -3,6 +3,22 @@ title: Release notes
 description: Notes for MemoryLab releases.
 ---
 
+## 0.1.1 (preview, 30 December 2026)
+
+[Download 0.1.1](https://github.com/JamesShayler/MemoryLab-Docs/releases/tag/v0.1.1). The files are not signed,
+and the source code is not public.
+
+This release adds [Keep after closing](/user-guide/keep-after-closing/): frozen
+values can stay in a running 64-bit program after MemoryLab closes, until you
+release them or the program exits. Press <kbd>Insert</kbd> in the program for a
+small menu to change or release them there.
+
+It works by loading a small library into the program. **Anti-cheat may ban you
+for this**, and a kept address that the program reuses is overwritten, which can
+crash it or damage its saves. Antivirus software may block it. Keeping values in
+a game has been confirmed to work; the Insert menu has not been tried on a real
+game. Read [the limits](/user-guide/keep-after-closing/#limits) first.
+
 ## 0.1.0 (preview, 30 December 2026)
 
 [Download 0.1.0](https://github.com/JamesShayler/MemoryLab-Docs/releases/tag/v0.1.0).
